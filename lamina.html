@@ -414,7 +414,7 @@ function paintAt(cx,cy){
   fill[k]=sel;save();render();progreso(sel);
 }
 let errZone=0,errT=0;
-// Gestos: toque = pintar, dos dedos = zoom, un dedo = mover (ampliado) o deslizar (cambiar de dibujo)
+// Gestos: toque = pintar, dos dedos = zoom, un dedo = mover (solo ampliado)
 let sc=1,tx=0,ty=0;const pts=new Map();let g=null,tap=null;
 let ZMAX=5;
 function apply(){
@@ -461,7 +461,7 @@ function up(e){
   if(tap&&tap.id===e.pointerId&&pts.size===0){
     const dx=e.clientX-tap.x,dy=e.clientY-tap.y,dt=Date.now()-tap.t;
     if(tap.ok&&dt<800)paintAt(e.clientX,e.clientY);
-    else if(!tap.multi&&g&&!g.two&&g.s0===1&&Math.abs(dx)>80&&Math.abs(dx)>2*Math.abs(dy)&&dt<900&&DIBUJOS.length>1)load(cur+(dx<0?1:-1));
+    // Julio 17-12: deslizar con el dedo ya NO cambia de lámina; solo se queda la escogida
   }
   if(pts.size===0)tap=null;
   startGesture();
@@ -469,7 +469,6 @@ function up(e){
 paper.addEventListener('pointerup',up);paper.addEventListener('pointercancel',e=>{tap=null;up(e)});
 paper.addEventListener('wheel',e=>{e.preventDefault();const[mx,my]=local(e);const ns=Math.max(1,Math.min(ZMAX,sc*(e.deltaY<0?1.15:1/1.15)));
   const cx=(mx-tx)/sc,cy=(my-ty)/sc;sc=ns;tx=mx-cx*ns;ty=my-cy*ns;apply()},{passive:false});
-addEventListener('keydown',e=>{if(DIBUJOS.length<2)return;if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1)});
 function ponAbajo(){const b=document.querySelector('.bar'),a=$('abajo');if(!b)return;a.style.bottom='auto';a.style.top=Math.max(0,b.getBoundingClientRect().top-8-a.offsetHeight)+'px'}  // se coloca desde la fila de colores real, no desde innerHeight
 // Julio 17-12: si la fila de colores no cabe en la parte visible (barra de estado o del navegador), la página se ajusta al alto visible de verdad
 function altoVisible(){const v=window.visualViewport;return Math.min(innerHeight,document.documentElement.clientHeight||innerHeight,v?v.height+v.offsetTop:innerHeight)}
