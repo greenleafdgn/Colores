@@ -11,7 +11,8 @@
 <style>
 :root{color-scheme:light;--bg:light-dark(#f4f6f2,#151a17);--ink:light-dark(#1d2420,#eef2ee);--line:light-dark(#d5dcd6,#38433c);--acc:#a8d8b4;--soft:#d4ecda;--on-acc:#1d2420}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible){outline:none}
 html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:19px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:10px}
 .paper{flex:1 1 auto;min-height:0;position:relative;background:#fff;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
