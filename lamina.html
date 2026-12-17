@@ -121,6 +121,10 @@ body{gap:4px!important;padding:6px!important}
 .girar.gira2 .giro{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.girar .tab,.girar svg,.girar .polvo,.girar .chispa{animation:none}}
 /* Tablet en vertical: franja libre arriba (flecha, Limpiar) y abajo (Colores, Estudio) para que los botones no pisen el dibujo */
+/* Julio 17-12: con la tablet en horizontal la fila de colores quedaba fuera de pantalla (barra de estado / barra del navegador).
+   La página ocupa exactamente la parte visible: fija a los bordes de la ventana (no 100vh) y respeta las zonas seguras. El JS (ajustaAlto) corrige si aun así no cabe. */
+html{height:100%;overflow:hidden}
+body{position:fixed;inset:0;height:auto;padding-top:max(6px,env(safe-area-inset-top))!important;padding-bottom:max(6px,env(safe-area-inset-bottom))!important;padding-left:max(6px,env(safe-area-inset-left))!important;padding-right:max(6px,env(safe-area-inset-right))!important}
 @media (orientation:portrait){body{padding-top:74px!important}.paper{margin-bottom:62px}}
 /* Julio 15-12 12:21: en Mi galería, si los botones pisan una lámina horizontal, se usa la colocación de la tablet en vertical (franja libre arriba y abajo) */
 body.apilar{padding-top:74px!important}body.apilar .paper{margin-bottom:62px}
@@ -466,7 +470,12 @@ paper.addEventListener('pointerup',up);paper.addEventListener('pointercancel',e=
 paper.addEventListener('wheel',e=>{e.preventDefault();const[mx,my]=local(e);const ns=Math.max(1,Math.min(ZMAX,sc*(e.deltaY<0?1.15:1/1.15)));
   const cx=(mx-tx)/sc,cy=(my-ty)/sc;sc=ns;tx=mx-cx*ns;ty=my-cy*ns;apply()},{passive:false});
 addEventListener('keydown',e=>{if(DIBUJOS.length<2)return;if(e.key==='ArrowRight')load(cur+1);if(e.key==='ArrowLeft')load(cur-1)});
-function ponAbajo(){const b=document.querySelector('.bar');if(b)$('abajo').style.bottom=(innerHeight-b.getBoundingClientRect().top+8)+'px'}
+function ponAbajo(){const b=document.querySelector('.bar'),a=$('abajo');if(!b)return;a.style.bottom='auto';a.style.top=Math.max(0,b.getBoundingClientRect().top-8-a.offsetHeight)+'px'}  // se coloca desde la fila de colores real, no desde innerHeight
+// Julio 17-12: si la fila de colores no cabe en la parte visible (barra de estado o del navegador), la página se ajusta al alto visible de verdad
+function altoVisible(){const v=window.visualViewport;return Math.min(innerHeight,document.documentElement.clientHeight||innerHeight,v?v.height+v.offsetTop:innerHeight)}
+function ajustaAlto(){const bd=document.body;bd.style.height='';bd.style.bottom='';
+  const b=document.querySelector('.bar');if(!b)return;const vis=altoVisible();
+  if(b.getBoundingClientRect().bottom>vis+1){bd.style.bottom='auto';bd.style.height=vis+'px'}}
 // Estrella de ayuda: a la derecha entre Limpiar y Estudio (horizontal) o arriba en el centro (vertical)
 function ponEstrella(){const e=$('estrella');if(!e)return;const ok=!!(D&&D.zonas&&seeds);e.classList.toggle('show',ok);if(!ok)return;
   const r=cv.getBoundingClientRect(),hueco=innerWidth-r.right,l=$('limpiar').getBoundingClientRect(),g=$('guardar').getBoundingClientRect();
@@ -513,7 +522,7 @@ function pisan(){const r=cv.getBoundingClientRect();if(!r.width)return false;
     return b.width&&b.right>r.left+2&&b.left<r.right-2&&b.bottom>r.top+2&&b.top<r.bottom-2})}
 function noPisar(){if(sc!==1)return;const g=!!D;  // Julio 15-12 16:29: criterio para TODAS las láminas (antes solo Mi galería)
   document.body.classList.remove('apilar');ponAbajo();if(g&&pisan()){document.body.classList.add('apilar');ponAbajo()}apply()}
-function avisoGirar(){noPisar();ponAbajo();ponEstrella();const el=$('girar');if(!el)return;
+function avisoGirar(){ajustaAlto();noPisar();ponAbajo();ponEstrella();const el=$('girar');if(!el)return;
   // Lámina vertical: la tablet gira (solo con la tablet en horizontal). Lámina horizontal: tablet quieta en horizontal.
   const r=cv.getBoundingClientRect(),lado=Math.min(r.left,innerWidth-r.right),arriba=r.top;
   const vertical=H>W*1.08;let x=null,y=null;
@@ -527,6 +536,11 @@ function avisoGirar(){noPisar();ponAbajo();ponEstrella();const el=$('girar');if(
   if(x!==null){el.style.left=Math.max(86,x)+'px';el.style.top=y+'px'}}
 addEventListener('resize',apply);
 addEventListener('resize',()=>setTimeout(avisoGirar,60));
+// Al girar la tablet algunos navegadores dan el tamaño nuevo tarde: se recoloca varias veces
+function recoloca(){ajustaAlto();apply();avisoGirar()}
+addEventListener('orientationchange',()=>[80,300,700,1200].forEach(ms=>setTimeout(recoloca,ms)));
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(recoloca,60));
+addEventListener('pageshow',()=>setTimeout(recoloca,60));
 // Mi galería (Julio 15-12): las fotos del usuario convertidas en láminas, guardadas en la tablet (conversor.js / IndexedDB)
 const galeria=()=>typeof GALERIA_DB==='undefined'?Promise.resolve([]):GALERIA_DB.todas().then(galeriaComoLaminas).catch(()=>[]);
 Promise.all([fetch('catalogo.json').then(r=>r.json()).catch(()=>null),galeria()]).then(([c,gal])=>{DIBUJOS=((c&&c.laminas)||[]).concat(gal);if(!DIBUJOS.length)throw 0;
