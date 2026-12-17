@@ -1,5 +1,5 @@
-// colores: funciona sin conexión. Versión 3aded283c3
-const VER='colores-3aded283c3', LAM='colores-laminas-3aded283c3', NUCLEO=["./", "index.html", "colorear.html", "lamina.html", "estudio.html", "galeria.html", "comunidad.html", "i18n.js", "conversor.js", "catalogo.json", "explosion-luz.jpg", "manifest.json", "iconos/icono-192.png"];
+// colores: funciona sin conexión. Versión fe6fd05ca2
+const VER='colores-fe6fd05ca2', LAM='colores-laminas-fe6fd05ca2', NUCLEO=["./", "index.html", "colorear.html", "lamina.html", "estudio.html", "galeria.html", "comunidad.html", "i18n.js", "conversor.js", "catalogo.json", "explosion-luz.jpg", "manifest.json", "iconos/icono-192.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(NUCLEO)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('colores-')&&k!==VER&&k!==LAM).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

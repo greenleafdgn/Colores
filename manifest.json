@@ -3,7 +3,7 @@
   "short_name": "colores",
   "lang": "es",
   "start_url": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#050a16",
   "theme_color": "#050a16",
@@ -20,6 +20,10 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ],
   "id": "./",
   "scope": "./"
