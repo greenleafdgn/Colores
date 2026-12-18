@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Colorear</title>
 <script src="i18n.js"></script>
+<script src="nivel.js"></script>
 <meta name="claude:search" content="Página Colorear de una app de colorear por números para tablet: elegir una de nuestras láminas. Mismo fondo azul casi negro con polvo de estrellas que el menú, tarjetas grandes con el dibujo y su nombre, botón galáctico Menú principal.">
 <meta name="theme-color" content="#050a16">
 <link rel="stylesheet" href="fuentes/fuentes.css">
@@ -209,6 +210,9 @@ function polvoBoton(el){const c=document.createElement('canvas'),w=c.width=360,h
 polvoBoton($('menu'));polvoBoton($('kofi'));$('kofi').addEventListener('click',()=>suena('abrir'));document.querySelectorAll('#secciones .galaxy,#nota,#ayudaOk,#ajustes .galaxy').forEach(polvoBoton);
 fetch('catalogo.json').then(r=>r.json()).then(c=>{COLECCIONES=c.colecciones||[];LAMINAS=c.laminas||[];
   // Julio 15-12 22:49: al entrar siempre se ven las colecciones (antes se recordaba la última colección abierta)
+  // Julio 18-12: al terminar una lámina se vuelve a las láminas de su colección
+  let col=null;try{col=sessionStorage.getItem('colorear-abrir-col');sessionStorage.removeItem('colorear-abrir-col')}catch(e){}
+  if(col&&dibujos(col).length)vista={tipo:'dibujos',col};
   pinta();ponSeguir()}).catch(()=>{lista.innerHTML='<p>'+T('sinCatalogo')+'</p>'});
 
 // Sonidos suaves sintetizados (sin archivos), los mismos del menú
@@ -234,8 +238,11 @@ const ir=url=>setTimeout(()=>location.href=url,450);
 lista.addEventListener('click',e=>{
   const c=e.target.closest('[data-c]'),n=e.target.closest('[data-id]');
   if(c){suena('abrir');abreColeccion(c.dataset.c);return}
-  if(n){try{localStorage.setItem('colorear-actual-id',n.dataset.id)}catch(e){}   // la lámina abre este dibujo con este nivel
-    suena('abrir');ir(LAMINA)}});
+  if(n){const abre=id=>{try{localStorage.setItem('colorear-actual-id',id)}catch(e){}suena('abrir');ir(LAMINA)};   // la lámina abre este dibujo con este nivel
+    // Julio 18-12: al tocar la lámina se elige nivel: Principiante (medio) o Avanzado (difícil) (nivel.js)
+    const ls=dibujos(vista.col).find(g=>g.some(x=>x.id===n.dataset.id))||[];
+    if(ls.length<2){abre(n.dataset.id);return}
+    suena('volver');elegirNivel(ls.map(l=>({id:l.id,nivel:l.nivel,empezada:empezada(l)})),abre,polvoBoton)}});
 $('menu').addEventListener('click',()=>{suena('volver');if(vista.tipo!=='colec')atras()});
 let notaT=0;function nota(t){const n=$('nota');n.textContent=t;n.classList.add('show');clearTimeout(notaT);notaT=setTimeout(()=>n.classList.remove('show'),2200)}
 $('sec-estudio').addEventListener('click',()=>{suena('volver');if(ESTUDIO)ir(ESTUDIO);else nota(T('estudioProx'))});

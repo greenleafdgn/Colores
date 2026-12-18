@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-t="titulo">Colorear por números</title>
 <script src="i18n.js"></script>
+<script src="nivel.js"></script>
 <meta name="claude:search" content="Lámina de colorear por números para tablet con dibujos como un dragón en un bosque. Debajo del dibujo hay una fila deslizable de círculos de colores numerados con todos sus tonos; se elige uno y se toca la zona para rellenarla. Opción para marcar las zonas del color elegido, zoom con dos dedos y deslizar para cambiar de dibujo.">
 <link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
@@ -318,14 +319,15 @@ $('pal').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)pick(
 function setMark(v){mark=v;$('mark').setAttribute('aria-pressed',v);render()}
 $('mark').addEventListener('click',()=>setMark(!mark));
 // Polvo galáctico como en la presentación: nubes de color y chispitas repartidas al azar
-document.querySelectorAll('.galaxy').forEach(el=>{const c=document.createElement('canvas'),w=c.width=360,h=c.height=140,g=c.getContext('2d');
+function polvoBoton(el){const c=document.createElement('canvas'),w=c.width=360,h=c.height=140,g=c.getContext('2d');
   const bg=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.6);bg.addColorStop(0,'#0e1a33');bg.addColorStop(.55,'#08101f');bg.addColorStop(1,'#04070f');g.fillStyle=bg;g.fillRect(0,0,w,h);
   g.globalCompositeOperation='lighter';
   for(let i=0;i<14;i++){const x=Math.random()*w,y=Math.random()*h,r=25+Math.random()*60,hu=Math.random()*360,gr=g.createRadialGradient(x,y,0,x,y,r);
     gr.addColorStop(0,`hsla(${hu},90%,62%,.32)`);gr.addColorStop(1,`hsla(${hu},90%,62%,0)`);g.fillStyle=gr;g.fillRect(0,0,w,h)}
   for(let i=0;i<420;i++){const x=Math.random()*w,y=Math.random()*h,r=Math.random()<.9?Math.random()*.9+.3:Math.random()*1.6+1,a=.35+Math.random()*.65;
     g.fillStyle=Math.random()<.7?`rgba(255,255,255,${a})`:`hsla(${Math.random()*360},100%,75%,${a})`;g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}
-  el.style.setProperty('background',`url(${c.toDataURL()}) center/cover #050a16`,'important')});
+  el.style.setProperty('background',`url(${c.toDataURL()}) center/cover #050a16`,'important')}
+document.querySelectorAll('.galaxy').forEach(polvoBoton);
 // Subir de nivel: misma lámina (mismo id sin el nivel) y misma colección, siguiente nivel en orden fácil → medio → difícil
 const NIVELES=['facil','medio','dificil'],NOMBRE_NIVEL={facil:T('facil'),medio:T('medio'),dificil:T('dificil')};
 function siguienteNivel(){if(!D||!D.nivel)return -1;const base=D.id.replace(/-[^-]+$/,''),n=NIVELES.indexOf(D.nivel);let best=-1,bn=99;
@@ -334,9 +336,10 @@ let subirA=-1;
 // Al terminar sale el nombre de la lámina (Julio 14-12 23:34: los nombres ya no salen en las tarjetas, solo al terminar)
 function terminada(){if(document.querySelector('.sw:not(.fuera)'))return;let ya=false;try{ya=localStorage.getItem('colorear-'+D.id+'-fin')==='1';localStorage.setItem('colorear-'+D.id+'-fin','1')}catch(e){}
   if(!ya)guardaEstudio(true);  // Julio 15-12 22:44: la lámina terminada va sola a Mi estudio (una vez)
-  $('subirTit').textContent=I18N.titulo(D);subirA=siguienteNivel();
-  if(subirA<0){setTimeout(()=>nota(T('terminada')+' '+I18N.titulo(D),5000),1400);return}
-  $('subirN').textContent=NOMBRE_NIVEL[DIBUJOS[subirA].nivel]||DIBUJOS[subirA].nivel;setTimeout(()=>{$('subir').classList.add('show');$('subirSi').focus()},1400)}
+  // Julio 18-12: el nivel se elige al escoger la lámina; al terminarla sale su nombre y se vuelve a las láminas de su colección
+  // (las de Mi galería, a la galería). En una lámina suelta (sin la app) se queda en la lámina.
+  setTimeout(()=>nota(T('terminada')+' '+I18N.titulo(D),5000),1400);
+  if(!ya)setTimeout(()=>vuelve(D.coleccion),5400)}
 $('subirNo').addEventListener('click',()=>{$('subir').classList.remove('show');suena('no')});
 $('subirSi').addEventListener('click',()=>{$('subir').classList.remove('show');suena('guarda');if(subirA>=0){resetView();load(subirA);$('pal').scrollTo({left:0})}});
 $('limpiar').addEventListener('click',()=>{$('ask').classList.add('show');$('askNo').focus()});
@@ -383,9 +386,11 @@ let notaT=0;function nota(t,ms){const n=$('nota');n.textContent=t;n.classList.ad
 // Volver (Julio 14-12 19:49, antes «Menú principal»): va a la página de las colecciones (colorear.html, vista de colecciones)
 const MENU='colorear.html';
 const PRUEBAS='pruebas.html'; // vista de pruebas: si no está colorear.html, vuelve a la lista de láminas
-$('menu').addEventListener('click',()=>{try{sessionStorage.setItem('colorear-vista',JSON.stringify({tipo:'colec'}))}catch(e){}
+// col: al terminar, colorear.html abre directamente las láminas de esa colección (sessionStorage 'colorear-abrir-col')
+function vuelve(col){try{sessionStorage.setItem('colorear-vista',JSON.stringify({tipo:'colec'}));if(col)sessionStorage.setItem('colorear-abrir-col',col)}catch(e){}
   const MENU=D&&D.coleccion==='galeria'?'galeria.html':'colorear.html';  // las láminas de Mi galería vuelven a la galería
-  const ve=u=>fetch(u,{method:'HEAD'}).then(r=>r.ok);ve(MENU).then(ok=>ok?MENU:ve(PRUEBAS).then(ok2=>ok2?PRUEBAS:null)).catch(()=>null).then(u=>{if(u)setTimeout(()=>location.href=u,350);else nota(T('enLaApp'))})});
+  const ve=u=>fetch(u,{method:'HEAD'}).then(r=>r.ok);ve(MENU).then(ok=>ok?MENU:ve(PRUEBAS).then(ok2=>ok2?PRUEBAS:null)).catch(()=>null).then(u=>{if(u)setTimeout(()=>location.href=u,350);else if(!col)nota(T('enLaApp'))})}
+$('menu').addEventListener('click',()=>vuelve(null));
 // Guardar en estudio: guarda una foto de la lámina como está ahora (el "Estudio" mostrará estas obras más adelante)
 // Julio 15-12 12:16 «las láminas no se ven igual»: la copia guardada es la lámina tal cual se ve (con sus números, sin las franjas de marcado)
 function trazos(g){if(!TRAZO||!near)return;g.strokeStyle='rgb(44,44,44)';g.lineWidth=2.6;g.lineJoin='round';g.lineCap='round';  // regla LÍNEAS: trazo 2,6 (Julio 18-12), redondeado
@@ -557,7 +562,12 @@ addEventListener('pageshow',()=>setTimeout(recoloca,60));
 const galeria=()=>typeof GALERIA_DB==='undefined'?Promise.resolve([]):GALERIA_DB.todas().then(galeriaComoLaminas).catch(()=>[]);
 Promise.all([fetch('catalogo.json').then(r=>r.json()).catch(()=>null),galeria()]).then(([c,gal])=>{DIBUJOS=((c&&c.laminas)||[]).concat(gal);if(!DIBUJOS.length)throw 0;
   let id=null;try{id=localStorage.getItem('colorear-actual-id')}catch(e){}
-  const k=DIBUJOS.findIndex(d=>d.id===id);load(k>=0?k:Math.max(0,Math.min(DIBUJOS.length-1,cur)))})
+  const k=DIBUJOS.findIndex(d=>d.id===id);load(k>=0?k:Math.max(0,Math.min(DIBUJOS.length-1,cur)));
+  // Lámina suelta (un solo dibujo, fuera de la app): al entrar sin nada pintado se elige nivel, Principiante o Avanzado (nivel.js)
+  const cat=DIBUJOS.filter(d=>d.coleccion!=='galeria'),bases=new Set(cat.map(d=>d.id.replace(/-[^-]+$/,''))),
+    emp=d=>{try{return Object.keys(JSON.parse(localStorage.getItem('colorear-'+d.id+'-v2')||'{}')).length>0}catch(e){return false}};
+  if(typeof elegirNivel==='function'&&bases.size===1&&cat.length>1&&!cat.some(emp))
+    elegirNivel(cat.map(d=>({id:d.id,nivel:d.nivel,empezada:false})),id=>{const i=DIBUJOS.findIndex(d=>d.id===id);if(i>=0&&i!==DIBUJOS.indexOf(D)){resetView();load(i);$('pal').scrollTo({left:0})}},polvoBoton)})
   .catch(()=>nota(T('sinCatalogo')));
 }
 </script>

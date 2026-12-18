@@ -41,7 +41,7 @@ es:{
   // Lámina
   limpiar:'Limpiar', colores:'Colores',
   terminadaSubir:'¡Lámina terminada! ¿Subir de nivel?', quedarme:'No, quedarme aquí', subirA:'Sí, subir a',
-  facil:'Fácil', medio:'Medio', dificil:'Difícil',
+  facil:'Fácil', medio:'Principiante', dificil:'Avanzado', eligeNivel:'Elige el nivel', volver:'Volver',
   borrarTodo:'¿Borrar todo lo pintado en esta lámina?', seguirPintando:'No, seguir pintando', siLimpiar:'Sí, limpiar',
   bombilla:'Ayuda: señalar las zonas del color elegido', dibujoColorear:'Dibujo para colorear',
   terminada:'¡Terminada!', enLaApp:'En la app vuelve a las colecciones',
@@ -103,7 +103,7 @@ en:{
   primeroSube:'First upload a photo with “Upload a photo”',
   limpiar:'Clear', colores:'Colours',
   terminadaSubir:'Picture finished! Go up a level?', quedarme:'No, stay here', subirA:'Yes, go up to',
-  facil:'Easy', medio:'Medium', dificil:'Hard',
+  facil:'Easy', medio:'Beginner', dificil:'Advanced', eligeNivel:'Choose a level', volver:'Back',
   borrarTodo:'Erase everything painted on this picture?', seguirPintando:'No, keep painting', siLimpiar:'Yes, clear',
   bombilla:'Help: point to the areas of the chosen colour', dibujoColorear:'Picture to colour',
   terminada:'Finished!', enLaApp:'In the app this goes back to the collections',

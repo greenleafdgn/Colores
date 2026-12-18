@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-t="galeria">Mi galería</title>
 <script src="i18n.js"></script>
+<script src="nivel.js"></script>
 <meta name="claude:search" content="Página Galería de la app de colorear por números: el usuario sube sus fotos y se convierten en láminas para pintar.">
 <meta name="theme-color" content="#050a16">
 <link rel="stylesheet" href="fuentes/fuentes.css">
@@ -184,8 +185,9 @@ $('obras').addEventListener('click',e=>{
   const o=e.target.closest('[data-i]');if(!o)return;const ob=OBRAS[+o.dataset.i];if(!ob)return;
   if(document.body.classList.contains('elegir')&&MODO==='enviar'){suena('volver');enviaComunidad([ob.id]);return}  // Julio 16-12: se envían una a una: tocar la foto abre su ficha
   if(document.body.classList.contains('elegir')){if(ELEGIDAS.has(ob.id))ELEGIDAS.delete(ob.id);else ELEGIDAS.add(ob.id);o.classList.toggle('sel',ELEGIDAS.has(ob.id));o.setAttribute('aria-pressed',ELEGIDAS.has(ob.id));cuenta();return}
-  const id=empezada(ob.id+'-dificil')?ob.id+'-dificil':ob.id+'-medio';
-  try{localStorage.setItem('colorear-actual-id',id)}catch(e){}suena('abrir');ir('lamina.html')});
+  // Julio 18-12: se elige nivel: Principiante (medio) o Avanzado (difícil) (nivel.js)
+  suena('volver');elegirNivel(['medio','dificil'].map(nv=>({id:ob.id+'-'+nv,nivel:nv,empezada:empezada(ob.id+'-'+nv)})),
+    id=>{try{localStorage.setItem('colorear-actual-id',id)}catch(e){}suena('abrir');ir('lamina.html')},polvoBoton)});
 // Elegir para borrar: «Borrar» arriba a la derecha -> se tocan las láminas -> «Borrar (n)» pide confirmación
 const ELEGIDAS=new Set();
 // ENVIAR A COMUNIDAD (Julio 16-12): la foto original se sube a una carpeta del Drive de Julio (Apps Script). Nadie ve a dónde va;
