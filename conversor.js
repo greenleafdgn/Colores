@@ -168,3 +168,59 @@ function galeriaComoLaminas(obras){const out=[];
       
       foto:o.foto,mini:o.mini,numeros:true,nzonas:L.nzonas,colores:L.colores})}
   return out}
+
+// TRAZO LISO (regla LÍNEAS, Julio 18-12) para Mi galería: misma idea que herramientas/trazo_vector.py.
+// L = gris de las líneas (línea < 190). Devuelve {z:[[x,y,[[x10,y10],...]],...]}: un contorno cerrado y suavizado por zona,
+// por el centro de las líneas; x,y = un píxel blanco de la zona.
+function trazoDesdeLineas(L,W,H,SIG=2){  // SIG 2: algo más suave que en el catálogo (1,2) porque las fotos de la galería salen con escalones de 2 px
+const N=W*H,lab=new Int32Array(N),pila=new Int32Array(N);let n=0;
+  for(let s=0;s<N;s++){if(lab[s]||L[s]<190)continue;n++;let sp=0;pila[sp++]=s;lab[s]=n;
+    while(sp){const p=pila[--sp],x=p%W;
+      if(x>0&&!lab[p-1]&&L[p-1]>=190){lab[p-1]=n;pila[sp++]=p-1}
+      if(x<W-1&&!lab[p+1]&&L[p+1]>=190){lab[p+1]=n;pila[sp++]=p+1}
+      if(p>=W&&!lab[p-W]&&L[p-W]>=190){lab[p-W]=n;pila[sp++]=p-W}
+      if(p+W<N&&!lab[p+W]&&L[p+W]>=190){lab[p+W]=n;pila[sp++]=p+W}}}
+  // cada píxel de línea pasa a la zona blanca más cercana (onda desde las zonas): la frontera queda en el eje de la línea
+  const P=lab.slice(),cola=new Int32Array(N);let qh=0,qt=0;
+  for(let i=0;i<N;i++)if(P[i])cola[qt++]=i;
+  while(qh<qt){const p=cola[qh++],v=P[p],x=p%W;
+    if(x>0&&!P[p-1]){P[p-1]=v;cola[qt++]=p-1}if(x<W-1&&!P[p+1]){P[p+1]=v;cola[qt++]=p+1}
+    if(p>=W&&!P[p-W]){P[p-W]=v;cola[qt++]=p-W}if(p+W<N&&!P[p+W]){P[p+W]=v;cola[qt++]=p+W}}
+  const bx0=new Int32Array(n+1).fill(W),by0=new Int32Array(n+1).fill(H),bx1=new Int32Array(n+1).fill(-1),by1=new Int32Array(n+1).fill(-1);
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const r=P[i];if(!r)continue;if(x<bx0[r])bx0[r]=x;if(x>bx1[r])bx1[r]=x;if(y<by0[r])by0[r]=y;if(y>by1[r])by1[r]=y}
+  const KR=Math.ceil(SIG*3),ker=[];let ks=0;for(let i=-KR;i<=KR;i++){const v=Math.exp(-i*i/(2*SIG*SIG));ker.push(v);ks+=v}for(let i=0;i<ker.length;i++)ker[i]/=ks;
+  const Z=[],PAD=KR;
+  for(let r=1;r<=n;r++){if(bx1[r]<0)continue;
+    const x0=Math.max(0,bx0[r]-3),x1=Math.min(W,bx1[r]+4),y0=Math.max(0,by0[r]-3),y1=Math.min(H,by1[r]+4);
+    const w=x1-x0+2*PAD,h=y1-y0+2*PAD,m=new Float32Array(w*h),t=new Float32Array(w*h);let rep=-1;
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*W+x;if(P[i]===r){m[(y-y0+PAD)*w+x-x0+PAD]=1;if(rep<0&&lab[i]===r)rep=i}}
+    if(rep<0)continue;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a=0;for(let k=-KR;k<=KR;k++){const xx=x+k;if(xx>=0&&xx<w)a+=m[y*w+xx]*ker[k+KR]}t[y*w+x]=a}
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a=0;for(let k=-KR;k<=KR;k++){const yy=y+k;if(yy>=0&&yy<h)a+=t[yy*w+x]*ker[k+KR]}m[y*w+x]=a}
+    // marching squares a 0,5; aristas: horizontal (i,j)-(i,j+1) = 2*(i*w+j), vertical (i,j)-(i+1,j) = 2*(i*w+j)+1
+    const pts=new Map(),ady=new Map(),S=m;
+    const pt=(k)=>{if(pts.has(k))return;const c=k>>1,i=(c/w)|0,j=c%w;let a,b,X,Y;
+      if(k&1){a=S[c];b=S[c+w];const f=(.5-a)/(b-a);X=j;Y=i+f}else{a=S[c];b=S[c+1];const f=(.5-a)/(b-a);X=j+f;Y=i}
+      pts.set(k,[Math.round((X-PAD+x0)*10),Math.round((Y-PAD+y0)*10)])};
+    const une=(a,b)=>{pt(a);pt(b);(ady.get(a)||ady.set(a,[]).get(a)).push(b);(ady.get(b)||ady.set(b,[]).get(b)).push(a)};
+    for(let i=0;i<h-1;i++)for(let j=0;j<w-1;j++){const c=i*w+j,tl=S[c]>=.5,tr=S[c+1]>=.5,br=S[c+w+1]>=.5,bl=S[c+w]>=.5;
+      const cs=(tl?8:0)|(tr?4:0)|(br?2:0)|(bl?1:0);if(cs===0||cs===15)continue;
+      const T=2*c,B=2*(c+w),Lf=2*c+1,R=2*(c+1)+1,cen=(S[c]+S[c+1]+S[c+w]+S[c+w+1])/4>=.5;
+      switch(cs){case 1:case 14:une(Lf,B);break;case 2:case 13:une(B,R);break;case 3:case 12:une(Lf,R);break;
+        case 4:case 11:une(T,R);break;case 6:case 9:une(T,B);break;case 7:case 8:une(Lf,T);break;
+        case 5:if(cen){une(Lf,T);une(B,R)}else{une(T,R);une(Lf,B)}break;
+        case 10:if(cen){une(T,R);une(Lf,B)}else{une(Lf,T);une(B,R)}break}}
+    const visto=new Set();
+    for(const k0 of ady.keys()){if(visto.has(k0))continue;const c=[];let ant=-1,k=k0;
+      while(k!==undefined&&!visto.has(k)){visto.add(k);c.push(pts.get(k));const v=ady.get(k);const sig=v[0]!==ant?v[0]:v[1];ant=k;k=sig}
+      const s=[];for(const p of c){const q=s[s.length-1];if(!q||q[0]!==p[0]||q[1]!==p[1])s.push(p)}
+      const q=simplificaCerrado(s,1.5);if(q.length>=3)Z.push([rep%W,(rep/W)|0,q])}}
+  return {z:Z}}
+// Douglas-Peucker en un contorno cerrado (tolerancia en unidades x10), como approximate_polygon de trazo_vector.py
+function simplificaCerrado(P,eps){const n=P.length;if(n<4)return P;let f=0,dm=-1;
+  for(let i=1;i<n;i++){const d=(P[i][0]-P[0][0])**2+(P[i][1]-P[0][1])**2;if(d>dm){dm=d;f=i}}
+  const keep=new Uint8Array(n+1);keep[0]=keep[f]=keep[n]=1;const at=i=>P[i%n],pila=[[0,f],[f,n]];
+  while(pila.length){const[a,b]=pila.pop();if(b-a<2)continue;const A=at(a),B=at(b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;let im=-1,dmax=eps;
+    for(let i=a+1;i<b;i++){const C=at(i),d=Math.abs(dx*(C[1]-A[1])-dy*(C[0]-A[0]))/l;if(d>dmax){dmax=d;im=i}}
+    if(im>0){keep[im]=1;pila.push([a,im],[im,b])}}
+  const o=[];for(let i=0;i<n;i++)if(keep[i])o.push(P[i]);return o}

@@ -303,7 +303,8 @@
      "Tono 57"
     ]
    },
-   "titulo_en": "Red canyon riders"
+   "titulo_en": "Red canyon riders",
+   "trazo": "laminas/viejo-oeste/canon/medio/trazo.json"
   },
   {
    "id": "canon-dificil",
@@ -675,7 +676,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "Red canyon riders"
+   "titulo_en": "Red canyon riders",
+   "trazo": "laminas/viejo-oeste/canon/dificil/trazo.json"
   },
   {
    "id": "colonos-medio",
@@ -923,7 +925,8 @@
      "Tono 58"
     ]
    },
-   "titulo_en": "The settlers' camp"
+   "titulo_en": "The settlers' camp",
+   "trazo": "laminas/viejo-oeste/colonos/medio/trazo.json"
   },
   {
    "id": "colonos-dificil",
@@ -1299,7 +1302,8 @@
      "Tono 90"
     ]
    },
-   "titulo_en": "The settlers' camp"
+   "titulo_en": "The settlers' camp",
+   "trazo": "laminas/viejo-oeste/colonos/dificil/trazo.json"
   },
   {
    "id": "diligencia-medio",
@@ -1555,7 +1559,8 @@
      "Tono 60"
     ]
    },
-   "titulo_en": "The canyon stagecoach"
+   "titulo_en": "The canyon stagecoach",
+   "trazo": "laminas/viejo-oeste/diligencia/medio/trazo.json"
   },
   {
    "id": "diligencia-dificil",
@@ -1931,7 +1936,8 @@
      "Tono 90"
     ]
    },
-   "titulo_en": "The canyon stagecoach"
+   "titulo_en": "The canyon stagecoach",
+   "trazo": "laminas/viejo-oeste/diligencia/dificil/trazo.json"
   },
   {
    "id": "ganado-medio",
@@ -2159,7 +2165,8 @@
      "Tono 53"
     ]
    },
-   "titulo_en": "The cattle drive"
+   "titulo_en": "The cattle drive",
+   "trazo": "laminas/viejo-oeste/ganado/medio/trazo.json"
   },
   {
    "id": "ganado-dificil",
@@ -2519,7 +2526,8 @@
      "Tono 86"
     ]
    },
-   "titulo_en": "The cattle drive"
+   "titulo_en": "The cattle drive",
+   "trazo": "laminas/viejo-oeste/ganado/dificil/trazo.json"
   },
   {
    "id": "jinetes-medio",
@@ -2755,7 +2763,8 @@
      "Tono 55"
     ]
    },
-   "titulo_en": "Riders of the plains"
+   "titulo_en": "Riders of the plains",
+   "trazo": "laminas/viejo-oeste/jinetes/medio/trazo.json"
   },
   {
    "id": "jinetes-dificil",
@@ -3123,7 +3132,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "Riders of the plains"
+   "titulo_en": "Riders of the plains",
+   "trazo": "laminas/viejo-oeste/jinetes/dificil/trazo.json"
   },
   {
    "id": "poblado-medio",
@@ -3375,7 +3385,8 @@
      "Tono 59"
     ]
    },
-   "titulo_en": "The village by the river"
+   "titulo_en": "The village by the river",
+   "trazo": "laminas/viejo-oeste/poblado/medio/trazo.json"
   },
   {
    "id": "poblado-dificil",
@@ -3743,7 +3754,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The village by the river"
+   "titulo_en": "The village by the river",
+   "trazo": "laminas/viejo-oeste/poblado/dificil/trazo.json"
   },
   {
    "id": "porche-medio",
@@ -3999,7 +4011,8 @@
      "Tono 60"
     ]
    },
-   "titulo_en": "The main street porch"
+   "titulo_en": "The main street porch",
+   "trazo": "laminas/viejo-oeste/porche/medio/trazo.json"
   },
   {
    "id": "porche-dificil",
@@ -4371,7 +4384,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "The main street porch"
+   "titulo_en": "The main street porch",
+   "trazo": "laminas/viejo-oeste/porche/dificil/trazo.json"
   },
   {
    "id": "pueblo-medio",
@@ -4611,7 +4625,8 @@
      "Tono 56"
     ]
    },
-   "titulo_en": "The saloon town"
+   "titulo_en": "The saloon town",
+   "trazo": "laminas/viejo-oeste/pueblo/medio/trazo.json"
   },
   {
    "id": "pueblo-dificil",
@@ -4983,7 +4998,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "The saloon town"
+   "titulo_en": "The saloon town",
+   "trazo": "laminas/viejo-oeste/pueblo/dificil/trazo.json"
   },
   {
    "id": "alcala-medio",
@@ -5163,7 +5179,8 @@
      "#171a10",
      "Tono 41"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/alcala/medio/trazo.json"
   },
   {
    "id": "alcala-dificil",
@@ -5499,7 +5516,8 @@
      "#171e10",
      "Tono 80"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/alcala/dificil/trazo.json"
   },
   {
    "id": "bigben-medio",
@@ -5683,7 +5701,8 @@
      "#1d211e",
      "Tono 42"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/bigben/medio/trazo.json"
   },
   {
    "id": "bigben-dificil",
@@ -5987,7 +6006,8 @@
      "#1b1d18",
      "Tono 72"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/bigben/dificil/trazo.json"
   },
   {
    "id": "brandeburgo-medio",
@@ -6135,7 +6155,8 @@
      "#2e2d21",
      "Tono 33"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/brandeburgo/medio/trazo.json"
   },
   {
    "id": "brandeburgo-dificil",
@@ -6399,7 +6420,8 @@
      "#201e1a",
      "Tono 62"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/brandeburgo/dificil/trazo.json"
   },
   {
    "id": "coliseo-medio",
@@ -6615,7 +6637,8 @@
      "#2b3021",
      "Tono 50"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/coliseo/medio/trazo.json"
   },
   {
    "id": "coliseo-dificil",
@@ -6971,7 +6994,8 @@
      "#222418",
      "Tono 85"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/coliseo/dificil/trazo.json"
   },
   {
    "id": "eiffel-medio",
@@ -7191,7 +7215,8 @@
      "#373227",
      "Tono 51"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/eiffel/medio/trazo.json"
   },
   {
    "id": "eiffel-dificil",
@@ -7535,7 +7560,8 @@
      "#1b1912",
      "Tono 82"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/eiffel/dificil/trazo.json"
   },
   {
    "id": "piramides-medio",
@@ -7755,7 +7781,8 @@
      "#59402d",
      "Tono 51"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/piramides/medio/trazo.json"
   },
   {
    "id": "piramides-dificil",
@@ -8099,7 +8126,8 @@
      "#513928",
      "Tono 82"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/piramides/dificil/trazo.json"
   },
   {
    "id": "plazaroja-medio",
@@ -8251,7 +8279,8 @@
      "#332e1f",
      "Tono 34"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/plazaroja/medio/trazo.json"
   },
   {
    "id": "plazaroja-dificil",
@@ -8491,7 +8520,8 @@
      "#2e2b1c",
      "Tono 56"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/plazaroja/dificil/trazo.json"
   },
   {
    "id": "tajmahal-medio",
@@ -8731,7 +8761,8 @@
      "#333624",
      "Tono 56"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/tajmahal/medio/trazo.json"
   },
   {
    "id": "tajmahal-dificil",
@@ -9107,7 +9138,8 @@
      "#262b24",
      "Tono 90"
     ]
-   }
+   },
+   "trazo": "laminas/monumentos/tajmahal/dificil/trazo.json"
   },
   {
    "id": "bosque-medio",
@@ -9335,7 +9367,8 @@
      "Tono 53"
     ]
    },
-   "titulo_en": "The blooming woodland"
+   "titulo_en": "The blooming woodland",
+   "trazo": "laminas/jardines/bosque/medio/trazo.json"
   },
   {
    "id": "bosque-dificil",
@@ -9679,7 +9712,8 @@
      "Tono 82"
     ]
    },
-   "titulo_en": "The blooming woodland"
+   "titulo_en": "The blooming woodland",
+   "trazo": "laminas/jardines/bosque/dificil/trazo.json"
   },
   {
    "id": "castillo-medio",
@@ -9907,7 +9941,8 @@
      "Tono 53"
     ]
    },
-   "titulo_en": "The castle garden"
+   "titulo_en": "The castle garden",
+   "trazo": "laminas/jardines/castillo/medio/trazo.json"
   },
   {
    "id": "castillo-dificil",
@@ -10271,7 +10306,8 @@
      "Tono 87"
     ]
    },
-   "titulo_en": "The castle garden"
+   "titulo_en": "The castle garden",
+   "trazo": "laminas/jardines/castillo/dificil/trazo.json"
   },
   {
    "id": "ciudad-medio",
@@ -10503,7 +10539,8 @@
      "Tono 54"
     ]
    },
-   "titulo_en": "The city garden"
+   "titulo_en": "The city garden",
+   "trazo": "laminas/jardines/ciudad/medio/trazo.json"
   },
   {
    "id": "ciudad-dificil",
@@ -10871,7 +10908,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The city garden"
+   "titulo_en": "The city garden",
+   "trazo": "laminas/jardines/ciudad/dificil/trazo.json"
   },
   {
    "id": "claustro-medio",
@@ -11095,7 +11133,8 @@
      "Tono 52"
     ]
    },
-   "titulo_en": "The cloister garden"
+   "titulo_en": "The cloister garden",
+   "trazo": "laminas/jardines/claustro/medio/trazo.json"
   },
   {
    "id": "claustro-dificil",
@@ -11443,7 +11482,8 @@
      "Tono 83"
     ]
    },
-   "titulo_en": "The cloister garden"
+   "titulo_en": "The cloister garden",
+   "trazo": "laminas/jardines/claustro/dificil/trazo.json"
   },
   {
    "id": "japones-medio",
@@ -11687,7 +11727,8 @@
      "Tono 57"
     ]
    },
-   "titulo_en": "The Japanese garden"
+   "titulo_en": "The Japanese garden",
+   "trazo": "laminas/jardines/japones/medio/trazo.json"
   },
   {
    "id": "japones-dificil",
@@ -12047,7 +12088,8 @@
      "Tono 86"
     ]
    },
-   "titulo_en": "The Japanese garden"
+   "titulo_en": "The Japanese garden",
+   "trazo": "laminas/jardines/japones/dificil/trazo.json"
   },
   {
    "id": "muro-medio",
@@ -12267,7 +12309,8 @@
      "Tono 51"
     ]
    },
-   "titulo_en": "The walled garden"
+   "titulo_en": "The walled garden",
+   "trazo": "laminas/jardines/muro/medio/trazo.json"
   },
   {
    "id": "muro-dificil",
@@ -12615,7 +12658,8 @@
      "Tono 84"
     ]
    },
-   "titulo_en": "The walled garden"
+   "titulo_en": "The walled garden",
+   "trazo": "laminas/jardines/muro/dificil/trazo.json"
   },
   {
    "id": "parque-medio",
@@ -12843,7 +12887,8 @@
      "Tono 53"
     ]
    },
-   "titulo_en": "The flowering park"
+   "titulo_en": "The flowering park",
+   "trazo": "laminas/jardines/parque/medio/trazo.json"
   },
   {
    "id": "parque-dificil",
@@ -13207,7 +13252,8 @@
      "Tono 87"
     ]
    },
-   "titulo_en": "The flowering park"
+   "titulo_en": "The flowering park",
+   "trazo": "laminas/jardines/parque/dificil/trazo.json"
   },
   {
    "id": "zen-medio",
@@ -13455,7 +13501,8 @@
      "Tono 58"
     ]
    },
-   "titulo_en": "The zen garden"
+   "titulo_en": "The zen garden",
+   "trazo": "laminas/jardines/zen/medio/trazo.json"
   },
   {
    "id": "zen-dificil",
@@ -13827,7 +13874,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "The zen garden"
+   "titulo_en": "The zen garden",
+   "trazo": "laminas/jardines/zen/dificil/trazo.json"
   },
   {
    "id": "acantilado-medio",
@@ -14075,7 +14123,8 @@
      "Tono 58"
     ]
    },
-   "titulo_en": "The cliff cove"
+   "titulo_en": "The cliff cove",
+   "trazo": "laminas/paisajes/acantilado/medio/trazo.json"
   },
   {
    "id": "acantilado-dificil",
@@ -14443,7 +14492,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The cliff cove"
+   "titulo_en": "The cliff cove",
+   "trazo": "laminas/paisajes/acantilado/dificil/trazo.json"
   },
   {
    "id": "aldea-medio",
@@ -14691,7 +14741,8 @@
      "Tono 58"
     ]
    },
-   "titulo_en": "The house by the sea"
+   "titulo_en": "The house by the sea",
+   "trazo": "laminas/paisajes/aldea/medio/trazo.json"
   },
   {
    "id": "aldea-dificil",
@@ -15063,7 +15114,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "The house by the sea"
+   "titulo_en": "The house by the sea",
+   "trazo": "laminas/paisajes/aldea/dificil/trazo.json"
   },
   {
    "id": "anochecer-medio",
@@ -15315,7 +15367,8 @@
      "Tono 59"
     ]
    },
-   "titulo_en": "The sea at dusk"
+   "titulo_en": "The sea at dusk",
+   "trazo": "laminas/paisajes/anochecer/medio/trazo.json"
   },
   {
    "id": "anochecer-dificil",
@@ -15687,7 +15740,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "The sea at dusk"
+   "titulo_en": "The sea at dusk",
+   "trazo": "laminas/paisajes/anochecer/dificil/trazo.json"
   },
   {
    "id": "fuji-medio",
@@ -15931,7 +15985,8 @@
      "Tono 57"
     ]
    },
-   "titulo_en": "The Japanese meadow"
+   "titulo_en": "The Japanese meadow",
+   "trazo": "laminas/paisajes/fuji/medio/trazo.json"
   },
   {
    "id": "fuji-dificil",
@@ -16307,7 +16362,8 @@
      "Tono 90"
     ]
    },
-   "titulo_en": "The Japanese meadow"
+   "titulo_en": "The Japanese meadow",
+   "trazo": "laminas/paisajes/fuji/dificil/trazo.json"
   },
   {
    "id": "girasoles-medio",
@@ -16515,7 +16571,8 @@
      "Tono 48"
     ]
    },
-   "titulo_en": "The sunflower field"
+   "titulo_en": "The sunflower field",
+   "trazo": "laminas/paisajes/girasoles/medio/trazo.json"
   },
   {
    "id": "girasoles-dificil",
@@ -16863,7 +16920,8 @@
      "Tono 83"
     ]
    },
-   "titulo_en": "The sunflower field"
+   "titulo_en": "The sunflower field",
+   "trazo": "laminas/paisajes/girasoles/dificil/trazo.json"
   },
   {
    "id": "isla-medio",
@@ -17111,7 +17169,8 @@
      "Tono 58"
     ]
    },
-   "titulo_en": "The paradise island"
+   "titulo_en": "The paradise island",
+   "trazo": "laminas/paisajes/isla/medio/trazo.json"
   },
   {
    "id": "isla-dificil",
@@ -17479,7 +17538,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The paradise island"
+   "titulo_en": "The paradise island",
+   "trazo": "laminas/paisajes/isla/dificil/trazo.json"
   },
   {
    "id": "nevado-medio",
@@ -17719,7 +17779,8 @@
      "Tono 56"
     ]
    },
-   "titulo_en": "The snowy mountains"
+   "titulo_en": "The snowy mountains",
+   "trazo": "laminas/paisajes/nevado/medio/trazo.json"
   },
   {
    "id": "nevado-dificil",
@@ -18087,7 +18148,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The snowy mountains"
+   "titulo_en": "The snowy mountains",
+   "trazo": "laminas/paisajes/nevado/dificil/trazo.json"
   },
   {
    "id": "otono-medio",
@@ -18335,7 +18397,8 @@
      "Tono 58"
     ]
    },
-   "titulo_en": "The autumn meadow"
+   "titulo_en": "The autumn meadow",
+   "trazo": "laminas/paisajes/otono/medio/trazo.json"
   },
   {
    "id": "otono-dificil",
@@ -18703,7 +18766,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The autumn meadow"
+   "titulo_en": "The autumn meadow",
+   "trazo": "laminas/paisajes/otono/dificil/trazo.json"
   },
   {
    "id": "arcos-medio",
@@ -18943,7 +19007,8 @@
      "Tono 56"
     ]
    },
-   "titulo_en": "The street of arches"
+   "titulo_en": "The street of arches",
+   "trazo": "laminas/urbano/arcos/medio/trazo.json"
   },
   {
    "id": "arcos-dificil",
@@ -19299,7 +19364,8 @@
      "Tono 85"
     ]
    },
-   "titulo_en": "The street of arches"
+   "titulo_en": "The street of arches",
+   "trazo": "laminas/urbano/arcos/dificil/trazo.json"
   },
   {
    "id": "avenida-medio",
@@ -19527,7 +19593,8 @@
      "Tono 53"
     ]
    },
-   "titulo_en": "The tree-lined avenue"
+   "titulo_en": "The tree-lined avenue",
+   "trazo": "laminas/urbano/avenida/medio/trazo.json"
   },
   {
    "id": "avenida-dificil",
@@ -19891,7 +19958,8 @@
      "Tono 87"
     ]
    },
-   "titulo_en": "The tree-lined avenue"
+   "titulo_en": "The tree-lined avenue",
+   "trazo": "laminas/urbano/avenida/dificil/trazo.json"
   },
   {
    "id": "barrio-medio",
@@ -20135,7 +20203,8 @@
      "Tono 57"
     ]
    },
-   "titulo_en": "The old town street"
+   "titulo_en": "The old town street",
+   "trazo": "laminas/urbano/barrio/medio/trazo.json"
   },
   {
    "id": "barrio-dificil",
@@ -20487,7 +20556,8 @@
      "Tono 84"
     ]
    },
-   "titulo_en": "The old town street"
+   "titulo_en": "The old town street",
+   "trazo": "laminas/urbano/barrio/dificil/trazo.json"
   },
   {
    "id": "libreria-medio",
@@ -20719,7 +20789,8 @@
      "Tono 54"
     ]
    },
-   "titulo_en": "The bookshop street"
+   "titulo_en": "The bookshop street",
+   "trazo": "laminas/urbano/libreria/medio/trazo.json"
   },
   {
    "id": "libreria-dificil",
@@ -21071,7 +21142,8 @@
      "Tono 84"
     ]
    },
-   "titulo_en": "The bookshop street"
+   "titulo_en": "The bookshop street",
+   "trazo": "laminas/urbano/libreria/dificil/trazo.json"
   },
   {
    "id": "paseo-medio",
@@ -21311,7 +21383,8 @@
      "Tono 56"
     ]
    },
-   "titulo_en": "The park walk"
+   "titulo_en": "The park walk",
+   "trazo": "laminas/urbano/paseo/medio/trazo.json"
   },
   {
    "id": "paseo-dificil",
@@ -21663,7 +21736,8 @@
      "Tono 84"
     ]
    },
-   "titulo_en": "The park walk"
+   "titulo_en": "The park walk",
+   "trazo": "laminas/urbano/paseo/dificil/trazo.json"
   },
   {
    "id": "rascacielos-medio",
@@ -21899,7 +21973,8 @@
      "Tono 55"
     ]
    },
-   "titulo_en": "The skyscraper street"
+   "titulo_en": "The skyscraper street",
+   "trazo": "laminas/urbano/rascacielos/medio/trazo.json"
   },
   {
    "id": "rascacielos-dificil",
@@ -22259,7 +22334,8 @@
      "Tono 86"
     ]
    },
-   "titulo_en": "The skyscraper street"
+   "titulo_en": "The skyscraper street",
+   "trazo": "laminas/urbano/rascacielos/dificil/trazo.json"
   },
   {
    "id": "tranvia-medio",
@@ -22491,7 +22567,8 @@
      "Tono 54"
     ]
    },
-   "titulo_en": "The tram hill"
+   "titulo_en": "The tram hill",
+   "trazo": "laminas/urbano/tranvia/medio/trazo.json"
   },
   {
    "id": "tranvia-dificil",
@@ -22855,7 +22932,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The tram hill"
+   "titulo_en": "The tram hill",
+   "trazo": "laminas/urbano/tranvia/dificil/trazo.json"
   },
   {
    "id": "ventana-medio",
@@ -23083,7 +23161,8 @@
      "Tono 53"
     ]
    },
-   "titulo_en": "The city from the window"
+   "titulo_en": "The city from the window",
+   "trazo": "laminas/urbano/ventana/medio/trazo.json"
   },
   {
    "id": "ventana-dificil",
@@ -23439,7 +23518,8 @@
      "Tono 85"
     ]
    },
-   "titulo_en": "The city from the window"
+   "titulo_en": "The city from the window",
+   "trazo": "laminas/urbano/ventana/dificil/trazo.json"
   },
   {
    "id": "amapolas-medio",
@@ -23679,7 +23759,8 @@
      "Tono 56"
     ]
    },
-   "titulo_en": "The poppies"
+   "titulo_en": "The poppies",
+   "trazo": "laminas/flores/amapolas/medio/trazo.json"
   },
   {
    "id": "amapolas-dificil",
@@ -24043,7 +24124,8 @@
      "Tono 87"
     ]
    },
-   "titulo_en": "The poppies"
+   "titulo_en": "The poppies",
+   "trazo": "laminas/flores/amapolas/dificil/trazo.json"
   },
   {
    "id": "buganvilla-medio",
@@ -24287,7 +24369,8 @@
      "Tono 58"
     ]
    },
-   "titulo_en": "The bougainvillea"
+   "titulo_en": "The bougainvillea",
+   "trazo": "laminas/flores/buganvilla/medio/trazo.json"
   },
   {
    "id": "buganvilla-dificil",
@@ -24659,7 +24742,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "The bougainvillea"
+   "titulo_en": "The bougainvillea",
+   "trazo": "laminas/flores/buganvilla/dificil/trazo.json"
   },
   {
    "id": "geranio-medio",
@@ -24835,7 +24919,8 @@
      "Tono 40"
     ]
    },
-   "titulo_en": "The geranium"
+   "titulo_en": "The geranium",
+   "trazo": "laminas/flores/geranio/medio/trazo.json"
   },
   {
    "id": "geranio-dificil",
@@ -25123,7 +25208,8 @@
      "Tono 68"
     ]
    },
-   "titulo_en": "The geranium"
+   "titulo_en": "The geranium",
+   "trazo": "laminas/flores/geranio/dificil/trazo.json"
   },
   {
    "id": "hortensias-medio",
@@ -25367,7 +25453,8 @@
      "Tono 57"
     ]
    },
-   "titulo_en": "The hydrangeas"
+   "titulo_en": "The hydrangeas",
+   "trazo": "laminas/flores/hortensias/medio/trazo.json"
   },
   {
    "id": "hortensias-dificil",
@@ -25743,7 +25830,8 @@
      "Tono 90"
     ]
    },
-   "titulo_en": "The hydrangeas"
+   "titulo_en": "The hydrangeas",
+   "trazo": "laminas/flores/hortensias/dificil/trazo.json"
   },
   {
    "id": "magnolias-medio",
@@ -25987,7 +26075,8 @@
      "Tono 57"
     ]
    },
-   "titulo_en": "The magnolias"
+   "titulo_en": "The magnolias",
+   "trazo": "laminas/flores/magnolias/medio/trazo.json"
   },
   {
    "id": "magnolias-dificil",
@@ -26355,7 +26444,8 @@
      "Tono 88"
     ]
    },
-   "titulo_en": "The magnolias"
+   "titulo_en": "The magnolias",
+   "trazo": "laminas/flores/magnolias/dificil/trazo.json"
   },
   {
    "id": "orquideas-medio",
@@ -26515,7 +26605,8 @@
      "Tono 36"
     ]
    },
-   "titulo_en": "The orchids"
+   "titulo_en": "The orchids",
+   "trazo": "laminas/flores/orquideas/medio/trazo.json"
   },
   {
    "id": "orquideas-dificil",
@@ -26823,7 +26914,8 @@
      "Tono 73"
     ]
    },
-   "titulo_en": "The orchids"
+   "titulo_en": "The orchids",
+   "trazo": "laminas/flores/orquideas/dificil/trazo.json"
   },
   {
    "id": "rosa-medio",
@@ -27055,7 +27147,8 @@
      "Tono 54"
     ]
    },
-   "titulo_en": "The rose"
+   "titulo_en": "The rose",
+   "trazo": "laminas/flores/rosa/medio/trazo.json"
   },
   {
    "id": "rosa-dificil",
@@ -27427,7 +27520,8 @@
      "Tono 89"
     ]
    },
-   "titulo_en": "The rose"
+   "titulo_en": "The rose",
+   "trazo": "laminas/flores/rosa/dificil/trazo.json"
   },
   {
    "id": "tulipanes-medio",
@@ -27647,7 +27741,8 @@
      "Tono 51"
     ]
    },
-   "titulo_en": "The tulips"
+   "titulo_en": "The tulips",
+   "trazo": "laminas/flores/tulipanes/medio/trazo.json"
   },
   {
    "id": "tulipanes-dificil",
@@ -28003,7 +28098,8 @@
      "Tono 85"
     ]
    },
-   "titulo_en": "The tulips"
+   "titulo_en": "The tulips",
+   "trazo": "laminas/flores/tulipanes/dificil/trazo.json"
   },
   {
    "id": "bruja-medio",
@@ -28175,7 +28271,8 @@
      "#1f2932",
      "Tono 39"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/bruja/medio/trazo.json"
   },
   {
    "id": "bruja-dificil",
@@ -28483,7 +28580,8 @@
      "#1e2328",
      "Tono 73"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/bruja/dificil/trazo.json"
   },
   {
    "id": "dragon-medio",
@@ -28707,7 +28805,8 @@
      "#15170f",
      "Tono 52"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/dragon/medio/trazo.json"
   },
   {
    "id": "dragon-dificil",
@@ -29059,7 +29158,8 @@
      "#18180d",
      "Tono 84"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/dragon/dificil/trazo.json"
   },
   {
    "id": "elfo-medio",
@@ -29279,7 +29379,8 @@
      "#1f1d16",
      "Tono 51"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/elfo/medio/trazo.json"
   },
   {
    "id": "elfo-dificil",
@@ -29627,7 +29728,8 @@
      "#12120b",
      "Tono 83"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/elfo/dificil/trazo.json"
   },
   {
    "id": "enano-medio",
@@ -29851,7 +29953,8 @@
      "#141512",
      "Tono 52"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/enano/medio/trazo.json"
   },
   {
    "id": "enano-dificil",
@@ -30175,7 +30278,8 @@
      "#22211d",
      "Tono 77"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/enano/dificil/trazo.json"
   },
   {
    "id": "gnomo-medio",
@@ -30383,7 +30487,8 @@
      "#0a0c06",
      "Tono 48"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/gnomo/medio/trazo.json"
   },
   {
    "id": "gnomo-dificil",
@@ -30735,7 +30840,8 @@
      "#0c0a05",
      "Tono 84"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/gnomo/dificil/trazo.json"
   },
   {
    "id": "hada-medio",
@@ -30935,7 +31041,8 @@
      "#1d1e14",
      "Tono 46"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/hada/medio/trazo.json"
   },
   {
    "id": "hada-dificil",
@@ -31251,7 +31358,8 @@
      "#13140d",
      "Tono 75"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/hada/dificil/trazo.json"
   },
   {
    "id": "orco-medio",
@@ -31491,7 +31599,8 @@
      "#1e1c17",
      "Tono 56"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/orco/medio/trazo.json"
   },
   {
    "id": "orco-dificil",
@@ -31863,7 +31972,8 @@
      "#13140f",
      "Tono 89"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/orco/dificil/trazo.json"
   },
   {
    "id": "unicornio-medio",
@@ -32107,7 +32217,8 @@
      "#1b2019",
      "Tono 57"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/unicornio/medio/trazo.json"
   },
   {
    "id": "unicornio-dificil",
@@ -32475,7 +32586,8 @@
      "#1b1d18",
      "Tono 88"
     ]
-   }
+   },
+   "trazo": "laminas/fantasia/unicornio/dificil/trazo.json"
   }
  ]
 }

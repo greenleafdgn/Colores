@@ -170,7 +170,11 @@ body.apilar{padding-top:74px!important}body.apilar .paper{margin-bottom:62px}
 <script>
 {
 // Lista de láminas: se lee de catalogo.json (colecciones y láminas con su nivel). Para añadir una: herramientas/nueva_lamina.py
-let DIBUJOS=[];
+let DIBUJOS=[];let TRAZO=null;const TRAZO_GAL={};
+// trazo v2: primer punto absoluto y luego diferencias (x10). Curva suave: pasa por el punto medio de cada tramo con los vértices como control
+function haceTrazo(t){return{z:t.z.map(([x,y,s])=>{let ax=0,ay=0;const P=(typeof s==='string'?s.split(' ').map(q=>q.split(',').map(Number)):s).map(([a,b],i)=>{if(t.v===2&&i){ax+=a;ay+=b}else{ax=a;ay=b}return[ax/10,ay/10]}),n=P.length,p=new Path2D();
+  const m=i=>{const a=P[i%n],b=P[(i+1)%n];return[(a[0]+b[0])/2,(a[1]+b[1])/2]};let q=m(0);p.moveTo(q[0],q[1]);
+  for(let i=1;i<=n;i++){const c=P[i%n];q=m(i);p.quadraticCurveTo(c[0],c[1],q[0],q[1])}p.closePath();return{x,y,p}})}}
 const T=I18N.t;I18N.aplica();  // textos en el idioma elegido (i18n.js)
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),paper=$('paper');
@@ -195,15 +199,22 @@ function load(k){
   // Si la lámina tiene foto: al pintar bien una zona aparecen los tonos reales de la foto
   FOTO=null;if(D.foto){const d0=D,fi=new Image();fi.onload=()=>{if(DIBUJOS[cur]!==d0)return;const c=document.createElement('canvas');c.width=fi.naturalWidth;c.height=fi.naturalHeight;
     const g=c.getContext('2d');g.drawImage(fi,0,0);FOTO=g.getImageData(0,0,c.width,c.height).data;render()};fi.src=D.foto}
+  // Trazo liso (regla LÍNEAS): contornos vectoriales por zona; las líneas de la imagen se ocultan cuando el trazo está listo
+  TRAZO=null;if(D.trazo){const d0=D;fetch(D.trazo).then(r=>r.json())
+    .then(t=>{if(DIBUJOS[cur]!==d0||!t)return;TRAZO=haceTrazo(t);if(L)LV=new Uint8Array(W*H).fill(255);render()}).catch(()=>{})}
   const img=new Image();
-  img.onload=()=>{if(DIBUJOS[cur]!==D)return;ZMAX=D.numeros?10:5;prepare(img);mapSeeds();pick(null);progreso();requestAnimationFrame(avisoGirar)};
+  img.onload=()=>{if(DIBUJOS[cur]!==D)return;ZMAX=D.numeros?10:5;prepare(img);mapSeeds();pick(null);progreso();requestAnimationFrame(avisoGirar);
+    // Mi galería: el trazo liso se calcula aquí a partir de las líneas (conversor.js) y se guarda mientras la página esté abierta
+    if(D.coleccion==='galeria'&&!D.trazo&&typeof trazoDesdeLineas==='function'){const d0=D;setTimeout(()=>{if(DIBUJOS[cur]!==d0)return;
+      const t=TRAZO_GAL[d0.id]||(TRAZO_GAL[d0.id]=trazoDesdeLineas(L,W,H));TRAZO=haceTrazo(t);LV=new Uint8Array(W*H).fill(255);render()},30)}};
   img.src=D.img;
 }
+let LV=null;
 function prepare(img){
   W=cv.width=img.naturalWidth;H=cv.height=img.naturalHeight;
   ctx.drawImage(img,0,0);
   const d=ctx.getImageData(0,0,W,H).data,N=W*H;
-  L=new Uint8Array(N);for(let i=0;i<N;i++)L[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)|0;
+  L=new Uint8Array(N);for(let i=0;i<N;i++)L[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)|0;LV=TRAZO?new Uint8Array(N).fill(255):L;
   lab=new Int32Array(N);sizes=[0];let next=1;const st=new Int32Array(N);
   for(let s=0;s<N;s++){if(lab[s]||L[s]<190)continue;let sp=0,c=0;st[sp++]=s;lab[s]=next;
     while(sp){const p=st[--sp];c++;const x=p%W;
@@ -249,6 +260,7 @@ function dibujaNums(){
   if(!D||!D.numeros||!seeds||!lab)return;
   const r=cv.getBoundingClientRect(),p=paper.getBoundingClientRect(),k=r.width/W;
   nctx.save();nctx.beginPath();nctx.rect(p.left,p.top,p.width,p.height);nctx.clip();
+  if(TRAZO){nctx.save();nctx.setTransform(dpr*k,0,0,dpr*k,dpr*r.left,dpr*r.top);trazos(nctx);nctx.restore()}
   nctx.textAlign='center';nctx.textBaseline='middle';nctx.lineJoin='round';
   let fsAnt=0;
   for(const z of seeds){const x=z[0],y=z[1],n=z[2],rr=(z[3]||6)*k;
@@ -266,12 +278,12 @@ function render(){
   const rgb={};for(const n in colors)rgb[n]=hex(colors[n][0]);
   const o=out.data,hl=mark&&regNum&&sel!==null&&rgb[sel];
   const GRIS=[150,156,166],BLANCO=[255,255,255]; // franjas de marcado: gris y blanco (Julio 21:14)
-  for(let i=0,N=W*H;i<N;i++){const r=clab[i],f=fill[r];const k=L[i]/255;const j=i*4;const fg=fill[near[i]];
+  for(let i=0,N=W*H;i<N;i++){const r=clab[i],f=fill[r];const k=LV[i]/255;const j=i*4;const fg=fill[near[i]];
     if(errZone&&r===errZone){o[j]=229*k;o[j+1]=57*k;o[j+2]=53*k}
     else if(fg&&rgb[fg]){if(FOTO){o[j]=FOTO[j];o[j+1]=FOTO[j+1];o[j+2]=FOTO[j+2]}else{const c=rgb[fg];o[j]=c[0];o[j+1]=c[1];o[j+2]=c[2]}} // pintado: color limpio, sin línea ni número
     else if(f&&rgb[f]){const c=rgb[f];o[j]=c[0]*k;o[j+1]=c[1]*k;o[j+2]=c[2]*k}
     else if(hl&&regNum[r]===sel){const c=stripe[i]?GRIS:BLANCO;o[j]=c[0]*k;o[j+1]=c[1]*k;o[j+2]=c[2]*k}
-    else{o[j]=o[j+1]=o[j+2]=L[i]}o[j+3]=255}
+    else{o[j]=o[j+1]=o[j+2]=LV[i]}o[j+3]=255}
   ctx.putImageData(out,0,0);
   pideNums();
 }
@@ -376,7 +388,9 @@ $('menu').addEventListener('click',()=>{try{sessionStorage.setItem('colorear-vis
   const ve=u=>fetch(u,{method:'HEAD'}).then(r=>r.ok);ve(MENU).then(ok=>ok?MENU:ve(PRUEBAS).then(ok2=>ok2?PRUEBAS:null)).catch(()=>null).then(u=>{if(u)setTimeout(()=>location.href=u,350);else nota(T('enLaApp'))})});
 // Guardar en estudio: guarda una foto de la lámina como está ahora (el "Estudio" mostrará estas obras más adelante)
 // Julio 15-12 12:16 «las láminas no se ven igual»: la copia guardada es la lámina tal cual se ve (con sus números, sin las franjas de marcado)
-function numsEnImagen(g){if(!D||!D.numeros||!seeds||!lab)return;
+function trazos(g){if(!TRAZO||!near)return;g.strokeStyle='rgb(44,44,44)';g.lineWidth=2.6;g.lineJoin='round';g.lineCap='round';  // regla LÍNEAS: trazo 2,6 (Julio 18-12), redondeado
+  for(const t of TRAZO.z){const v=near[t.y*W+t.x];if(fill[v])continue;g.stroke(t.p)}}
+function numsEnImagen(g){trazos(g);if(!D||!D.numeros||!seeds||!lab)return;
   const k=Math.max(.05,cv.getBoundingClientRect().width/W);  // mismo tamaño de número que en pantalla a tamaño normal
   g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   for(const z of seeds){const x=z[0],y=z[1],n=z[2],rr=(z[3]||6)*k;if(fill[lab[y*W+x]])continue;
