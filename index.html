@@ -7,8 +7,7 @@
 <script src="i18n.js"></script>
 <meta name="claude:search" content="Pantalla de presentación de una app de colores para tablet. Al tocar la pantalla estalla, con sonido, una explosión de luz con rayos, chispas y polvo galáctico de todos los colores sobre un fondo azul muy oscuro, casi negro y, después, las letras de cristal en 3D de la palabra colores salen suavemente de la luz y se posan en su sitio en el centro. Luego pasa sola a la selección de dibujos.">
 <meta name="theme-color" content="#050a16">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800&family=Atkinson+Hyperlegible:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fuentes/fuentes.css">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -167,7 +166,9 @@ function size(){
   const fs=Math.min(d*.72,W*.8)/3.75;nombre.style.fontSize=fs+'px';
   $('empezar').style.top=(H-88-Math.max(26,H*.03))+'px'; // abajo, dejando aire por encima del pie
 }
-size();addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(size);
+// Lo pesado (el polvo) se prepara justo DESPUÉS de mostrar «Toca colores para empezar», para que salga al instante al abrir la app
+const luego=f=>requestAnimationFrame(()=>setTimeout(f,0));
+luego(size);addEventListener('resize',size);if(document.fonts)document.fonts.ready.then(()=>luego(size));
 // Vuelo de cada letra: sale del centro, revolotea y cae en su sitio (Web Animations, sin variables CSS)
 function vuelan(){
   if(quieto||!Element.prototype.animate)return; // sin animación: las letras se quedan quietas y visibles
@@ -316,7 +317,7 @@ $('idioma').addEventListener('click',e=>{e.stopPropagation();I18N.cambia($('idio
   const c=$('polvoToca'),g=c.getContext('2d'),luz=$('toca').querySelector('i');let capas=[],cx=0,cy=0;
   const ajusta=()=>{c.width=innerWidth;c.height=innerHeight;const r=luz.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;
     capas=[...hazPolvo(Math.hypot(innerWidth,innerHeight)/2/1.7*1.05,true),...hazPolvo(Math.min(innerWidth,innerHeight)*.42)]};
-  ajusta();addEventListener('resize',ajusta);
+  luego(ajusta);addEventListener('resize',ajusta);
   const tp=performance.now();
   const pinta=now=>{
     if(document.body.classList.contains('va'))return; // al empezar, se para
