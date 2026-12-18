@@ -46,6 +46,13 @@
    "portada_en": "laminas/flores/portada-en.jpg"
   },
   {
+   "id": "fauna",
+   "nombre": "Fauna",
+   "nombre_en": "Wildlife",
+   "portada": "laminas/fauna/portada.jpg",
+   "portada_en": "laminas/fauna/portada-en.jpg"
+  },
+  {
    "id": "fantasia",
    "nombre": "Fantasía",
    "nombre_en": "Fantasy",
