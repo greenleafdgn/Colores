@@ -14,7 +14,7 @@ es:{
   tocaEmpezar:'Toca <b>colores</b> para empezar', empezar:'Empezar',
   cambiarIdioma:'Cambiar idioma',
   // Colorear (menú y colecciones)
-  volverMenu:'Volver al menú principal', volverColecciones:'Volver a las colecciones', menu:'Menú', kofi:'Invítame a un café en Ko-fi',
+  volverMenu:'Volver al menú principal', volverColecciones:'Volver a las colecciones', menu:'Menú',
   seguir:'Seguir pintando', estudio:'Mi estudio', galeria:'Mi galería', comunidad:'Mi comunidad', ajustes:'Ajustes', ayuda:'Ayuda',
   ayudaT:'Cómo pintar',
   ayuda1:'Elige una colección y después una lámina.',
@@ -77,7 +77,7 @@ en:{
   appNombre:'colours',
   tocaEmpezar:'Tap <b>colours</b> to start', empezar:'Start',
   cambiarIdioma:'Change language',
-  volverMenu:'Back to the main menu', volverColecciones:'Back to the collections', menu:'Menu', kofi:'Buy me a coffee on Ko-fi',
+  volverMenu:'Back to the main menu', volverColecciones:'Back to the collections', menu:'Menu',
   seguir:'Keep painting', estudio:'My studio', galeria:'My gallery', comunidad:'My community', ajustes:'Settings', ayuda:'Help',
   ayudaT:'How to paint',
   ayuda1:'Choose a collection and then a picture.',

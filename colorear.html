@@ -34,11 +34,6 @@ body{min-height:100dvh;overflow:hidden;background:radial-gradient(ellipse 75% 65
 #menu{grid-column:1;justify-self:start;width:46px;height:46px;padding:0}
 #menu svg{width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 #menu.oculto{visibility:hidden}
-/* Ko-fi (Julio 16-12): 18:51 solo la taza, botón galáctico redondo arriba a la derecha (como la flecha de volver a la izquierda); abre ko-fi.com/greenleafdgn */
-#kofi{grid-column:3;justify-self:end;width:46px;height:46px;padding:0;text-decoration:none}
-/* si no cabe arriba (vertical con «Seguir pintando»), baja a la esquina de abajo a la derecha */
-#kofi.abajo{position:fixed;right:clamp(24px,4vw,56px);bottom:max(8px,env(safe-area-inset-bottom));z-index:3}
-#kofi svg{width:32px;height:32px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* MENÚ (Julio 15-12 11:26: la página intermedia desaparece, sus botones van aquí): Estudio / Galería (15-12 11:28: sin botón Colorear, ya estamos en Colorear) */
 #secciones{grid-column:2;display:flex;gap:clamp(10px,2vw,22px)}  /* 16-12 18:51 Julio: botones centrados (antes a la izquierda) */
 #cab.apretado #secciones{gap:6px}#cab.apretado #secciones .galaxy{font-size:15px;padding:0 10px}  /* si no caben (vertical con «Seguir pintando») */
@@ -122,7 +117,6 @@ h1{margin:0;font:800 clamp(30px,4.6vmin,44px)/1 "M PLUS Rounded 1c",system-ui,sa
     <button class="galaxy" id="sec-ajustes" type="button" data-t="ajustes">Ajustes</button>
     <button class="galaxy" id="sec-ayuda" type="button" data-t="ayuda">Ayuda</button>
   </nav>
-  <a class="galaxy" id="kofi" href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener" aria-label="Invítame a un café en Ko-fi" data-t-aria="kofi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10h18v9a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z" fill="#fff"/><path d="M23 12h2.5a3.5 3.5 0 0 1 0 7H23" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M14 22.5c-3-2.2-5-3.9-5-6a2.4 2.4 0 0 1 5-1 2.4 2.4 0 0 1 5 1c0 2.1-2 3.8-5 6z" fill="#ff5e5b"/></svg></a>
 </header>
 <div id="ayuda" role="dialog" aria-modal="true" aria-labelledby="ayudaT"><div class="caja">
   <h2 id="ayudaT" data-t="ayudaT">Cómo pintar</h2>
@@ -191,7 +185,7 @@ function pinta(){
   lista.classList.toggle('colec',vista.tipo==='colec');
   lista.classList.toggle('pocas',vista.tipo==='dibujos'&&n<4);lista.innerHTML=html;lista.scrollTop=0;
   lista.querySelectorAll('.galaxy,.polvo').forEach(polvoBoton);
-  $('menu').setAttribute('aria-label',T(vista.tipo==='colec'?'volverMenu':'volverColecciones'));$('menu').classList.toggle('oculto',vista.tipo==='colec');colocaKofi();  // en las colecciones no hay a dónde volver
+  $('menu').setAttribute('aria-label',T(vista.tipo==='colec'?'volverMenu':'volverColecciones'));$('menu').classList.toggle('oculto',vista.tipo==='colec');ajustaCab();  // en las colecciones no hay a dónde volver
   try{sessionStorage.setItem('colorear-vista',JSON.stringify(vista))}catch(e){}
 }
 function abreColeccion(col){vista={tipo:'dibujos',col};pinta()}
@@ -207,7 +201,7 @@ function polvoBoton(el){const c=document.createElement('canvas'),w=c.width=360,h
   for(let i=0;i<420;i++){const x=Math.random()*w,y=Math.random()*h,r=Math.random()<.9?Math.random()*.9+.3:Math.random()*1.6+1,a=.35+Math.random()*.65;
     g.fillStyle=Math.random()<.7?`rgba(255,255,255,${a})`:`hsla(${Math.random()*360},100%,75%,${a})`;g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}
   el.style.background=`url(${c.toDataURL()}) center/cover #050a16`}
-polvoBoton($('menu'));polvoBoton($('kofi'));$('kofi').addEventListener('click',()=>suena('abrir'));document.querySelectorAll('#secciones .galaxy,#nota,#ayudaOk,#ajustes .galaxy').forEach(polvoBoton);
+polvoBoton($('menu'));document.querySelectorAll('#secciones .galaxy,#nota,#ayudaOk,#ajustes .galaxy').forEach(polvoBoton);
 fetch('catalogo.json').then(r=>r.json()).then(c=>{COLECCIONES=c.colecciones||[];LAMINAS=c.laminas||[];
   // Julio 15-12 22:49: al entrar siempre se ven las colecciones (antes se recordaba la última colección abierta)
   // Julio 18-12: al terminar una lámina se vuelve a las láminas de su colección
@@ -251,12 +245,11 @@ $('sec-comunidad').addEventListener('click',()=>{suena('volver');ir('comunidad.h
 $('sec-galeria').addEventListener('click',()=>{suena('volver');if(GALERIA)ir(GALERIA);else nota(T('galeriaProx'))});
 // Seguir pintando: la última lámina abierta, si está empezada y sin terminar (si no, el botón no sale)
 function ultima(){try{const id=localStorage.getItem('colorear-actual-id'),l=LAMINAS.find(x=>x.id===id);return l&&empezada(l)&&!terminada(l)?l:null}catch(e){return null}}
-function ponSeguir(){$('sec-seguir').hidden=!ultima();colocaKofi()}
-// Ko-fi arriba a la derecha; si choca con los botones del menú, abajo a la derecha
-function colocaKofi(){const c=$('cab'),k=$('kofi'),n=$('secciones'),m=$('menu');c.classList.remove('apretado');k.classList.remove('abajo');
-  const choca=()=>{const r=n.getBoundingClientRect();return r.left<m.getBoundingClientRect().right+8||(!k.classList.contains('abajo')&&(r.right>k.getBoundingClientRect().left-8||k.getBoundingClientRect().right>c.clientWidth-parseFloat(getComputedStyle(c).paddingRight)+1))||r.right>c.clientWidth-parseFloat(getComputedStyle(c).paddingRight)+1};
-  if(choca())c.classList.add('apretado');if(choca())k.classList.add('abajo')}
-addEventListener('resize',colocaKofi);
+function ponSeguir(){$('sec-seguir').hidden=!ultima();ajustaCab()}
+// 20-12 Julio: sin botón Ko-fi. Si los botones del menú no caben, letra más pequeña
+function ajustaCab(){const c=$('cab'),n=$('secciones'),m=$('menu');c.classList.remove('apretado');
+  const r=n.getBoundingClientRect();if(r.left<m.getBoundingClientRect().right+8||r.right>c.clientWidth-parseFloat(getComputedStyle(c).paddingRight)+1)c.classList.add('apretado')}
+addEventListener('resize',ajustaCab);
 $('sec-seguir').addEventListener('click',()=>{if(!ultima())return;suena('abrir');ir(LAMINA)});
 $('sec-ayuda').addEventListener('click',()=>{suena('abrir');$('ayuda').classList.add('show');$('ayudaOk').focus()});
 // Ajustes: se guardan en localStorage 'colorear-ajustes' y los lee lamina.html
@@ -266,7 +259,7 @@ document.querySelectorAll('#ajustes .ops[data-k] .op').forEach(b=>b.addEventList
   AJ[k]=v==='true'?true:v==='false'?false:v;try{localStorage.setItem('colorear-ajustes',JSON.stringify(AJ))}catch(e){}marcaAjustes();suena('volver')}));
 // Idioma (también con la bandera de la presentación): cambia todos los textos al momento
 document.querySelectorAll('#idiomas .op').forEach(b=>b.addEventListener('click',()=>{I18N.cambia(b.dataset.l);marcaAjustes();suena('volver')}));
-I18N.alCambiar(()=>{if(LAMINAS.length||COLECCIONES.length)pinta();colocaKofi()});
+I18N.alCambiar(()=>{if(LAMINAS.length||COLECCIONES.length)pinta();ajustaCab()});
 $('sec-ajustes').addEventListener('click',()=>{suena('abrir');marcaAjustes();$('ajustes').classList.add('show');$('ajustesOk').focus()});
 $('ajustesOk').addEventListener('click',()=>{suena('volver');$('ajustes').classList.remove('show')});
 $('ajustes').addEventListener('click',e=>{if(e.target.id==='ajustes')$('ajustes').classList.remove('show')});
