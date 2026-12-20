@@ -58,13 +58,6 @@
    "nombre_en": "Fantasy",
    "portada": "laminas/fantasia/portada.jpg",
    "portada_en": "laminas/fantasia/portada-en.jpg"
-  },
-  {
-   "id": "comunidad",
-   "nombre": "Comunidad",
-   "nombre_en": "Community",
-   "portada": "laminas/comunidad/portada.jpg",
-   "portada_en": "laminas/comunidad/portada-en.jpg"
   }
  ],
  "laminas": [

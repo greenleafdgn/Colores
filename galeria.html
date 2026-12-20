@@ -33,7 +33,7 @@ body{min-height:100dvh;overflow:hidden;background:radial-gradient(ellipse 75% 65
   padding:max(18px,env(safe-area-inset-top)) 24px 0}
 #menu{justify-self:start;width:46px;height:46px;padding:0}
 #menu svg{width:24px;height:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-#pie{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;margin:0;text-align:center;font:700 clamp(16px,2vmin,20px)/1 "M PLUS Rounded 1c","Nunito",system-ui,sans-serif;letter-spacing:.04em;color:#5b6472;pointer-events:none}
+#pie{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;margin:0;display:flex;justify-content:center;align-items:center;gap:8px;font:700 clamp(16px,2vmin,20px)/1 "M PLUS Rounded 1c","Nunito",system-ui,sans-serif;letter-spacing:.04em;color:#4C7A0E;pointer-events:none}
 h1{margin:0;font:800 clamp(28px,4.4vmin,40px)/1 "M PLUS Rounded 1c",system-ui,sans-serif;letter-spacing:.03em;text-shadow:0 2px 14px rgba(190,160,255,.55)}
 /* GALERÍA (Julio 15-12 11:57): el usuario sube sus fotos y se convierten en láminas para pintar; mismo fondo */
 #lista{position:fixed;left:0;right:0;top:86px;bottom:56px;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px clamp(24px,4vw,56px) 24px}
@@ -51,33 +51,18 @@ h1{margin:0;font:800 clamp(28px,4.4vmin,40px)/1 "M PLUS Rounded 1c",system-ui,sa
 #acciones{grid-column:3;justify-self:end;display:flex;gap:12px}
 #acciones .galaxy{height:46px;padding:0 20px;font-size:18px}
 #elegir,#borrarSel{min-width:8.6em}
-#enviar{min-width:8.6em}  /* Julio 16-12: «Enviar a Comunidad» (las fotos van a una carpeta de Drive de Julio, que las revisa) */
-body.elegir #enviar{display:none}
-.obra .env{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);height:auto;padding:5px 14px;font-size:15px;white-space:nowrap}  /* Julio 15-12 22:36: Borrar fijo: mismo sitio y mismo tamaño, también al elegir */
 #borrarSel[disabled]{opacity:.5;cursor:default}
 .marca{display:none;position:absolute;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:rgba(4,7,15,.55);place-items:center;box-shadow:0 0 .6em rgba(0,0,0,.5)}
 .marca svg{width:24px;height:24px;opacity:0}
 body.elegir .marca{display:grid}
-body.elegir.env .marca{display:none}  /* enviar: una a una, sin casillas */
 body.elegir .obra.sel .marca{background:#6a3dff;box-shadow:0 0 1em 3px rgba(190,160,255,.9)}
 body.elegir .obra.sel .marca svg{opacity:1}
 body.elegir .obra.sel img{outline:4px solid #b9a0ff;outline-offset:3px}
 body.elegir #subir{opacity:.4;pointer-events:none}
 .vacio{max-width:600px;margin:4vh auto 0;text-align:center;font-size:21px;line-height:1.45;color:#d8def0}
 /* Preparando la lámina */
-#trabajo,#pregunta,#infoEnv,#datosEnv{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(4,7,15,.82);padding:16px}
-#trabajo.show,#pregunta.show,#infoEnv.show,#datosEnv.show{display:grid}
-/* Julio 16-12: al enviar se pide dónde es la foto y, opcional, el nombre (saldrá en la lámina terminada) */
-#datosEnv .caja{max-width:620px}
-#datosEnv img{display:block;max-width:100%;max-height:26vh;margin:0 auto 16px;border-radius:12px;border:2px solid rgba(255,255,255,.85)}
-#datosEnv label{display:block;text-align:left;margin:0 0 14px;font-size:19px;font-weight:700}
-#datosEnv input{display:block;width:100%;margin-top:6px;height:54px;padding:0 16px;border-radius:14px;border:2px solid rgba(255,255,255,.85);background:#060b18;color:#fff;font:400 20px "Atkinson Hyperlegible",system-ui,sans-serif}
-#datosEnv input:focus{outline:3px solid #b9a0ff;outline-offset:2px}
-#datosEnv .falta{border-color:#ff6b7a;box-shadow:0 0 .8em rgba(255,107,122,.7)}
-#datosEnv .num{margin:0 0 10px;font-size:16px;color:#aab3c2}
-#infoEnv ul{margin:0 0 20px;padding:0;list-style:none;text-align:left;display:grid;gap:12px;font-size:19px;line-height:1.35}
-#infoEnv li{display:grid;grid-template-columns:30px 1fr;gap:10px}
-#infoEnv li::before{content:'✦';color:#c9b4ff;text-align:center}
+#trabajo,#pregunta{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(4,7,15,.82);padding:16px}
+#trabajo.show,#pregunta.show{display:grid}
 .caja{max-width:560px;width:100%;border:2px solid rgba(255,255,255,.85);border-radius:26px;padding:26px;text-align:center;
   background:radial-gradient(ellipse at 50% 30%,#13224a 0%,#0a142b 60%,#060b18 100%);box-shadow:0 0 1.4em 3px rgba(190,160,255,.6)}
 .caja p{margin:0 0 16px;font-size:22px;line-height:1.35}
@@ -87,6 +72,7 @@ body.elegir #subir{opacity:.4;pointer-events:none}
 .caja .galaxy{min-width:8em}
 .nota{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:6;height:auto;padding:12px 26px;opacity:0;pointer-events:none;transition:opacity .25s}
 .nota.show{opacity:1}
+#pie .lgo{width:1.4em;height:1.4em;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
@@ -99,7 +85,7 @@ body.elegir #subir{opacity:.4;pointer-events:none}
 <canvas id="polvo" aria-hidden="true"></canvas>
 <header id="cab">
   <button class="galaxy" id="menu" type="button" aria-label="Volver a Colorear" data-t-aria="volverColorear"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
-  <div id="acciones"><button class="galaxy" id="cancelar" type="button" hidden data-t="cancelar">Cancelar</button><button class="galaxy" id="enviar" type="button" data-t="enviarComunidad">Enviar a Comunidad</button><button class="galaxy" id="elegir" type="button" data-t="borrar">Borrar</button><button class="galaxy" id="borrarSel" type="button" hidden disabled data-t="borrar">Borrar</button></div>
+  <div id="acciones"><button class="galaxy" id="cancelar" type="button" hidden data-t="cancelar">Cancelar</button><button class="galaxy" id="elegir" type="button" data-t="borrar">Borrar</button><button class="galaxy" id="borrarSel" type="button" hidden disabled data-t="borrar">Borrar</button></div>
 </header>
 <main id="lista" aria-label="Mi galería" data-t-aria="galeria">
   <button class="galaxy" id="subir" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="subirFoto">Subir una foto</span></button>
@@ -114,23 +100,9 @@ body.elegir #subir{opacity:.4;pointer-events:none}
   <p id="preguntaT" data-t="borrarDeGaleria">¿Borrar esta lámina de tu galería?</p>
   <div class="botones"><button class="galaxy" id="borrarNo" type="button" data-t="no">No</button><button class="galaxy" id="borrarSi" type="button" data-t="siBorrar">Sí, borrar</button></div>
 </div></div>
-<!-- Julio 16-12: explicar al usuario qué significa «Enviar a Comunidad» antes de elegir fotos -->
-<div id="infoEnv" role="dialog" aria-modal="true" aria-labelledby="infoEnvT"><div class="caja">
-  <p id="infoEnvT" data-t="envInfoTitulo">¿Qué es «Enviar a Comunidad»?</p>
-  <ul><li data-t="envInfo1"></li><li data-t="envInfo2"></li><li data-t="envInfo3"></li><li data-t="envInfo4"></li></ul>
-  <div class="botones"><button class="galaxy" id="infoNo" type="button" data-t="cancelar">Cancelar</button><button class="galaxy" id="infoSi" type="button" data-t="envInfoSi">Elegir fotos</button></div>
-</div></div>
-<div id="datosEnv" role="dialog" aria-modal="true" aria-labelledby="datosEnvT"><form class="caja" id="datosForm" novalidate>
-  <p id="datosEnvT" data-t="datosTitulo">Cuéntanos un poco de esta foto</p>
-  <p class="num" id="datosNum"></p>
-  <img id="datosImg" alt="">
-  <label><span data-t="dondeEs">¿Dónde es?</span><input id="lugar" maxlength="80" autocomplete="off" data-t-ph="dondeEsEj"></label>
-  <label><span data-t="tuNombre">Tu nombre (opcional)</span><input id="autor" maxlength="40" autocomplete="off" data-t-ph="tuNombreEj"></label>
-  <div class="botones"><button class="galaxy" id="datosNo" type="button" data-t="cancelar">Cancelar</button><button class="galaxy" id="datosSi" type="submit" data-t="enviar">Enviar</button></div>
-</form></div>
 <div class="nota galaxy" id="nota" role="status" aria-live="polite"></div>
 <!-- PIE DE PÁGINA -->
-<p id="pie">@greenleafdgn V.1.1</p>
+<p id="pie"><img class="lgo" src="logo.png" alt="" width="26" height="26"><span>@appgreenleafdgn V.1.1</span></p>
 <script src="conversor.js"></script>
 <script>
 {
@@ -178,69 +150,31 @@ async function pinta(){
   if(!OBRAS.length){salirElegir();caja.innerHTML='<p class="vacio">'+T('galeriaVacia')+'</p>';return}
   caja.innerHTML='<div class="fila">'+OBRAS.map((o,i)=>{const ids=['medio','dificil'].map(n=>o.id+'-'+n),fin=ids.some(terminada),em=ids.some(empezada);
     return `<button class="obra${ELEGIDAS.has(o.id)?' sel':''}" type="button" data-i="${i}" aria-label="${fin?esc(I18N.titulo(o)):T('miFoto')}, ${fechaTxt(o.fecha)}"><img src="${o.mini}" alt=""><span class="marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${
-      em&&!fin?`<span class="galaxy etq">${T('empezado')}</span>`:''}${o.enviada?`<span class="galaxy env">${T('enviada')}</span>`:''}${fin?`<span class="galaxy nom">${esc(I18N.titulo(o))}</span>`:''}<span class="fecha">${fechaTxt(o.fecha)}</span></button>`}).join('')+'</div>';
+      em&&!fin?`<span class="galaxy etq">${T('empezado')}</span>`:''}${fin?`<span class="galaxy nom">${esc(I18N.titulo(o))}</span>`:''}<span class="fecha">${fechaTxt(o.fecha)}</span></button>`}).join('')+'</div>';
   caja.querySelectorAll('.galaxy').forEach(polvoBoton)}
 // Abrir: el nivel más alto empezado, si no el medio (igual que en Colorear)
 $('obras').addEventListener('click',e=>{
   const o=e.target.closest('[data-i]');if(!o)return;const ob=OBRAS[+o.dataset.i];if(!ob)return;
-  if(document.body.classList.contains('elegir')&&MODO==='enviar'){suena('volver');enviaComunidad([ob.id]);return}  // Julio 16-12: se envían una a una: tocar la foto abre su ficha
   if(document.body.classList.contains('elegir')){if(ELEGIDAS.has(ob.id))ELEGIDAS.delete(ob.id);else ELEGIDAS.add(ob.id);o.classList.toggle('sel',ELEGIDAS.has(ob.id));o.setAttribute('aria-pressed',ELEGIDAS.has(ob.id));cuenta();return}
   // Julio 18-12: se elige nivel: Principiante (medio) o Avanzado (difícil) (nivel.js)
   suena('volver');elegirNivel(['medio','dificil'].map(nv=>({id:ob.id+'-'+nv,nivel:nv,empezada:empezada(ob.id+'-'+nv)})),
     id=>{try{localStorage.setItem('colorear-actual-id',id)}catch(e){}suena('abrir');ir('lamina.html')},polvoBoton)});
+// «Enviar a Comunidad» RETIRADO 20-12 (Julio, por seguridad): copia en retiradas/comunidad/
 // Elegir para borrar: «Borrar» arriba a la derecha -> se tocan las láminas -> «Borrar (n)» pide confirmación
 const ELEGIDAS=new Set();
-// ENVIAR A COMUNIDAD (Julio 16-12): la foto original se sube a una carpeta del Drive de Julio (Apps Script). Nadie ve a dónde va;
-// Julio la revisa y, si la aprueba, se convierte en lámina de la colección Comunidad. Mínimo de calidad: 864 x 1152.
-const COMUNIDAD_URL='https://script.google.com/macros/s/AKfycbziKA6MPv57gqVKEV_sjRYW4RhJt8fs9fryyXWGYdKE8u6MbZEtpBeba91oXrPHhw/exec';
-let MODO='borrar';  // modo de elegir: 'borrar' o 'enviar'
-const calidadOk=(w,h)=>Math.min(w,h)>=864&&Math.max(w,h)>=1152;
-function cuenta(){const n=ELEGIDAS.size,k=MODO==='enviar'?'enviar':'borrar';$('borrarSel').disabled=!n;$('borrarSel').textContent=n?`${T(k)} (${n})`:T(k)}
-function salirElegir(){document.body.classList.remove('elegir','env');ELEGIDAS.clear();$('cancelar').hidden=$('borrarSel').hidden=true;$('elegir').hidden=false;
+function cuenta(){const n=ELEGIDAS.size,k='borrar';$('borrarSel').disabled=!n;$('borrarSel').textContent=n?`${T(k)} (${n})`:T(k)}
+function salirElegir(){document.body.classList.remove('elegir');ELEGIDAS.clear();$('cancelar').hidden=$('borrarSel').hidden=true;$('elegir').hidden=false;
   document.querySelectorAll('.obra.sel').forEach(o=>o.classList.remove('sel'));cuenta()}
-$('elegir').addEventListener('click',()=>{suena('volver');if(!OBRAS.length){nota(T('nadaQueBorrar'));return}MODO='borrar';document.body.classList.add('elegir');$('elegir').hidden=true;$('cancelar').hidden=$('borrarSel').hidden=false;cuenta();
+$('elegir').addEventListener('click',()=>{suena('volver');if(!OBRAS.length){nota(T('nadaQueBorrar'));return}document.body.classList.add('elegir');$('elegir').hidden=true;$('cancelar').hidden=$('borrarSel').hidden=false;cuenta();
   nota(T('tocaParaBorrar'))});
 $('cancelar').addEventListener('click',()=>{suena('volver');salirElegir()});
-$('enviar').addEventListener('click',()=>{suena('volver');if(!OBRAS.length){nota(T('nadaQueEnviar'));return}$('infoEnv').classList.add('show');$('infoSi').focus()});
-$('infoNo').addEventListener('click',()=>{suena('volver');$('infoEnv').classList.remove('show')});
-$('infoSi').addEventListener('click',()=>{suena('volver');$('infoEnv').classList.remove('show');MODO='enviar';document.body.classList.add('elegir','env');$('elegir').hidden=true;$('cancelar').hidden=false;$('borrarSel').hidden=true;
-  nota(T('tocaParaEnviar'),3500)});
 $('borrarSel').addEventListener('click',()=>{const n=ELEGIDAS.size;if(!n)return;suena('volver');
-  const env=MODO==='enviar';if(env){enviaComunidad([...ELEGIDAS]);return}
   $('borrarSi').textContent=T('siBorrar');
-  $('preguntaT').textContent=env?(n===1?T('enviarUna'):T('enviarVarias',{n})):(n===1?T('borrarDeGaleria'):T('borrarVariasGaleria',{n}));$('pregunta').classList.add('show');$('borrarNo').focus()});
+  $('preguntaT').textContent=n===1?T('borrarDeGaleria'):T('borrarVariasGaleria',{n});$('pregunta').classList.add('show');$('borrarNo').focus()});
 $('borrarNo').addEventListener('click',()=>{$('pregunta').classList.remove('show');suena('volver')});
 $('borrarSi').addEventListener('click',async()=>{$('pregunta').classList.remove('show');const ids=[...ELEGIDAS];if(!ids.length)return;
-  if(MODO==='enviar'){await enviaComunidad(ids);return}
   for(const id of ids){try{await GALERIA_DB.borra(id);['medio','dificil'].forEach(n=>{localStorage.removeItem('colorear-'+id+'-'+n+'-v2');localStorage.removeItem('colorear-'+id+'-'+n+'-fin')})}catch(e){}}
   nota(ids.length===1?T('laminaBorrada'):T('laminasBorradas',{n:ids.length}));salirElegir();pinta()});
-// Pide «¿Dónde es?» (obligatorio) y el nombre (opcional, se recuerda) para cada foto; null = cancelado
-function pideDatos(o,j,n){return new Promise(ok=>{
-  $('datosImg').src=o.foto;$('datosNum').textContent=n>1?T('fotoDe',{j:j+1,n}):'';$('lugar').value='';$('lugar').classList.remove('falta');
-  try{$('autor').value=localStorage.getItem('colorear-autor')||''}catch(e){}
-  $('datosEnv').classList.add('show');setTimeout(()=>$('lugar').focus(),50);
-  const fin=v=>{$('datosEnv').classList.remove('show');$('datosForm').onsubmit=null;$('datosNo').onclick=null;ok(v)};
-  $('datosNo').onclick=()=>{suena('volver');fin(null)};
-  $('datosForm').onsubmit=e=>{e.preventDefault();const lugar=$('lugar').value.trim(),autor=$('autor').value.trim();
-    if(lugar.length<2){$('lugar').classList.add('falta');$('lugar').focus();nota(T('faltaLugar'));return}
-    try{localStorage.setItem('colorear-autor',autor)}catch(e){}suena('volver');fin({lugar,autor})}})}
-async function enviaComunidad(ids){
-  salirElegir();
-  let ok=0,mala=0,fallo=0;
-  for(let j=0;j<ids.length;j++){const o=OBRAS.find(x=>x.id===ids[j]);if(!o)continue;
-    try{const src=o.original||o.foto,im=await new Promise((r,k)=>{const i=new Image();i.onload=()=>r(i);i.onerror=k;i.src=src});
-      const w=im.naturalWidth,h=im.naturalHeight;
-      if(!calidadOk(w,h)){mala++;continue}
-      const datos=await pideDatos(o,j,ids.length);if(!datos)break;  // Cancelar: no se envían las que faltan
-      $('barra').style.width='0';$('trabajoT').textContent=T('enviando');$('trabajo').classList.add('show');
-      const res=await fetch(COMUNIDAD_URL,{method:'POST',body:JSON.stringify({foto:src,ancho:w,alto:h,idioma:I18N.idioma||'',lugar:datos.lugar,nombre:datos.autor})});
-      const d=await res.json();
-      if(d.ok){ok++;o.enviada=new Date().toISOString();try{await GALERIA_DB.pon(o)}catch(e){}}
-      else if(d.motivo==='poca-calidad')mala++;else fallo++}
-    catch(e){console.error(e);fallo++}
-    $('barra').style.width='100%';$('trabajo').classList.remove('show')}
-  $('trabajo').classList.remove('show');if(!ok&&!mala&&!fallo)return;
-  nota(fallo?T('envioFallido'):mala&&!ok?T('pocaCalidad'):mala?T('enviadasAlgunas',{n:ok,m:mala}):ok===1?T('fotoEnviada'):T('fotosEnviadas',{n:ok}),5000);pinta()}
 // SUBIR UNA FOTO: se convierte en dos láminas (medio y difícil) con el mismo criterio que las nuestras
 $('subir').addEventListener('click',()=>{suena('abrir');$('archivo').click()});
 $('archivo').addEventListener('change',async()=>{const f=$('archivo').files[0];$('archivo').value='';if(!f)return;
@@ -254,10 +188,6 @@ async function nuevaLamina(f){
   const LADO=1152,k=LADO/Math.max(im.naturalWidth,im.naturalHeight),W=Math.round(im.naturalWidth*k)&~1,H=Math.round(im.naturalHeight*k)&~1;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);
   const foto=c.toDataURL('image/jpeg',.88),rgba=g.getImageData(0,0,W,H).data;
-  // original para «Enviar a Comunidad»: lado largo hasta 2304 (calidad ideal 1728 x 2304), sin agrandar
-  const k2=Math.min(1,2304/Math.max(im.naturalWidth,im.naturalHeight)),oc=document.createElement('canvas');
-  oc.width=Math.round(im.naturalWidth*k2);oc.height=Math.round(im.naturalHeight*k2);oc.getContext('2d').drawImage(im,0,0,oc.width,oc.height);
-  const original=oc.toDataURL('image/jpeg',.9);
   const niveles={};const NV=['medio','dificil'];
   for(let j=0;j<NV.length;j++){const nv=NV[j];
     $('trabajoT').textContent=j?T('preparandoDificil'):T('preparando');
@@ -275,12 +205,10 @@ async function nuevaLamina(f){
   delete niveles._lc;delete niveles._z;
   const ahora=new Date(),id='galeria-'+ahora.getTime();
   const titulo='Mi foto del '+ahora.toLocaleDateString('es-ES',{day:'numeric',month:'long'});
-  await GALERIA_DB.pon({id,titulo,fecha:ahora.toISOString(),foto,original,mini:mc.toDataURL('image/jpeg',.85),niveles})}
+  await GALERIA_DB.pon({id,titulo,fecha:ahora.toISOString(),foto,mini:mc.toDataURL('image/jpeg',.85),niveles})}
 $('menu').addEventListener('click',()=>{suena('volver');ir('colorear.html')});
-polvoBoton($('menu'));['subir','borrarNo','borrarSi','nota','elegir','enviar','cancelar','borrarSel','infoNo','infoSi','datosNo','datosSi'].forEach(i=>polvoBoton($(i)));
-// Desde Mi comunidad («Enviar una foto», Julio 16-12): abrir la explicación de «Enviar a Comunidad» al llegar
-let ENVIAR_AL_ENTRAR=false;try{ENVIAR_AL_ENTRAR=sessionStorage.getItem('colorear-galeria-enviar')==='1';sessionStorage.removeItem('colorear-galeria-enviar')}catch(e){}
-pinta().then(()=>{if(!ENVIAR_AL_ENTRAR)return;if(OBRAS.length){$('infoEnv').classList.add('show');$('infoSi').focus()}else nota(T('primeroSube'),4000)});
+polvoBoton($('menu'));['subir','borrarNo','borrarSi','nota','elegir','cancelar','borrarSel'].forEach(i=>polvoBoton($(i)));
+pinta();
 // Polvo de estrellas del fondo, dibujado una sola vez (igual que el menú)
 const cv=$('polvo'),cx=cv.getContext('2d');
 function polvo(){

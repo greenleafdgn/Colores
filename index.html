@@ -51,7 +51,7 @@ body.sale{transition:opacity .7s;opacity:0}
 #empezar:focus-visible{outline:4px solid #e0a100;outline-offset:4px}
 @keyframes galaxia{to{filter:hue-rotate(360deg)}}
 /* Pie de página: texto pequeño, centrado, gris oscuro */
-#pie{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:4;margin:0;text-align:center;font:700 clamp(16px,2vmin,20px)/1 "M PLUS Rounded 1c","Nunito",system-ui,sans-serif;letter-spacing:.04em;color:#5b6472;opacity:0;animation:aparece 1.2s ease-out 5s forwards;pointer-events:none}
+#pie{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:4;margin:0;display:flex;justify-content:center;align-items:center;gap:8px;font:700 clamp(16px,2vmin,20px)/1 "M PLUS Rounded 1c","Nunito",system-ui,sans-serif;letter-spacing:.04em;color:#4C7A0E;opacity:0;animation:aparece 1.2s ease-out 5s forwards;pointer-events:none}
 /* Pantalla inicial «Toca para empezar»: el iPad no deja sonar nada hasta que se toca la pantalla */
 body:not(.va) .lienzo *{animation-play-state:paused!important}
 body:not(.va) #pie{animation-play-state:paused!important}
@@ -78,6 +78,7 @@ body.va #toca{opacity:0;pointer-events:none}
 #idioma:active{transform:scale(.93)}
 #idioma:focus-visible{outline:4px solid #e0a100;outline-offset:4px}
 @media(orientation:portrait){#idioma{width:60px;height:40px}}
+#pie .lgo{width:1.4em;height:1.4em;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
@@ -100,7 +101,7 @@ body.va #toca{opacity:0;pointer-events:none}
 <!-- IDIOMA: bandera del otro idioma; al tocarla cambia toda la app (textos en i18n.js) -->
 <button id="idioma" type="button"></button>
 <!-- PIE DE PÁGINA: se puede cambiar el texto aquí -->
-<p id="pie">@greenleafdgn V.1.1</p>
+<p id="pie"><img class="lgo" src="logo.png" alt="" width="26" height="26"><span>@appgreenleafdgn V.1.1</span></p>
 <script>
 {
 const SIGUIENTE='colorear.html';  // Julio 15-12: sin página intermedia, el menú está en Colorear
