@@ -53,6 +53,13 @@
    "portada_en": "laminas/fauna/portada-en.jpg"
   },
   {
+   "id": "mundo-magico",
+   "nombre": "Mundo mágico",
+   "nombre_en": "Magical World",
+   "portada": "laminas/mundo-magico/portada.jpg",
+   "portada_en": "laminas/mundo-magico/portada-en.jpg"
+  },
+  {
    "id": "fantasia",
    "nombre": "Fantasía",
    "nombre_en": "Fantasy",
@@ -32588,6 +32595,4874 @@
     ]
    },
    "trazo": "laminas/fantasia/unicornio/dificil/trazo.json"
+  },
+  {
+   "id": "bosque-medio",
+   "titulo": "El bosque encantado",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/bosque/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/bosque/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/bosque/medio/trazo.json",
+   "foto": "laminas/mundo-magico/bosque/foto.jpg",
+   "mini": "laminas/mundo-magico/bosque/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/bosque/mini.jpg",
+   "numeros": true,
+   "nzonas": 191,
+   "colores": {
+    "1": [
+     "#e8cea4",
+     "Tono 1"
+    ],
+    "2": [
+     "#bed4c7",
+     "Tono 2"
+    ],
+    "3": [
+     "#add6cf",
+     "Tono 3"
+    ],
+    "4": [
+     "#8cbdcb",
+     "Tono 4"
+    ],
+    "5": [
+     "#d2a887",
+     "Tono 5"
+    ],
+    "6": [
+     "#97b4aa",
+     "Tono 6"
+    ],
+    "7": [
+     "#92aec7",
+     "Tono 7"
+    ],
+    "8": [
+     "#79aaad",
+     "Tono 8"
+    ],
+    "9": [
+     "#869d97",
+     "Tono 9"
+    ],
+    "10": [
+     "#a98cbc",
+     "Tono 10"
+    ],
+    "11": [
+     "#c87f91",
+     "Tono 11"
+    ],
+    "12": [
+     "#8e8c56",
+     "Tono 12"
+    ],
+    "13": [
+     "#8e8467",
+     "Tono 13"
+    ],
+    "14": [
+     "#9e7b6b",
+     "Tono 14"
+    ],
+    "15": [
+     "#6e8781",
+     "Tono 15"
+    ],
+    "16": [
+     "#b16c85",
+     "Tono 16"
+    ],
+    "17": [
+     "#907d5f",
+     "Tono 17"
+    ],
+    "18": [
+     "#69829a",
+     "Tono 18"
+    ],
+    "19": [
+     "#7a7d6a",
+     "Tono 19"
+    ],
+    "20": [
+     "#7b7e57",
+     "Tono 20"
+    ],
+    "21": [
+     "#687e79",
+     "Tono 21"
+    ],
+    "22": [
+     "#6c7c83",
+     "Tono 22"
+    ],
+    "23": [
+     "#81738f",
+     "Tono 23"
+    ],
+    "24": [
+     "#757b4e",
+     "Tono 24"
+    ],
+    "25": [
+     "#8e6963",
+     "Tono 25"
+    ],
+    "26": [
+     "#616c85",
+     "Tono 26"
+    ],
+    "27": [
+     "#8d5a84",
+     "Tono 27"
+    ],
+    "28": [
+     "#616896",
+     "Tono 28"
+    ],
+    "29": [
+     "#955a60",
+     "Tono 29"
+    ],
+    "30": [
+     "#616d51",
+     "Tono 30"
+    ],
+    "31": [
+     "#4a6675",
+     "Tono 31"
+    ],
+    "32": [
+     "#5e6458",
+     "Tono 32"
+    ],
+    "33": [
+     "#885068",
+     "Tono 33"
+    ],
+    "34": [
+     "#5d597e",
+     "Tono 34"
+    ],
+    "35": [
+     "#8a4561",
+     "Tono 35"
+    ],
+    "36": [
+     "#56595d",
+     "Tono 36"
+    ],
+    "37": [
+     "#4a5963",
+     "Tono 37"
+    ],
+    "38": [
+     "#4b5770",
+     "Tono 38"
+    ],
+    "39": [
+     "#40574a",
+     "Tono 39"
+    ],
+    "40": [
+     "#6c465a",
+     "Tono 40"
+    ],
+    "41": [
+     "#5e4b3d",
+     "Tono 41"
+    ],
+    "42": [
+     "#4d487b",
+     "Tono 42"
+    ],
+    "43": [
+     "#414d43",
+     "Tono 43"
+    ],
+    "44": [
+     "#484b42",
+     "Tono 44"
+    ],
+    "45": [
+     "#51493c",
+     "Tono 45"
+    ],
+    "46": [
+     "#33485a",
+     "Tono 46"
+    ],
+    "47": [
+     "#5e3759",
+     "Tono 47"
+    ],
+    "48": [
+     "#374067",
+     "Tono 48"
+    ],
+    "49": [
+     "#373f46",
+     "Tono 49"
+    ],
+    "50": [
+     "#303a33",
+     "Tono 50"
+    ],
+    "51": [
+     "#442c48",
+     "Tono 51"
+    ],
+    "52": [
+     "#2c2f59",
+     "Tono 52"
+    ],
+    "53": [
+     "#263139",
+     "Tono 53"
+    ],
+    "54": [
+     "#371f41",
+     "Tono 54"
+    ],
+    "55": [
+     "#26262e",
+     "Tono 55"
+    ]
+   },
+   "titulo_en": "The enchanted forest"
+  },
+  {
+   "id": "bosque-dificil",
+   "titulo": "El bosque encantado",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/bosque/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/bosque/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/bosque/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/bosque/foto.jpg",
+   "mini": "laminas/mundo-magico/bosque/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/bosque/mini.jpg",
+   "numeros": true,
+   "nzonas": 503,
+   "colores": {
+    "1": [
+     "#dae7e4",
+     "Tono 1"
+    ],
+    "2": [
+     "#cddfbc",
+     "Tono 2"
+    ],
+    "3": [
+     "#b5d6d0",
+     "Tono 3"
+    ],
+    "4": [
+     "#9dcbde",
+     "Tono 4"
+    ],
+    "5": [
+     "#ddb682",
+     "Tono 5"
+    ],
+    "6": [
+     "#aac1a0",
+     "Tono 6"
+    ],
+    "7": [
+     "#98bab3",
+     "Tono 7"
+    ],
+    "8": [
+     "#89bbbc",
+     "Tono 8"
+    ],
+    "9": [
+     "#baabbe",
+     "Tono 9"
+    ],
+    "10": [
+     "#8db5cc",
+     "Tono 10"
+    ],
+    "11": [
+     "#91b6b0",
+     "Tono 11"
+    ],
+    "12": [
+     "#cca693",
+     "Tono 12"
+    ],
+    "13": [
+     "#cca587",
+     "Tono 13"
+    ],
+    "14": [
+     "#c996d0",
+     "Tono 14"
+    ],
+    "15": [
+     "#83b0a0",
+     "Tono 15"
+    ],
+    "16": [
+     "#97ab91",
+     "Tono 16"
+    ],
+    "17": [
+     "#a8a369",
+     "Tono 17"
+    ],
+    "18": [
+     "#7aa6a8",
+     "Tono 18"
+    ],
+    "19": [
+     "#84a1b6",
+     "Tono 19"
+    ],
+    "20": [
+     "#9e9e51",
+     "Tono 20"
+    ],
+    "21": [
+     "#869bbf",
+     "Tono 21"
+    ],
+    "22": [
+     "#829d8f",
+     "Tono 22"
+    ],
+    "23": [
+     "#75999b",
+     "Tono 23"
+    ],
+    "24": [
+     "#b3896b",
+     "Tono 24"
+    ],
+    "25": [
+     "#979056",
+     "Tono 25"
+    ],
+    "26": [
+     "#928c68",
+     "Tono 26"
+    ],
+    "27": [
+     "#ba7a78",
+     "Tono 27"
+    ],
+    "28": [
+     "#878c74",
+     "Tono 28"
+    ],
+    "29": [
+     "#868988",
+     "Tono 29"
+    ],
+    "30": [
+     "#758d76",
+     "Tono 30"
+    ],
+    "31": [
+     "#6a8988",
+     "Tono 31"
+    ],
+    "32": [
+     "#8e79aa",
+     "Tono 32"
+    ],
+    "33": [
+     "#6586a3",
+     "Tono 33"
+    ],
+    "34": [
+     "#977c5b",
+     "Tono 34"
+    ],
+    "35": [
+     "#62838c",
+     "Tono 35"
+    ],
+    "36": [
+     "#ac6780",
+     "Tono 36"
+    ],
+    "37": [
+     "#837a5f",
+     "Tono 37"
+    ],
+    "38": [
+     "#776fab",
+     "Tono 38"
+    ],
+    "39": [
+     "#757a4a",
+     "Tono 39"
+    ],
+    "40": [
+     "#727b4f",
+     "Tono 40"
+    ],
+    "41": [
+     "#9e656b",
+     "Tono 41"
+    ],
+    "42": [
+     "#946a5b",
+     "Tono 42"
+    ],
+    "43": [
+     "#647870",
+     "Tono 43"
+    ],
+    "44": [
+     "#77726c",
+     "Tono 44"
+    ],
+    "45": [
+     "#93618f",
+     "Tono 45"
+    ],
+    "46": [
+     "#7a724c",
+     "Tono 46"
+    ],
+    "47": [
+     "#84695d",
+     "Tono 47"
+    ],
+    "48": [
+     "#646b96",
+     "Tono 48"
+    ],
+    "49": [
+     "#9a5572",
+     "Tono 49"
+    ],
+    "50": [
+     "#676b60",
+     "Tono 50"
+    ],
+    "51": [
+     "#756846",
+     "Tono 51"
+    ],
+    "52": [
+     "#646c44",
+     "Tono 52"
+    ],
+    "53": [
+     "#676574",
+     "Tono 53"
+    ],
+    "54": [
+     "#5a6a5f",
+     "Tono 54"
+    ],
+    "55": [
+     "#666094",
+     "Tono 55"
+    ],
+    "56": [
+     "#666557",
+     "Tono 56"
+    ],
+    "57": [
+     "#486776",
+     "Tono 57"
+    ],
+    "58": [
+     "#586552",
+     "Tono 58"
+    ],
+    "59": [
+     "#4d656c",
+     "Tono 59"
+    ],
+    "60": [
+     "#6c5954",
+     "Tono 60"
+    ],
+    "61": [
+     "#86486a",
+     "Tono 61"
+    ],
+    "62": [
+     "#4a5b73",
+     "Tono 62"
+    ],
+    "63": [
+     "#515b60",
+     "Tono 63"
+    ],
+    "64": [
+     "#604f3e",
+     "Tono 64"
+    ],
+    "65": [
+     "#514a81",
+     "Tono 65"
+    ],
+    "66": [
+     "#425540",
+     "Tono 66"
+    ],
+    "67": [
+     "#3f5363",
+     "Tono 67"
+    ],
+    "68": [
+     "#584860",
+     "Tono 68"
+    ],
+    "69": [
+     "#6a3c60",
+     "Tono 69"
+    ],
+    "70": [
+     "#454a4a",
+     "Tono 70"
+    ],
+    "71": [
+     "#414b3d",
+     "Tono 71"
+    ],
+    "72": [
+     "#564143",
+     "Tono 72"
+    ],
+    "73": [
+     "#3c465f",
+     "Tono 73"
+    ],
+    "74": [
+     "#484438",
+     "Tono 74"
+    ],
+    "75": [
+     "#3d3f6d",
+     "Tono 75"
+    ],
+    "76": [
+     "#5c3557",
+     "Tono 76"
+    ],
+    "77": [
+     "#4d384e",
+     "Tono 77"
+    ],
+    "78": [
+     "#334142",
+     "Tono 78"
+    ],
+    "79": [
+     "#353a63",
+     "Tono 79"
+    ],
+    "80": [
+     "#2e3942",
+     "Tono 80"
+    ],
+    "81": [
+     "#3d3433",
+     "Tono 81"
+    ],
+    "82": [
+     "#353547",
+     "Tono 82"
+    ],
+    "83": [
+     "#492a4c",
+     "Tono 83"
+    ],
+    "84": [
+     "#243055",
+     "Tono 84"
+    ],
+    "85": [
+     "#232f35",
+     "Tono 85"
+    ],
+    "86": [
+     "#252853",
+     "Tono 86"
+    ],
+    "87": [
+     "#2e282c",
+     "Tono 87"
+    ],
+    "88": [
+     "#341d3d",
+     "Tono 88"
+    ],
+    "89": [
+     "#1f252b",
+     "Tono 89"
+    ]
+   },
+   "titulo_en": "The enchanted forest"
+  },
+  {
+   "id": "islas-medio",
+   "titulo": "Las islas flotantes",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/islas/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/islas/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/islas/medio/trazo.json",
+   "foto": "laminas/mundo-magico/islas/foto.jpg",
+   "mini": "laminas/mundo-magico/islas/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/islas/mini.jpg",
+   "numeros": true,
+   "nzonas": 193,
+   "colores": {
+    "1": [
+     "#c8e9d1",
+     "Tono 1"
+    ],
+    "2": [
+     "#f3dbae",
+     "Tono 2"
+    ],
+    "3": [
+     "#e1c2a1",
+     "Tono 3"
+    ],
+    "4": [
+     "#cfbdae",
+     "Tono 4"
+    ],
+    "5": [
+     "#9fc6bf",
+     "Tono 5"
+    ],
+    "6": [
+     "#80cac5",
+     "Tono 6"
+    ],
+    "7": [
+     "#b6bac1",
+     "Tono 7"
+    ],
+    "8": [
+     "#d1adb8",
+     "Tono 8"
+    ],
+    "9": [
+     "#cfaa9b",
+     "Tono 9"
+    ],
+    "10": [
+     "#cba970",
+     "Tono 10"
+    ],
+    "11": [
+     "#c4a298",
+     "Tono 11"
+    ],
+    "12": [
+     "#ca9f65",
+     "Tono 12"
+    ],
+    "13": [
+     "#bd9d98",
+     "Tono 13"
+    ],
+    "14": [
+     "#bc929c",
+     "Tono 14"
+    ],
+    "15": [
+     "#929fa7",
+     "Tono 15"
+    ],
+    "16": [
+     "#839cae",
+     "Tono 16"
+    ],
+    "17": [
+     "#b18ea3",
+     "Tono 17"
+    ],
+    "18": [
+     "#b59265",
+     "Tono 18"
+    ],
+    "19": [
+     "#a48fa9",
+     "Tono 19"
+    ],
+    "20": [
+     "#9b8c81",
+     "Tono 20"
+    ],
+    "21": [
+     "#b38285",
+     "Tono 21"
+    ],
+    "22": [
+     "#8b8d90",
+     "Tono 22"
+    ],
+    "23": [
+     "#6593a0",
+     "Tono 23"
+    ],
+    "24": [
+     "#8e8d66",
+     "Tono 24"
+    ],
+    "25": [
+     "#948965",
+     "Tono 25"
+    ],
+    "26": [
+     "#957f9f",
+     "Tono 26"
+    ],
+    "27": [
+     "#bf6c8c",
+     "Tono 27"
+    ],
+    "28": [
+     "#91788f",
+     "Tono 28"
+    ],
+    "29": [
+     "#877f69",
+     "Tono 29"
+    ],
+    "30": [
+     "#8375a4",
+     "Tono 30"
+    ],
+    "31": [
+     "#8b767f",
+     "Tono 31"
+    ],
+    "32": [
+     "#61758e",
+     "Tono 32"
+    ],
+    "33": [
+     "#79736b",
+     "Tono 33"
+    ],
+    "34": [
+     "#6a7665",
+     "Tono 34"
+    ],
+    "35": [
+     "#706c95",
+     "Tono 35"
+    ],
+    "36": [
+     "#7f6287",
+     "Tono 36"
+    ],
+    "37": [
+     "#77675d",
+     "Tono 37"
+    ],
+    "38": [
+     "#706486",
+     "Tono 38"
+    ],
+    "39": [
+     "#766082",
+     "Tono 39"
+    ],
+    "40": [
+     "#5c5d6d",
+     "Tono 40"
+    ],
+    "41": [
+     "#5e604e",
+     "Tono 41"
+    ],
+    "42": [
+     "#445c79",
+     "Tono 42"
+    ],
+    "43": [
+     "#4e548c",
+     "Tono 43"
+    ],
+    "44": [
+     "#63498b",
+     "Tono 44"
+    ],
+    "45": [
+     "#4f515c",
+     "Tono 45"
+    ],
+    "46": [
+     "#5d4468",
+     "Tono 46"
+    ],
+    "47": [
+     "#4a4943",
+     "Tono 47"
+    ],
+    "48": [
+     "#47446e",
+     "Tono 48"
+    ],
+    "49": [
+     "#37417e",
+     "Tono 49"
+    ],
+    "50": [
+     "#3f434e",
+     "Tono 50"
+    ],
+    "51": [
+     "#4c403b",
+     "Tono 51"
+    ],
+    "52": [
+     "#3c3e4e",
+     "Tono 52"
+    ],
+    "53": [
+     "#2d2d32",
+     "Tono 53"
+    ],
+    "54": [
+     "#22202e",
+     "Tono 54"
+    ]
+   },
+   "titulo_en": "The floating islands"
+  },
+  {
+   "id": "islas-dificil",
+   "titulo": "Las islas flotantes",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/islas/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/islas/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/islas/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/islas/foto.jpg",
+   "mini": "laminas/mundo-magico/islas/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/islas/mini.jpg",
+   "numeros": true,
+   "nzonas": 492,
+   "colores": {
+    "1": [
+     "#f2deb0",
+     "Tono 1"
+    ],
+    "2": [
+     "#bfe9d4",
+     "Tono 2"
+    ],
+    "3": [
+     "#efd4b0",
+     "Tono 3"
+    ],
+    "4": [
+     "#c7c8d0",
+     "Tono 4"
+    ],
+    "5": [
+     "#8ed5d1",
+     "Tono 5"
+    ],
+    "6": [
+     "#e1c19c",
+     "Tono 6"
+    ],
+    "7": [
+     "#d6bfad",
+     "Tono 7"
+    ],
+    "8": [
+     "#e2bd73",
+     "Tono 8"
+    ],
+    "9": [
+     "#a8c0c4",
+     "Tono 9"
+    ],
+    "10": [
+     "#d2b1d4",
+     "Tono 10"
+    ],
+    "11": [
+     "#d6b3a9",
+     "Tono 11"
+    ],
+    "12": [
+     "#d6b19b",
+     "Tono 12"
+    ],
+    "13": [
+     "#a2b8bf",
+     "Tono 13"
+    ],
+    "14": [
+     "#83bfbe",
+     "Tono 14"
+    ],
+    "15": [
+     "#c49da8",
+     "Tono 15"
+    ],
+    "16": [
+     "#c2a25f",
+     "Tono 16"
+    ],
+    "17": [
+     "#a6a4a4",
+     "Tono 17"
+    ],
+    "18": [
+     "#9ba3be",
+     "Tono 18"
+    ],
+    "19": [
+     "#b3a273",
+     "Tono 19"
+    ],
+    "20": [
+     "#bf9e77",
+     "Tono 20"
+    ],
+    "21": [
+     "#bc9b8d",
+     "Tono 21"
+    ],
+    "22": [
+     "#6cabb4",
+     "Tono 22"
+    ],
+    "23": [
+     "#c09797",
+     "Tono 23"
+    ],
+    "24": [
+     "#b29e6e",
+     "Tono 24"
+    ],
+    "25": [
+     "#bf8fc7",
+     "Tono 25"
+    ],
+    "26": [
+     "#88a1b0",
+     "Tono 26"
+    ],
+    "27": [
+     "#ba91a0",
+     "Tono 27"
+    ],
+    "28": [
+     "#a48fa6",
+     "Tono 28"
+    ],
+    "29": [
+     "#6e9bad",
+     "Tono 29"
+    ],
+    "30": [
+     "#a89089",
+     "Tono 30"
+    ],
+    "31": [
+     "#a39467",
+     "Tono 31"
+    ],
+    "32": [
+     "#d17a8e",
+     "Tono 32"
+    ],
+    "33": [
+     "#a68d79",
+     "Tono 33"
+    ],
+    "34": [
+     "#959273",
+     "Tono 34"
+    ],
+    "35": [
+     "#a9868a",
+     "Tono 35"
+    ],
+    "36": [
+     "#858ca1",
+     "Tono 36"
+    ],
+    "37": [
+     "#a48295",
+     "Tono 37"
+    ],
+    "38": [
+     "#95867c",
+     "Tono 38"
+    ],
+    "39": [
+     "#a1816c",
+     "Tono 39"
+    ],
+    "40": [
+     "#8f895c",
+     "Tono 40"
+    ],
+    "41": [
+     "#5d8f9a",
+     "Tono 41"
+    ],
+    "42": [
+     "#7a879d",
+     "Tono 42"
+    ],
+    "43": [
+     "#8e7fa6",
+     "Tono 43"
+    ],
+    "44": [
+     "#7e816c",
+     "Tono 44"
+    ],
+    "45": [
+     "#638394",
+     "Tono 45"
+    ],
+    "46": [
+     "#947687",
+     "Tono 46"
+    ],
+    "47": [
+     "#7d7e52",
+     "Tono 47"
+    ],
+    "48": [
+     "#996e78",
+     "Tono 48"
+    ],
+    "49": [
+     "#88756b",
+     "Tono 49"
+    ],
+    "50": [
+     "#826f92",
+     "Tono 50"
+    ],
+    "51": [
+     "#7870a4",
+     "Tono 51"
+    ],
+    "52": [
+     "#846882",
+     "Tono 52"
+    ],
+    "53": [
+     "#626f8f",
+     "Tono 53"
+    ],
+    "54": [
+     "#7c6a62",
+     "Tono 54"
+    ],
+    "55": [
+     "#816678",
+     "Tono 55"
+    ],
+    "56": [
+     "#8f589a",
+     "Tono 56"
+    ],
+    "57": [
+     "#74658f",
+     "Tono 57"
+    ],
+    "58": [
+     "#616c6a",
+     "Tono 58"
+    ],
+    "59": [
+     "#93575f",
+     "Tono 59"
+    ],
+    "60": [
+     "#6d674e",
+     "Tono 60"
+    ],
+    "61": [
+     "#735c94",
+     "Tono 61"
+    ],
+    "62": [
+     "#685f94",
+     "Tono 62"
+    ],
+    "63": [
+     "#735d7f",
+     "Tono 63"
+    ],
+    "64": [
+     "#64654a",
+     "Tono 64"
+    ],
+    "65": [
+     "#586570",
+     "Tono 65"
+    ],
+    "66": [
+     "#4e5e79",
+     "Tono 66"
+    ],
+    "67": [
+     "#5a5a5a",
+     "Tono 67"
+    ],
+    "68": [
+     "#5c5863",
+     "Tono 68"
+    ],
+    "69": [
+     "#5d5377",
+     "Tono 69"
+    ],
+    "70": [
+     "#49528b",
+     "Tono 70"
+    ],
+    "71": [
+     "#594d48",
+     "Tono 71"
+    ],
+    "72": [
+     "#504c52",
+     "Tono 72"
+    ],
+    "73": [
+     "#485042",
+     "Tono 73"
+    ],
+    "74": [
+     "#3d4b65",
+     "Tono 74"
+    ],
+    "75": [
+     "#603e6c",
+     "Tono 75"
+    ],
+    "76": [
+     "#43437f",
+     "Tono 76"
+    ],
+    "77": [
+     "#43406c",
+     "Tono 77"
+    ],
+    "78": [
+     "#363c78",
+     "Tono 78"
+    ],
+    "79": [
+     "#3c4241",
+     "Tono 79"
+    ],
+    "80": [
+     "#473c34",
+     "Tono 80"
+    ],
+    "81": [
+     "#3a3c4c",
+     "Tono 81"
+    ],
+    "82": [
+     "#413a3d",
+     "Tono 82"
+    ],
+    "83": [
+     "#30313f",
+     "Tono 83"
+    ],
+    "84": [
+     "#1e2c30",
+     "Tono 84"
+    ],
+    "85": [
+     "#2c262b",
+     "Tono 85"
+    ],
+    "86": [
+     "#201f2d",
+     "Tono 86"
+    ]
+   },
+   "titulo_en": "The floating islands"
+  },
+  {
+   "id": "cueva-medio",
+   "titulo": "La cueva de cristal",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/cueva/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/cueva/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/cueva/medio/trazo.json",
+   "foto": "laminas/mundo-magico/cueva/foto.jpg",
+   "mini": "laminas/mundo-magico/cueva/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/cueva/mini.jpg",
+   "numeros": true,
+   "nzonas": 202,
+   "colores": {
+    "1": [
+     "#f1d8a1",
+     "Tono 1"
+    ],
+    "2": [
+     "#a0c1c1",
+     "Tono 2"
+    ],
+    "3": [
+     "#e5b06a",
+     "Tono 3"
+    ],
+    "4": [
+     "#d8ae7d",
+     "Tono 4"
+    ],
+    "5": [
+     "#c6a47b",
+     "Tono 5"
+    ],
+    "6": [
+     "#7dacad",
+     "Tono 6"
+    ],
+    "7": [
+     "#c59a85",
+     "Tono 7"
+    ],
+    "8": [
+     "#c89b64",
+     "Tono 8"
+    ],
+    "9": [
+     "#b99b8e",
+     "Tono 9"
+    ],
+    "10": [
+     "#b28db4",
+     "Tono 10"
+    ],
+    "11": [
+     "#98979b",
+     "Tono 11"
+    ],
+    "12": [
+     "#a59381",
+     "Tono 12"
+    ],
+    "13": [
+     "#9489b0",
+     "Tono 13"
+    ],
+    "14": [
+     "#7d9299",
+     "Tono 14"
+    ],
+    "15": [
+     "#a1867c",
+     "Tono 15"
+    ],
+    "16": [
+     "#a28096",
+     "Tono 16"
+    ],
+    "17": [
+     "#a4806c",
+     "Tono 17"
+    ],
+    "18": [
+     "#97856c",
+     "Tono 18"
+    ],
+    "19": [
+     "#9f7f6a",
+     "Tono 19"
+    ],
+    "20": [
+     "#708894",
+     "Tono 20"
+    ],
+    "21": [
+     "#5c818c",
+     "Tono 21"
+    ],
+    "22": [
+     "#95755f",
+     "Tono 22"
+    ],
+    "23": [
+     "#637790",
+     "Tono 23"
+    ],
+    "24": [
+     "#807175",
+     "Tono 24"
+    ],
+    "25": [
+     "#7f6d65",
+     "Tono 25"
+    ],
+    "26": [
+     "#766f71",
+     "Tono 26"
+    ],
+    "27": [
+     "#706d84",
+     "Tono 27"
+    ],
+    "28": [
+     "#776863",
+     "Tono 28"
+    ],
+    "29": [
+     "#756773",
+     "Tono 29"
+    ],
+    "30": [
+     "#836356",
+     "Tono 30"
+    ],
+    "31": [
+     "#736768",
+     "Tono 31"
+    ],
+    "32": [
+     "#7a5d5c",
+     "Tono 32"
+    ],
+    "33": [
+     "#48677d",
+     "Tono 33"
+    ],
+    "34": [
+     "#586374",
+     "Tono 34"
+    ],
+    "35": [
+     "#7a5b51",
+     "Tono 35"
+    ],
+    "36": [
+     "#7c564c",
+     "Tono 36"
+    ],
+    "37": [
+     "#695c53",
+     "Tono 37"
+    ],
+    "38": [
+     "#675a6b",
+     "Tono 38"
+    ],
+    "39": [
+     "#794e86",
+     "Tono 39"
+    ],
+    "40": [
+     "#6d4ba4",
+     "Tono 40"
+    ],
+    "41": [
+     "#515361",
+     "Tono 41"
+    ],
+    "42": [
+     "#614f50",
+     "Tono 42"
+    ],
+    "43": [
+     "#425060",
+     "Tono 43"
+    ],
+    "44": [
+     "#514d4a",
+     "Tono 44"
+    ],
+    "45": [
+     "#59485a",
+     "Tono 45"
+    ],
+    "46": [
+     "#50444c",
+     "Tono 46"
+    ],
+    "47": [
+     "#444657",
+     "Tono 47"
+    ],
+    "48": [
+     "#44435c",
+     "Tono 48"
+    ],
+    "49": [
+     "#42424d",
+     "Tono 49"
+    ],
+    "50": [
+     "#403e4f",
+     "Tono 50"
+    ],
+    "51": [
+     "#3d333f",
+     "Tono 51"
+    ],
+    "52": [
+     "#392f42",
+     "Tono 52"
+    ],
+    "53": [
+     "#2f2b38",
+     "Tono 53"
+    ],
+    "54": [
+     "#272c37",
+     "Tono 54"
+    ],
+    "55": [
+     "#1b1b2b",
+     "Tono 55"
+    ],
+    "56": [
+     "#111220",
+     "Tono 56"
+    ]
+   },
+   "titulo_en": "The crystal cave"
+  },
+  {
+   "id": "cueva-dificil",
+   "titulo": "La cueva de cristal",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/cueva/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/cueva/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/cueva/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/cueva/foto.jpg",
+   "mini": "laminas/mundo-magico/cueva/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/cueva/mini.jpg",
+   "numeros": true,
+   "nzonas": 528,
+   "colores": {
+    "1": [
+     "#f2d9a0",
+     "Tono 1"
+    ],
+    "2": [
+     "#eac880",
+     "Tono 2"
+    ],
+    "3": [
+     "#e4c38a",
+     "Tono 3"
+    ],
+    "4": [
+     "#bbcab4",
+     "Tono 4"
+    ],
+    "5": [
+     "#dfbbc8",
+     "Tono 5"
+    ],
+    "6": [
+     "#92c7d0",
+     "Tono 6"
+    ],
+    "7": [
+     "#d6a989",
+     "Tono 7"
+    ],
+    "8": [
+     "#d7a488",
+     "Tono 8"
+    ],
+    "9": [
+     "#a1b2b2",
+     "Tono 9"
+    ],
+    "10": [
+     "#82b3b8",
+     "Tono 10"
+    ],
+    "11": [
+     "#b99aca",
+     "Tono 11"
+    ],
+    "12": [
+     "#b6a266",
+     "Tono 12"
+    ],
+    "13": [
+     "#c29c79",
+     "Tono 13"
+    ],
+    "14": [
+     "#93a3aa",
+     "Tono 14"
+    ],
+    "15": [
+     "#c49664",
+     "Tono 15"
+    ],
+    "16": [
+     "#ae9a7d",
+     "Tono 16"
+    ],
+    "17": [
+     "#bf9370",
+     "Tono 17"
+    ],
+    "18": [
+     "#7fa0aa",
+     "Tono 18"
+    ],
+    "19": [
+     "#c58e7f",
+     "Tono 19"
+    ],
+    "20": [
+     "#af9583",
+     "Tono 20"
+    ],
+    "21": [
+     "#9694c3",
+     "Tono 21"
+    ],
+    "22": [
+     "#c382b0",
+     "Tono 22"
+    ],
+    "23": [
+     "#aa886e",
+     "Tono 23"
+    ],
+    "24": [
+     "#a08883",
+     "Tono 24"
+    ],
+    "25": [
+     "#9c83b1",
+     "Tono 25"
+    ],
+    "26": [
+     "#888b96",
+     "Tono 26"
+    ],
+    "27": [
+     "#6593a0",
+     "Tono 27"
+    ],
+    "28": [
+     "#ae807c",
+     "Tono 28"
+    ],
+    "29": [
+     "#a1867e",
+     "Tono 29"
+    ],
+    "30": [
+     "#a1856d",
+     "Tono 30"
+    ],
+    "31": [
+     "#b072c2",
+     "Tono 31"
+    ],
+    "32": [
+     "#ae7d59",
+     "Tono 32"
+    ],
+    "33": [
+     "#987e90",
+     "Tono 33"
+    ],
+    "34": [
+     "#6d8693",
+     "Tono 34"
+    ],
+    "35": [
+     "#927b78",
+     "Tono 35"
+    ],
+    "36": [
+     "#a2765e",
+     "Tono 36"
+    ],
+    "37": [
+     "#79778f",
+     "Tono 37"
+    ],
+    "38": [
+     "#877472",
+     "Tono 38"
+    ],
+    "39": [
+     "#896f9b",
+     "Tono 39"
+    ],
+    "40": [
+     "#907162",
+     "Tono 40"
+    ],
+    "41": [
+     "#8c68a8",
+     "Tono 41"
+    ],
+    "42": [
+     "#706f7c",
+     "Tono 42"
+    ],
+    "43": [
+     "#7c6b73",
+     "Tono 43"
+    ],
+    "44": [
+     "#567485",
+     "Tono 44"
+    ],
+    "45": [
+     "#7f6a5c",
+     "Tono 45"
+    ],
+    "46": [
+     "#786a6e",
+     "Tono 46"
+    ],
+    "47": [
+     "#7e6483",
+     "Tono 47"
+    ],
+    "48": [
+     "#896540",
+     "Tono 48"
+    ],
+    "49": [
+     "#636693",
+     "Tono 49"
+    ],
+    "50": [
+     "#596975",
+     "Tono 50"
+    ],
+    "51": [
+     "#686750",
+     "Tono 51"
+    ],
+    "52": [
+     "#6d6544",
+     "Tono 52"
+    ],
+    "53": [
+     "#4f667a",
+     "Tono 53"
+    ],
+    "54": [
+     "#6f5b7b",
+     "Tono 54"
+    ],
+    "55": [
+     "#78594f",
+     "Tono 55"
+    ],
+    "56": [
+     "#586075",
+     "Tono 56"
+    ],
+    "57": [
+     "#6f5854",
+     "Tono 57"
+    ],
+    "58": [
+     "#465e70",
+     "Tono 58"
+    ],
+    "59": [
+     "#625857",
+     "Tono 59"
+    ],
+    "60": [
+     "#674a99",
+     "Tono 60"
+    ],
+    "61": [
+     "#72524d",
+     "Tono 61"
+    ],
+    "62": [
+     "#585843",
+     "Tono 62"
+    ],
+    "63": [
+     "#6b4c6f",
+     "Tono 63"
+    ],
+    "64": [
+     "#56525d",
+     "Tono 64"
+    ],
+    "65": [
+     "#435166",
+     "Tono 65"
+    ],
+    "66": [
+     "#504b4b",
+     "Tono 66"
+    ],
+    "67": [
+     "#5f4445",
+     "Tono 67"
+    ],
+    "68": [
+     "#50465b",
+     "Tono 68"
+    ],
+    "69": [
+     "#4e483b",
+     "Tono 69"
+    ],
+    "70": [
+     "#42454e",
+     "Tono 70"
+    ],
+    "71": [
+     "#3b445e",
+     "Tono 71"
+    ],
+    "72": [
+     "#3c4055",
+     "Tono 72"
+    ],
+    "73": [
+     "#4b3c42",
+     "Tono 73"
+    ],
+    "74": [
+     "#3f384e",
+     "Tono 74"
+    ],
+    "75": [
+     "#3b393b",
+     "Tono 75"
+    ],
+    "76": [
+     "#3f3239",
+     "Tono 76"
+    ],
+    "77": [
+     "#32343f",
+     "Tono 77"
+    ],
+    "78": [
+     "#362d3d",
+     "Tono 78"
+    ],
+    "79": [
+     "#282f44",
+     "Tono 79"
+    ],
+    "80": [
+     "#262a33",
+     "Tono 80"
+    ],
+    "81": [
+     "#1b2234",
+     "Tono 81"
+    ],
+    "82": [
+     "#1f212b",
+     "Tono 82"
+    ],
+    "83": [
+     "#251d2c",
+     "Tono 83"
+    ],
+    "84": [
+     "#181928",
+     "Tono 84"
+    ],
+    "85": [
+     "#12101e",
+     "Tono 85"
+    ]
+   },
+   "titulo_en": "The crystal cave"
+  },
+  {
+   "id": "aurora-medio",
+   "titulo": "El jardín de la aurora",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/aurora/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/aurora/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/aurora/medio/trazo.json",
+   "foto": "laminas/mundo-magico/aurora/foto.jpg",
+   "mini": "laminas/mundo-magico/aurora/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/aurora/mini.jpg",
+   "numeros": true,
+   "nzonas": 191,
+   "colores": {
+    "1": [
+     "#f4cc9e",
+     "Tono 1"
+    ],
+    "2": [
+     "#dfb694",
+     "Tono 2"
+    ],
+    "3": [
+     "#92c2b8",
+     "Tono 3"
+    ],
+    "4": [
+     "#daa697",
+     "Tono 4"
+    ],
+    "5": [
+     "#aaaeb1",
+     "Tono 5"
+    ],
+    "6": [
+     "#cfa474",
+     "Tono 6"
+    ],
+    "7": [
+     "#a4aaa1",
+     "Tono 7"
+    ],
+    "8": [
+     "#c79698",
+     "Tono 8"
+    ],
+    "9": [
+     "#bf947d",
+     "Tono 9"
+    ],
+    "10": [
+     "#8b9eaf",
+     "Tono 10"
+    ],
+    "11": [
+     "#cd8484",
+     "Tono 11"
+    ],
+    "12": [
+     "#a39070",
+     "Tono 12"
+    ],
+    "13": [
+     "#b18c60",
+     "Tono 13"
+    ],
+    "14": [
+     "#a78f75",
+     "Tono 14"
+    ],
+    "15": [
+     "#a887a7",
+     "Tono 15"
+    ],
+    "16": [
+     "#6996a1",
+     "Tono 16"
+    ],
+    "17": [
+     "#a58875",
+     "Tono 17"
+    ],
+    "18": [
+     "#878e90",
+     "Tono 18"
+    ],
+    "19": [
+     "#828e8f",
+     "Tono 19"
+    ],
+    "20": [
+     "#968679",
+     "Tono 20"
+    ],
+    "21": [
+     "#a58155",
+     "Tono 21"
+    ],
+    "22": [
+     "#9b7e98",
+     "Tono 22"
+    ],
+    "23": [
+     "#a17490",
+     "Tono 23"
+    ],
+    "24": [
+     "#8f7e69",
+     "Tono 24"
+    ],
+    "25": [
+     "#897aa1",
+     "Tono 25"
+    ],
+    "26": [
+     "#9d7060",
+     "Tono 26"
+    ],
+    "27": [
+     "#b06362",
+     "Tono 27"
+    ],
+    "28": [
+     "#68769d",
+     "Tono 28"
+    ],
+    "29": [
+     "#866e8a",
+     "Tono 29"
+    ],
+    "30": [
+     "#627596",
+     "Tono 30"
+    ],
+    "31": [
+     "#7f7270",
+     "Tono 31"
+    ],
+    "32": [
+     "#8a6b77",
+     "Tono 32"
+    ],
+    "33": [
+     "#807062",
+     "Tono 33"
+    ],
+    "34": [
+     "#547492",
+     "Tono 34"
+    ],
+    "35": [
+     "#846a5d",
+     "Tono 35"
+    ],
+    "36": [
+     "#6d6996",
+     "Tono 36"
+    ],
+    "37": [
+     "#6a6c4a",
+     "Tono 37"
+    ],
+    "38": [
+     "#6a6380",
+     "Tono 38"
+    ],
+    "39": [
+     "#705d7d",
+     "Tono 39"
+    ],
+    "40": [
+     "#6e6059",
+     "Tono 40"
+    ],
+    "41": [
+     "#625b92",
+     "Tono 41"
+    ],
+    "42": [
+     "#5c6248",
+     "Tono 42"
+    ],
+    "43": [
+     "#645d58",
+     "Tono 43"
+    ],
+    "44": [
+     "#715768",
+     "Tono 44"
+    ],
+    "45": [
+     "#615d58",
+     "Tono 45"
+    ],
+    "46": [
+     "#605a69",
+     "Tono 46"
+    ],
+    "47": [
+     "#405e72",
+     "Tono 47"
+    ],
+    "48": [
+     "#525c53",
+     "Tono 48"
+    ],
+    "49": [
+     "#645158",
+     "Tono 49"
+    ],
+    "50": [
+     "#585452",
+     "Tono 50"
+    ],
+    "51": [
+     "#4c544d",
+     "Tono 51"
+    ],
+    "52": [
+     "#4a4f62",
+     "Tono 52"
+    ],
+    "53": [
+     "#37497b",
+     "Tono 53"
+    ],
+    "54": [
+     "#3d4a4e",
+     "Tono 54"
+    ],
+    "55": [
+     "#444753",
+     "Tono 55"
+    ],
+    "56": [
+     "#363b68",
+     "Tono 56"
+    ],
+    "57": [
+     "#383f49",
+     "Tono 57"
+    ],
+    "58": [
+     "#22333c",
+     "Tono 58"
+    ]
+   },
+   "titulo_en": "The aurora garden"
+  },
+  {
+   "id": "aurora-dificil",
+   "titulo": "El jardín de la aurora",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/aurora/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/aurora/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/aurora/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/aurora/foto.jpg",
+   "mini": "laminas/mundo-magico/aurora/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/aurora/mini.jpg",
+   "numeros": true,
+   "nzonas": 494,
+   "colores": {
+    "1": [
+     "#f8d6a4",
+     "Tono 1"
+    ],
+    "2": [
+     "#b9d2cb",
+     "Tono 2"
+    ],
+    "3": [
+     "#e6ba75",
+     "Tono 3"
+    ],
+    "4": [
+     "#e5b794",
+     "Tono 4"
+    ],
+    "5": [
+     "#bcbfb4",
+     "Tono 5"
+    ],
+    "6": [
+     "#b3bdba",
+     "Tono 6"
+    ],
+    "7": [
+     "#99b9b1",
+     "Tono 7"
+    ],
+    "8": [
+     "#d8a598",
+     "Tono 8"
+    ],
+    "9": [
+     "#d69b67",
+     "Tono 9"
+    ],
+    "10": [
+     "#c5a273",
+     "Tono 10"
+    ],
+    "11": [
+     "#ca9b97",
+     "Tono 11"
+    ],
+    "12": [
+     "#c99d56",
+     "Tono 12"
+    ],
+    "13": [
+     "#9aa6a1",
+     "Tono 13"
+    ],
+    "14": [
+     "#8ca5b4",
+     "Tono 14"
+    ],
+    "15": [
+     "#a896a2",
+     "Tono 15"
+    ],
+    "16": [
+     "#b88f8d",
+     "Tono 16"
+    ],
+    "17": [
+     "#ad8ab1",
+     "Tono 17"
+    ],
+    "18": [
+     "#8d9795",
+     "Tono 18"
+    ],
+    "19": [
+     "#7f99a6",
+     "Tono 19"
+    ],
+    "20": [
+     "#ab9073",
+     "Tono 20"
+    ],
+    "21": [
+     "#9c9260",
+     "Tono 21"
+    ],
+    "22": [
+     "#6a989e",
+     "Tono 22"
+    ],
+    "23": [
+     "#b38572",
+     "Tono 23"
+    ],
+    "24": [
+     "#ab8861",
+     "Tono 24"
+    ],
+    "25": [
+     "#b7834b",
+     "Tono 25"
+    ],
+    "26": [
+     "#aa8196",
+     "Tono 26"
+    ],
+    "27": [
+     "#a9817a",
+     "Tono 27"
+    ],
+    "28": [
+     "#9a8774",
+     "Tono 28"
+    ],
+    "29": [
+     "#9683a6",
+     "Tono 29"
+    ],
+    "30": [
+     "#8d857a",
+     "Tono 30"
+    ],
+    "31": [
+     "#a47899",
+     "Tono 31"
+    ],
+    "32": [
+     "#c86479",
+     "Tono 32"
+    ],
+    "33": [
+     "#b86e6c",
+     "Tono 33"
+    ],
+    "34": [
+     "#ae7081",
+     "Tono 34"
+    ],
+    "35": [
+     "#7a8285",
+     "Tono 35"
+    ],
+    "36": [
+     "#a3775f",
+     "Tono 36"
+    ],
+    "37": [
+     "#6883a1",
+     "Tono 37"
+    ],
+    "38": [
+     "#947b71",
+     "Tono 38"
+    ],
+    "39": [
+     "#58878b",
+     "Tono 39"
+    ],
+    "40": [
+     "#917b62",
+     "Tono 40"
+    ],
+    "41": [
+     "#8478a1",
+     "Tono 41"
+    ],
+    "42": [
+     "#81785f",
+     "Tono 42"
+    ],
+    "43": [
+     "#856fa5",
+     "Tono 43"
+    ],
+    "44": [
+     "#847568",
+     "Tono 44"
+    ],
+    "45": [
+     "#607986",
+     "Tono 45"
+    ],
+    "46": [
+     "#61749f",
+     "Tono 46"
+    ],
+    "47": [
+     "#8b6a86",
+     "Tono 47"
+    ],
+    "48": [
+     "#7a7455",
+     "Tono 48"
+    ],
+    "49": [
+     "#6f7386",
+     "Tono 49"
+    ],
+    "50": [
+     "#49768d",
+     "Tono 50"
+    ],
+    "51": [
+     "#7c688a",
+     "Tono 51"
+    ],
+    "52": [
+     "#975f6e",
+     "Tono 52"
+    ],
+    "53": [
+     "#6b6d6d",
+     "Tono 53"
+    ],
+    "54": [
+     "#6f6962",
+     "Tono 54"
+    ],
+    "55": [
+     "#776650",
+     "Tono 55"
+    ],
+    "56": [
+     "#626b54",
+     "Tono 56"
+    ],
+    "57": [
+     "#6d5d9c",
+     "Tono 57"
+    ],
+    "58": [
+     "#835d5f",
+     "Tono 58"
+    ],
+    "59": [
+     "#6e6562",
+     "Tono 59"
+    ],
+    "60": [
+     "#5c6493",
+     "Tono 60"
+    ],
+    "61": [
+     "#73635b",
+     "Tono 61"
+    ],
+    "62": [
+     "#61644b",
+     "Tono 62"
+    ],
+    "63": [
+     "#466578",
+     "Tono 63"
+    ],
+    "64": [
+     "#81516f",
+     "Tono 64"
+    ],
+    "65": [
+     "#565b89",
+     "Tono 65"
+    ],
+    "66": [
+     "#615957",
+     "Tono 66"
+    ],
+    "67": [
+     "#6c5452",
+     "Tono 67"
+    ],
+    "68": [
+     "#5c576a",
+     "Tono 68"
+    ],
+    "69": [
+     "#555a4b",
+     "Tono 69"
+    ],
+    "70": [
+     "#38597f",
+     "Tono 70"
+    ],
+    "71": [
+     "#46518a",
+     "Tono 71"
+    ],
+    "72": [
+     "#694a66",
+     "Tono 72"
+    ],
+    "73": [
+     "#565250",
+     "Tono 73"
+    ],
+    "74": [
+     "#674669",
+     "Tono 74"
+    ],
+    "75": [
+     "#4b4f5d",
+     "Tono 75"
+    ],
+    "76": [
+     "#3d5069",
+     "Tono 76"
+    ],
+    "77": [
+     "#3c4d7c",
+     "Tono 77"
+    ],
+    "78": [
+     "#4c4e51",
+     "Tono 78"
+    ],
+    "79": [
+     "#434e47",
+     "Tono 79"
+    ],
+    "80": [
+     "#344748",
+     "Tono 80"
+    ],
+    "81": [
+     "#35416f",
+     "Tono 81"
+    ],
+    "82": [
+     "#434251",
+     "Tono 82"
+    ],
+    "83": [
+     "#3d4252",
+     "Tono 83"
+    ],
+    "84": [
+     "#424045",
+     "Tono 84"
+    ],
+    "85": [
+     "#2e3768",
+     "Tono 85"
+    ],
+    "86": [
+     "#2e3c40",
+     "Tono 86"
+    ],
+    "87": [
+     "#2b3a47",
+     "Tono 87"
+    ],
+    "88": [
+     "#23323a",
+     "Tono 88"
+    ],
+    "89": [
+     "#192a37",
+     "Tono 89"
+    ]
+   },
+   "titulo_en": "The aurora garden"
+  },
+  {
+   "id": "faros-medio",
+   "titulo": "Los faros del acantilado",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/faros/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/faros/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/faros/medio/trazo.json",
+   "foto": "laminas/mundo-magico/faros/foto.jpg",
+   "mini": "laminas/mundo-magico/faros/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/faros/mini.jpg",
+   "numeros": true,
+   "nzonas": 191,
+   "colores": {
+    "1": [
+     "#e4d1b4",
+     "Tono 1"
+    ],
+    "2": [
+     "#ddbc9b",
+     "Tono 2"
+    ],
+    "3": [
+     "#a8c3c3",
+     "Tono 3"
+    ],
+    "4": [
+     "#daacc0",
+     "Tono 4"
+    ],
+    "5": [
+     "#c7aea7",
+     "Tono 5"
+    ],
+    "6": [
+     "#cb9cab",
+     "Tono 6"
+    ],
+    "7": [
+     "#7eaeba",
+     "Tono 7"
+    ],
+    "8": [
+     "#b79379",
+     "Tono 8"
+    ],
+    "9": [
+     "#b78dac",
+     "Tono 9"
+    ],
+    "10": [
+     "#8d99b1",
+     "Tono 10"
+    ],
+    "11": [
+     "#b69089",
+     "Tono 11"
+    ],
+    "12": [
+     "#b4916b",
+     "Tono 12"
+    ],
+    "13": [
+     "#8398ac",
+     "Tono 13"
+    ],
+    "14": [
+     "#7b9ba7",
+     "Tono 14"
+    ],
+    "15": [
+     "#8492c1",
+     "Tono 15"
+    ],
+    "16": [
+     "#8a9292",
+     "Tono 16"
+    ],
+    "17": [
+     "#a486a8",
+     "Tono 17"
+    ],
+    "18": [
+     "#aa8077",
+     "Tono 18"
+    ],
+    "19": [
+     "#7f88ac",
+     "Tono 19"
+    ],
+    "20": [
+     "#a47e7a",
+     "Tono 20"
+    ],
+    "21": [
+     "#9a77b2",
+     "Tono 21"
+    ],
+    "22": [
+     "#9e7565",
+     "Tono 22"
+    ],
+    "23": [
+     "#677f96",
+     "Tono 23"
+    ],
+    "24": [
+     "#8e719e",
+     "Tono 24"
+    ],
+    "25": [
+     "#607b98",
+     "Tono 25"
+    ],
+    "26": [
+     "#8b7065",
+     "Tono 26"
+    ],
+    "27": [
+     "#7d7172",
+     "Tono 27"
+    ],
+    "28": [
+     "#7c6a99",
+     "Tono 28"
+    ],
+    "29": [
+     "#776d86",
+     "Tono 29"
+    ],
+    "30": [
+     "#7f6c7d",
+     "Tono 30"
+    ],
+    "31": [
+     "#7169a5",
+     "Tono 31"
+    ],
+    "32": [
+     "#816b66",
+     "Tono 32"
+    ],
+    "33": [
+     "#6a5f67",
+     "Tono 33"
+    ],
+    "34": [
+     "#705b6b",
+     "Tono 34"
+    ],
+    "35": [
+     "#675c7b",
+     "Tono 35"
+    ],
+    "36": [
+     "#466381",
+     "Tono 36"
+    ],
+    "37": [
+     "#6e5c5a",
+     "Tono 37"
+    ],
+    "38": [
+     "#6b5a5e",
+     "Tono 38"
+    ],
+    "39": [
+     "#665955",
+     "Tono 39"
+    ],
+    "40": [
+     "#56568c",
+     "Tono 40"
+    ],
+    "41": [
+     "#485882",
+     "Tono 41"
+    ],
+    "42": [
+     "#5f5149",
+     "Tono 42"
+    ],
+    "43": [
+     "#4f4873",
+     "Tono 43"
+    ],
+    "44": [
+     "#354e6d",
+     "Tono 44"
+    ],
+    "45": [
+     "#514955",
+     "Tono 45"
+    ],
+    "46": [
+     "#4f4643",
+     "Tono 46"
+    ],
+    "47": [
+     "#434177",
+     "Tono 47"
+    ],
+    "48": [
+     "#3d4461",
+     "Tono 48"
+    ],
+    "49": [
+     "#3b3d45",
+     "Tono 49"
+    ],
+    "50": [
+     "#303964",
+     "Tono 50"
+    ],
+    "51": [
+     "#3b3746",
+     "Tono 51"
+    ],
+    "52": [
+     "#2e3754",
+     "Tono 52"
+    ],
+    "53": [
+     "#303342",
+     "Tono 53"
+    ],
+    "54": [
+     "#282c58",
+     "Tono 54"
+    ],
+    "55": [
+     "#1c2f4d",
+     "Tono 55"
+    ],
+    "56": [
+     "#26273b",
+     "Tono 56"
+    ]
+   },
+   "titulo_en": "The cliff lighthouses"
+  },
+  {
+   "id": "faros-dificil",
+   "titulo": "Los faros del acantilado",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/faros/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/faros/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/faros/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/faros/foto.jpg",
+   "mini": "laminas/mundo-magico/faros/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/faros/mini.jpg",
+   "numeros": true,
+   "nzonas": 476,
+   "colores": {
+    "1": [
+     "#ccd8e4",
+     "Tono 1"
+    ],
+    "2": [
+     "#ebd0a5",
+     "Tono 2"
+    ],
+    "3": [
+     "#6edfdb",
+     "Tono 3"
+    ],
+    "4": [
+     "#e3c0b0",
+     "Tono 4"
+    ],
+    "5": [
+     "#b5c8c6",
+     "Tono 5"
+    ],
+    "6": [
+     "#b2bbcf",
+     "Tono 6"
+    ],
+    "7": [
+     "#a4bcce",
+     "Tono 7"
+    ],
+    "8": [
+     "#dbaabd",
+     "Tono 8"
+    ],
+    "9": [
+     "#cda792",
+     "Tono 9"
+    ],
+    "10": [
+     "#d79fa7",
+     "Tono 10"
+    ],
+    "11": [
+     "#bba59f",
+     "Tono 11"
+    ],
+    "12": [
+     "#93acb8",
+     "Tono 12"
+    ],
+    "13": [
+     "#a2a4c8",
+     "Tono 13"
+    ],
+    "14": [
+     "#c497b1",
+     "Tono 14"
+    ],
+    "15": [
+     "#b99c96",
+     "Tono 15"
+    ],
+    "16": [
+     "#c6997d",
+     "Tono 16"
+    ],
+    "17": [
+     "#7ea7b1",
+     "Tono 17"
+    ],
+    "18": [
+     "#bf9876",
+     "Tono 18"
+    ],
+    "19": [
+     "#be8faa",
+     "Tono 19"
+    ],
+    "20": [
+     "#61a0b2",
+     "Tono 20"
+    ],
+    "21": [
+     "#b687a0",
+     "Tono 21"
+    ],
+    "22": [
+     "#9191a8",
+     "Tono 22"
+    ],
+    "23": [
+     "#a284c0",
+     "Tono 23"
+    ],
+    "24": [
+     "#7f90b6",
+     "Tono 24"
+    ],
+    "25": [
+     "#a7888b",
+     "Tono 25"
+    ],
+    "26": [
+     "#a084a6",
+     "Tono 26"
+    ],
+    "27": [
+     "#a28961",
+     "Tono 27"
+    ],
+    "28": [
+     "#998b6d",
+     "Tono 28"
+    ],
+    "29": [
+     "#868d99",
+     "Tono 29"
+    ],
+    "30": [
+     "#aa826f",
+     "Tono 30"
+    ],
+    "31": [
+     "#a28178",
+     "Tono 31"
+    ],
+    "32": [
+     "#7986b6",
+     "Tono 32"
+    ],
+    "33": [
+     "#7c85a9",
+     "Tono 33"
+    ],
+    "34": [
+     "#678ba3",
+     "Tono 34"
+    ],
+    "35": [
+     "#987e93",
+     "Tono 35"
+    ],
+    "36": [
+     "#9d78a6",
+     "Tono 36"
+    ],
+    "37": [
+     "#948059",
+     "Tono 37"
+    ],
+    "38": [
+     "#8073a9",
+     "Tono 38"
+    ],
+    "39": [
+     "#8b6d9c",
+     "Tono 39"
+    ],
+    "40": [
+     "#8b7168",
+     "Tono 40"
+    ],
+    "41": [
+     "#767290",
+     "Tono 41"
+    ],
+    "42": [
+     "#6c719f",
+     "Tono 42"
+    ],
+    "43": [
+     "#8a6f64",
+     "Tono 43"
+    ],
+    "44": [
+     "#5c788f",
+     "Tono 44"
+    ],
+    "45": [
+     "#7e6d78",
+     "Tono 45"
+    ],
+    "46": [
+     "#716f81",
+     "Tono 46"
+    ],
+    "47": [
+     "#76699e",
+     "Tono 47"
+    ],
+    "48": [
+     "#886a4d",
+     "Tono 48"
+    ],
+    "49": [
+     "#527290",
+     "Tono 49"
+    ],
+    "50": [
+     "#7e6781",
+     "Tono 50"
+    ],
+    "51": [
+     "#7b695c",
+     "Tono 51"
+    ],
+    "52": [
+     "#786772",
+     "Tono 52"
+    ],
+    "53": [
+     "#756760",
+     "Tono 53"
+    ],
+    "54": [
+     "#675f90",
+     "Tono 54"
+    ],
+    "55": [
+     "#56638b",
+     "Tono 55"
+    ],
+    "56": [
+     "#6a5f5b",
+     "Tono 56"
+    ],
+    "57": [
+     "#715d43",
+     "Tono 57"
+    ],
+    "58": [
+     "#71595b",
+     "Tono 58"
+    ],
+    "59": [
+     "#7c4d8c",
+     "Tono 59"
+    ],
+    "60": [
+     "#6a596a",
+     "Tono 60"
+    ],
+    "61": [
+     "#456079",
+     "Tono 61"
+    ],
+    "62": [
+     "#5f5971",
+     "Tono 62"
+    ],
+    "63": [
+     "#64576c",
+     "Tono 63"
+    ],
+    "64": [
+     "#55568e",
+     "Tono 64"
+    ],
+    "65": [
+     "#615460",
+     "Tono 65"
+    ],
+    "66": [
+     "#614c7e",
+     "Tono 66"
+    ],
+    "67": [
+     "#3c577e",
+     "Tono 67"
+    ],
+    "68": [
+     "#674f4f",
+     "Tono 68"
+    ],
+    "69": [
+     "#5d5350",
+     "Tono 69"
+    ],
+    "70": [
+     "#464d7b",
+     "Tono 70"
+    ],
+    "71": [
+     "#385170",
+     "Tono 71"
+    ],
+    "72": [
+     "#48437a",
+     "Tono 72"
+    ],
+    "73": [
+     "#524656",
+     "Tono 73"
+    ],
+    "74": [
+     "#514446",
+     "Tono 74"
+    ],
+    "75": [
+     "#364668",
+     "Tono 75"
+    ],
+    "76": [
+     "#43454d",
+     "Tono 76"
+    ],
+    "77": [
+     "#46415a",
+     "Tono 77"
+    ],
+    "78": [
+     "#3e3e70",
+     "Tono 78"
+    ],
+    "79": [
+     "#473d48",
+     "Tono 79"
+    ],
+    "80": [
+     "#443f3d",
+     "Tono 80"
+    ],
+    "81": [
+     "#303767",
+     "Tono 81"
+    ],
+    "82": [
+     "#33374e",
+     "Tono 82"
+    ],
+    "83": [
+     "#30373c",
+     "Tono 83"
+    ],
+    "84": [
+     "#223454",
+     "Tono 84"
+    ],
+    "85": [
+     "#34323f",
+     "Tono 85"
+    ],
+    "86": [
+     "#262c56",
+     "Tono 86"
+    ],
+    "87": [
+     "#282b40",
+     "Tono 87"
+    ],
+    "88": [
+     "#212333",
+     "Tono 88"
+    ]
+   },
+   "titulo_en": "The cliff lighthouses"
+  },
+  {
+   "id": "hielo-medio",
+   "titulo": "La cascada de hielo",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/hielo/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/hielo/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/hielo/medio/trazo.json",
+   "foto": "laminas/mundo-magico/hielo/foto.jpg",
+   "mini": "laminas/mundo-magico/hielo/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/hielo/mini.jpg",
+   "numeros": true,
+   "nzonas": 194,
+   "colores": {
+    "1": [
+     "#bbdee5",
+     "Tono 1"
+    ],
+    "2": [
+     "#aecfdc",
+     "Tono 2"
+    ],
+    "3": [
+     "#a5d1dc",
+     "Tono 3"
+    ],
+    "4": [
+     "#e1c59c",
+     "Tono 4"
+    ],
+    "5": [
+     "#dac5a2",
+     "Tono 5"
+    ],
+    "6": [
+     "#98b8c8",
+     "Tono 6"
+    ],
+    "7": [
+     "#93b7c9",
+     "Tono 7"
+    ],
+    "8": [
+     "#caac85",
+     "Tono 8"
+    ],
+    "9": [
+     "#9db4c6",
+     "Tono 9"
+    ],
+    "10": [
+     "#b7afa5",
+     "Tono 10"
+    ],
+    "11": [
+     "#83acc1",
+     "Tono 11"
+    ],
+    "12": [
+     "#9ea4ae",
+     "Tono 12"
+    ],
+    "13": [
+     "#70a9c4",
+     "Tono 13"
+    ],
+    "14": [
+     "#a39dc0",
+     "Tono 14"
+    ],
+    "15": [
+     "#7da0ba",
+     "Tono 15"
+    ],
+    "16": [
+     "#9097a8",
+     "Tono 16"
+    ],
+    "17": [
+     "#8397aa",
+     "Tono 17"
+    ],
+    "18": [
+     "#7799b0",
+     "Tono 18"
+    ],
+    "19": [
+     "#8f9293",
+     "Tono 19"
+    ],
+    "20": [
+     "#7095b0",
+     "Tono 20"
+    ],
+    "21": [
+     "#9e8b78",
+     "Tono 21"
+    ],
+    "22": [
+     "#7f8ab2",
+     "Tono 22"
+    ],
+    "23": [
+     "#6b83a5",
+     "Tono 23"
+    ],
+    "24": [
+     "#6a8196",
+     "Tono 24"
+    ],
+    "25": [
+     "#867a77",
+     "Tono 25"
+    ],
+    "26": [
+     "#557da4",
+     "Tono 26"
+    ],
+    "27": [
+     "#6776b1",
+     "Tono 27"
+    ],
+    "28": [
+     "#896aa4",
+     "Tono 28"
+    ],
+    "29": [
+     "#5a7493",
+     "Tono 29"
+    ],
+    "30": [
+     "#60737f",
+     "Tono 30"
+    ],
+    "31": [
+     "#656c9a",
+     "Tono 31"
+    ],
+    "32": [
+     "#7b6a60",
+     "Tono 32"
+    ],
+    "33": [
+     "#586e8f",
+     "Tono 33"
+    ],
+    "34": [
+     "#606e7d",
+     "Tono 34"
+    ],
+    "35": [
+     "#526b86",
+     "Tono 35"
+    ],
+    "36": [
+     "#536877",
+     "Tono 36"
+    ],
+    "37": [
+     "#476785",
+     "Tono 37"
+    ],
+    "38": [
+     "#49657c",
+     "Tono 38"
+    ],
+    "39": [
+     "#575a94",
+     "Tono 39"
+    ],
+    "40": [
+     "#445c75",
+     "Tono 40"
+    ],
+    "41": [
+     "#534f88",
+     "Tono 41"
+    ],
+    "42": [
+     "#3a5680",
+     "Tono 42"
+    ],
+    "43": [
+     "#3b4e67",
+     "Tono 43"
+    ],
+    "44": [
+     "#44454e",
+     "Tono 44"
+    ],
+    "45": [
+     "#35465a",
+     "Tono 45"
+    ],
+    "46": [
+     "#314168",
+     "Tono 46"
+    ],
+    "47": [
+     "#413472",
+     "Tono 47"
+    ],
+    "48": [
+     "#393765",
+     "Tono 48"
+    ],
+    "49": [
+     "#1f3959",
+     "Tono 49"
+    ],
+    "50": [
+     "#1d3857",
+     "Tono 50"
+    ],
+    "51": [
+     "#24354e",
+     "Tono 51"
+    ],
+    "52": [
+     "#172841",
+     "Tono 52"
+    ],
+    "53": [
+     "#222248",
+     "Tono 53"
+    ],
+    "54": [
+     "#102037",
+     "Tono 54"
+    ]
+   },
+   "titulo_en": "The ice waterfall"
+  },
+  {
+   "id": "hielo-dificil",
+   "titulo": "La cascada de hielo",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/hielo/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/hielo/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/hielo/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/hielo/foto.jpg",
+   "mini": "laminas/mundo-magico/hielo/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/hielo/mini.jpg",
+   "numeros": true,
+   "nzonas": 519,
+   "colores": {
+    "1": [
+     "#d9ecee",
+     "Tono 1"
+    ],
+    "2": [
+     "#e6dbbb",
+     "Tono 2"
+    ],
+    "3": [
+     "#ecd8ab",
+     "Tono 3"
+    ],
+    "4": [
+     "#c4d8dc",
+     "Tono 4"
+    ],
+    "5": [
+     "#b2d9e1",
+     "Tono 5"
+    ],
+    "6": [
+     "#dfc6a1",
+     "Tono 6"
+    ],
+    "7": [
+     "#c9c7c4",
+     "Tono 7"
+    ],
+    "8": [
+     "#accdda",
+     "Tono 8"
+    ],
+    "9": [
+     "#cebab3",
+     "Tono 9"
+    ],
+    "10": [
+     "#d4b793",
+     "Tono 10"
+    ],
+    "11": [
+     "#9bc2cf",
+     "Tono 11"
+    ],
+    "12": [
+     "#80c6d6",
+     "Tono 12"
+    ],
+    "13": [
+     "#abbdcd",
+     "Tono 13"
+    ],
+    "14": [
+     "#96b7c9",
+     "Tono 14"
+    ],
+    "15": [
+     "#8ab9cf",
+     "Tono 15"
+    ],
+    "16": [
+     "#ceac88",
+     "Tono 16"
+    ],
+    "17": [
+     "#c3ac89",
+     "Tono 17"
+    ],
+    "18": [
+     "#89b3c7",
+     "Tono 18"
+    ],
+    "19": [
+     "#aaaab4",
+     "Tono 19"
+    ],
+    "20": [
+     "#a3aaac",
+     "Tono 20"
+    ],
+    "21": [
+     "#8aaac5",
+     "Tono 21"
+    ],
+    "22": [
+     "#a9a292",
+     "Tono 22"
+    ],
+    "23": [
+     "#ae9ea9",
+     "Tono 23"
+    ],
+    "24": [
+     "#8fa2bb",
+     "Tono 24"
+    ],
+    "25": [
+     "#86a0b1",
+     "Tono 25"
+    ],
+    "26": [
+     "#b69677",
+     "Tono 26"
+    ],
+    "27": [
+     "#9799c1",
+     "Tono 27"
+    ],
+    "28": [
+     "#8c9ea7",
+     "Tono 28"
+    ],
+    "29": [
+     "#769fb8",
+     "Tono 29"
+    ],
+    "30": [
+     "#6c9ebb",
+     "Tono 30"
+    ],
+    "31": [
+     "#7d97a4",
+     "Tono 31"
+    ],
+    "32": [
+     "#8b90a5",
+     "Tono 32"
+    ],
+    "33": [
+     "#7893a6",
+     "Tono 33"
+    ],
+    "34": [
+     "#7593b1",
+     "Tono 34"
+    ],
+    "35": [
+     "#9e80b2",
+     "Tono 35"
+    ],
+    "36": [
+     "#678dc0",
+     "Tono 36"
+    ],
+    "37": [
+     "#7e8c8d",
+     "Tono 37"
+    ],
+    "38": [
+     "#7c899f",
+     "Tono 38"
+    ],
+    "39": [
+     "#948679",
+     "Tono 39"
+    ],
+    "40": [
+     "#5a8eab",
+     "Tono 40"
+    ],
+    "41": [
+     "#75869c",
+     "Tono 41"
+    ],
+    "42": [
+     "#7d82a9",
+     "Tono 42"
+    ],
+    "43": [
+     "#6186a8",
+     "Tono 43"
+    ],
+    "44": [
+     "#6386a8",
+     "Tono 44"
+    ],
+    "45": [
+     "#5c8690",
+     "Tono 45"
+    ],
+    "46": [
+     "#697f91",
+     "Tono 46"
+    ],
+    "47": [
+     "#92755c",
+     "Tono 47"
+    ],
+    "48": [
+     "#777a7e",
+     "Tono 48"
+    ],
+    "49": [
+     "#68799f",
+     "Tono 49"
+    ],
+    "50": [
+     "#6278b0",
+     "Tono 50"
+    ],
+    "51": [
+     "#637c8c",
+     "Tono 51"
+    ],
+    "52": [
+     "#537c97",
+     "Tono 52"
+    ],
+    "53": [
+     "#5d7b94",
+     "Tono 53"
+    ],
+    "54": [
+     "#726ba9",
+     "Tono 54"
+    ],
+    "55": [
+     "#567490",
+     "Tono 55"
+    ],
+    "56": [
+     "#517196",
+     "Tono 56"
+    ],
+    "57": [
+     "#557080",
+     "Tono 57"
+    ],
+    "58": [
+     "#526d8a",
+     "Tono 58"
+    ],
+    "59": [
+     "#716964",
+     "Tono 59"
+    ],
+    "60": [
+     "#70619d",
+     "Tono 60"
+    ],
+    "61": [
+     "#676873",
+     "Tono 61"
+    ],
+    "62": [
+     "#576391",
+     "Tono 62"
+    ],
+    "63": [
+     "#46688b",
+     "Tono 63"
+    ],
+    "64": [
+     "#4c6579",
+     "Tono 64"
+    ],
+    "65": [
+     "#5b5794",
+     "Tono 65"
+    ],
+    "66": [
+     "#3e627d",
+     "Tono 66"
+    ],
+    "67": [
+     "#6f584f",
+     "Tono 67"
+    ],
+    "68": [
+     "#425c84",
+     "Tono 68"
+    ],
+    "69": [
+     "#395986",
+     "Tono 69"
+    ],
+    "70": [
+     "#365471",
+     "Tono 70"
+    ],
+    "71": [
+     "#4f4982",
+     "Tono 71"
+    ],
+    "72": [
+     "#574d49",
+     "Tono 72"
+    ],
+    "73": [
+     "#4a4d57",
+     "Tono 73"
+    ],
+    "74": [
+     "#364d75",
+     "Tono 74"
+    ],
+    "75": [
+     "#334e6b",
+     "Tono 75"
+    ],
+    "76": [
+     "#394971",
+     "Tono 76"
+    ],
+    "77": [
+     "#3a475a",
+     "Tono 77"
+    ],
+    "78": [
+     "#2e4460",
+     "Tono 78"
+    ],
+    "79": [
+     "#39406b",
+     "Tono 79"
+    ],
+    "80": [
+     "#413676",
+     "Tono 80"
+    ],
+    "81": [
+     "#334053",
+     "Tono 81"
+    ],
+    "82": [
+     "#253e5a",
+     "Tono 82"
+    ],
+    "83": [
+     "#383767",
+     "Tono 83"
+    ],
+    "84": [
+     "#1c3657",
+     "Tono 84"
+    ],
+    "85": [
+     "#23354d",
+     "Tono 85"
+    ],
+    "86": [
+     "#192c46",
+     "Tono 86"
+    ],
+    "87": [
+     "#25264e",
+     "Tono 87"
+    ],
+    "88": [
+     "#14263f",
+     "Tono 88"
+    ],
+    "89": [
+     "#1d1e44",
+     "Tono 89"
+    ],
+    "90": [
+     "#0f1d34",
+     "Tono 90"
+    ]
+   },
+   "titulo_en": "The ice waterfall"
+  },
+  {
+   "id": "oasis-medio",
+   "titulo": "El oasis de las estrellas",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/oasis/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/oasis/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/oasis/medio/trazo.json",
+   "foto": "laminas/mundo-magico/oasis/foto.jpg",
+   "mini": "laminas/mundo-magico/oasis/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/oasis/mini.jpg",
+   "numeros": true,
+   "nzonas": 173,
+   "colores": {
+    "1": [
+     "#efdbbb",
+     "Tono 1"
+    ],
+    "2": [
+     "#a9d4c1",
+     "Tono 2"
+    ],
+    "3": [
+     "#e3c3a5",
+     "Tono 3"
+    ],
+    "4": [
+     "#d0b3a3",
+     "Tono 4"
+    ],
+    "5": [
+     "#d6a788",
+     "Tono 5"
+    ],
+    "6": [
+     "#90b8af",
+     "Tono 6"
+    ],
+    "7": [
+     "#c3a094",
+     "Tono 7"
+    ],
+    "8": [
+     "#79aea7",
+     "Tono 8"
+    ],
+    "9": [
+     "#c1957b",
+     "Tono 9"
+    ],
+    "10": [
+     "#87a29a",
+     "Tono 10"
+    ],
+    "11": [
+     "#63a4ab",
+     "Tono 11"
+    ],
+    "12": [
+     "#ab94a1",
+     "Tono 12"
+    ],
+    "13": [
+     "#8599b7",
+     "Tono 13"
+    ],
+    "14": [
+     "#bb8d82",
+     "Tono 14"
+    ],
+    "15": [
+     "#959893",
+     "Tono 15"
+    ],
+    "16": [
+     "#c08a6c",
+     "Tono 16"
+    ],
+    "17": [
+     "#559e93",
+     "Tono 17"
+    ],
+    "18": [
+     "#a78585",
+     "Tono 18"
+    ],
+    "19": [
+     "#739491",
+     "Tono 19"
+    ],
+    "20": [
+     "#ab7c68",
+     "Tono 20"
+    ],
+    "21": [
+     "#8681aa",
+     "Tono 21"
+    ],
+    "22": [
+     "#987b6d",
+     "Tono 22"
+    ],
+    "23": [
+     "#96768f",
+     "Tono 23"
+    ],
+    "24": [
+     "#558692",
+     "Tono 24"
+    ],
+    "25": [
+     "#967380",
+     "Tono 25"
+    ],
+    "26": [
+     "#7c7b6e",
+     "Tono 26"
+    ],
+    "27": [
+     "#6c79a1",
+     "Tono 27"
+    ],
+    "28": [
+     "#84708f",
+     "Tono 28"
+    ],
+    "29": [
+     "#8c6d7d",
+     "Tono 29"
+    ],
+    "30": [
+     "#9d655a",
+     "Tono 30"
+    ],
+    "31": [
+     "#866f5c",
+     "Tono 31"
+    ],
+    "32": [
+     "#706da0",
+     "Tono 32"
+    ],
+    "33": [
+     "#457b84",
+     "Tono 33"
+    ],
+    "34": [
+     "#5c6e9a",
+     "Tono 34"
+    ],
+    "35": [
+     "#8f635c",
+     "Tono 35"
+    ],
+    "36": [
+     "#71695c",
+     "Tono 36"
+    ],
+    "37": [
+     "#7d6078",
+     "Tono 37"
+    ],
+    "38": [
+     "#476a7a",
+     "Tono 38"
+    ],
+    "39": [
+     "#855957",
+     "Tono 39"
+    ],
+    "40": [
+     "#67614f",
+     "Tono 40"
+    ],
+    "41": [
+     "#6c5c5f",
+     "Tono 41"
+    ],
+    "42": [
+     "#5e5895",
+     "Tono 42"
+    ],
+    "43": [
+     "#72515e",
+     "Tono 43"
+    ],
+    "44": [
+     "#7a4e4f",
+     "Tono 44"
+    ],
+    "45": [
+     "#425480",
+     "Tono 45"
+    ],
+    "46": [
+     "#4b4d84",
+     "Tono 46"
+    ],
+    "47": [
+     "#6f444f",
+     "Tono 47"
+    ],
+    "48": [
+     "#4c514c",
+     "Tono 48"
+    ],
+    "49": [
+     "#3d4978",
+     "Tono 49"
+    ],
+    "50": [
+     "#61444c",
+     "Tono 50"
+    ],
+    "51": [
+     "#383a78",
+     "Tono 51"
+    ],
+    "52": [
+     "#4e3749",
+     "Tono 52"
+    ],
+    "53": [
+     "#2d3364",
+     "Tono 53"
+    ],
+    "54": [
+     "#1d2a4f",
+     "Tono 54"
+    ],
+    "55": [
+     "#141d3d",
+     "Tono 55"
+    ]
+   },
+   "titulo_en": "The starlit oasis"
+  },
+  {
+   "id": "oasis-dificil",
+   "titulo": "El oasis de las estrellas",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/oasis/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/oasis/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/oasis/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/oasis/foto.jpg",
+   "mini": "laminas/mundo-magico/oasis/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/oasis/mini.jpg",
+   "numeros": true,
+   "nzonas": 478,
+   "colores": {
+    "1": [
+     "#eddcbb",
+     "Tono 1"
+    ],
+    "2": [
+     "#e6cab3",
+     "Tono 2"
+    ],
+    "3": [
+     "#e4c3a2",
+     "Tono 3"
+    ],
+    "4": [
+     "#b3ceca",
+     "Tono 4"
+    ],
+    "5": [
+     "#debead",
+     "Tono 5"
+    ],
+    "6": [
+     "#9ecec2",
+     "Tono 6"
+    ],
+    "7": [
+     "#cfc3ae",
+     "Tono 7"
+    ],
+    "8": [
+     "#dbb28c",
+     "Tono 8"
+    ],
+    "9": [
+     "#acb7ca",
+     "Tono 9"
+    ],
+    "10": [
+     "#99bca9",
+     "Tono 10"
+    ],
+    "11": [
+     "#d1ad94",
+     "Tono 11"
+    ],
+    "12": [
+     "#6bb8bb",
+     "Tono 12"
+    ],
+    "13": [
+     "#c8a08c",
+     "Tono 13"
+    ],
+    "14": [
+     "#be9f9e",
+     "Tono 14"
+    ],
+    "15": [
+     "#cd9c7c",
+     "Tono 15"
+    ],
+    "16": [
+     "#a0a598",
+     "Tono 16"
+    ],
+    "17": [
+     "#46afbf",
+     "Tono 17"
+    ],
+    "18": [
+     "#88a3c2",
+     "Tono 18"
+    ],
+    "19": [
+     "#bb9a82",
+     "Tono 19"
+    ],
+    "20": [
+     "#85a796",
+     "Tono 20"
+    ],
+    "21": [
+     "#a29f98",
+     "Tono 21"
+    ],
+    "22": [
+     "#c49371",
+     "Tono 22"
+    ],
+    "23": [
+     "#af95a2",
+     "Tono 23"
+    ],
+    "24": [
+     "#b48c8c",
+     "Tono 24"
+    ],
+    "25": [
+     "#95978f",
+     "Tono 25"
+    ],
+    "26": [
+     "#9c9469",
+     "Tono 26"
+    ],
+    "27": [
+     "#a49176",
+     "Tono 27"
+    ],
+    "28": [
+     "#5a9e99",
+     "Tono 28"
+    ],
+    "29": [
+     "#ba8470",
+     "Tono 29"
+    ],
+    "30": [
+     "#908cb7",
+     "Tono 30"
+    ],
+    "31": [
+     "#bb8366",
+     "Tono 31"
+    ],
+    "32": [
+     "#4a96a8",
+     "Tono 32"
+    ],
+    "33": [
+     "#8f87a6",
+     "Tono 33"
+    ],
+    "34": [
+     "#a3836c",
+     "Tono 34"
+    ],
+    "35": [
+     "#a67d8c",
+     "Tono 35"
+    ],
+    "36": [
+     "#87878d",
+     "Tono 36"
+    ],
+    "37": [
+     "#928465",
+     "Tono 37"
+    ],
+    "38": [
+     "#81886a",
+     "Tono 38"
+    ],
+    "39": [
+     "#518ba4",
+     "Tono 39"
+    ],
+    "40": [
+     "#957a97",
+     "Tono 40"
+    ],
+    "41": [
+     "#6a8784",
+     "Tono 41"
+    ],
+    "42": [
+     "#8878af",
+     "Tono 42"
+    ],
+    "43": [
+     "#997484",
+     "Tono 43"
+    ],
+    "44": [
+     "#4d878f",
+     "Tono 44"
+    ],
+    "45": [
+     "#757ba3",
+     "Tono 45"
+    ],
+    "46": [
+     "#9f7272",
+     "Tono 46"
+    ],
+    "47": [
+     "#847b7f",
+     "Tono 47"
+    ],
+    "48": [
+     "#a76f5d",
+     "Tono 48"
+    ],
+    "49": [
+     "#847966",
+     "Tono 49"
+    ],
+    "50": [
+     "#926d7b",
+     "Tono 50"
+    ],
+    "51": [
+     "#8a7168",
+     "Tono 51"
+    ],
+    "52": [
+     "#886e88",
+     "Tono 52"
+    ],
+    "53": [
+     "#667a59",
+     "Tono 53"
+    ],
+    "54": [
+     "#5a7799",
+     "Tono 54"
+    ],
+    "55": [
+     "#767262",
+     "Tono 55"
+    ],
+    "56": [
+     "#786a5c",
+     "Tono 56"
+    ],
+    "57": [
+     "#8b615f",
+     "Tono 57"
+    ],
+    "58": [
+     "#6f649e",
+     "Tono 58"
+    ],
+    "59": [
+     "#596c71",
+     "Tono 59"
+    ],
+    "60": [
+     "#7a617a",
+     "Tono 60"
+    ],
+    "61": [
+     "#416f80",
+     "Tono 61"
+    ],
+    "62": [
+     "#536695",
+     "Tono 62"
+    ],
+    "63": [
+     "#5a6c58",
+     "Tono 63"
+    ],
+    "64": [
+     "#8b5955",
+     "Tono 64"
+    ],
+    "65": [
+     "#6a636d",
+     "Tono 65"
+    ],
+    "66": [
+     "#69634f",
+     "Tono 66"
+    ],
+    "67": [
+     "#725975",
+     "Tono 67"
+    ],
+    "68": [
+     "#595b91",
+     "Tono 68"
+    ],
+    "69": [
+     "#7b5362",
+     "Tono 69"
+    ],
+    "70": [
+     "#4f5d62",
+     "Tono 70"
+    ],
+    "71": [
+     "#5b5195",
+     "Tono 71"
+    ],
+    "72": [
+     "#3d5c7b",
+     "Tono 72"
+    ],
+    "73": [
+     "#774d51",
+     "Tono 73"
+    ],
+    "74": [
+     "#42527e",
+     "Tono 74"
+    ],
+    "75": [
+     "#4b5248",
+     "Tono 75"
+    ],
+    "76": [
+     "#63475c",
+     "Tono 76"
+    ],
+    "77": [
+     "#6e4249",
+     "Tono 77"
+    ],
+    "78": [
+     "#494881",
+     "Tono 78"
+    ],
+    "79": [
+     "#4b3f89",
+     "Tono 79"
+    ],
+    "80": [
+     "#593b45",
+     "Tono 80"
+    ],
+    "81": [
+     "#363e76",
+     "Tono 81"
+    ],
+    "82": [
+     "#53394a",
+     "Tono 82"
+    ],
+    "83": [
+     "#313b69",
+     "Tono 83"
+    ],
+    "84": [
+     "#383b44",
+     "Tono 84"
+    ],
+    "85": [
+     "#2a3265",
+     "Tono 85"
+    ],
+    "86": [
+     "#492d3f",
+     "Tono 86"
+    ],
+    "87": [
+     "#1e2d55",
+     "Tono 87"
+    ],
+    "88": [
+     "#1a254b",
+     "Tono 88"
+    ],
+    "89": [
+     "#131c3c",
+     "Tono 89"
+    ]
+   },
+   "titulo_en": "The starlit oasis"
+  },
+  {
+   "id": "cascadas-medio",
+   "titulo": "Las cascadas de luz",
+   "coleccion": "mundo-magico",
+   "nivel": "medio",
+   "img": "laminas/mundo-magico/cascadas/medio/lineas.png",
+   "zonas": "laminas/mundo-magico/cascadas/medio/zonas.json",
+   "trazo": "laminas/mundo-magico/cascadas/medio/trazo.json",
+   "foto": "laminas/mundo-magico/cascadas/foto.jpg",
+   "mini": "laminas/mundo-magico/cascadas/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/cascadas/mini.jpg",
+   "numeros": true,
+   "nzonas": 181,
+   "colores": {
+    "1": [
+     "#edefd6",
+     "Tono 1"
+    ],
+    "2": [
+     "#b1d8e0",
+     "Tono 2"
+    ],
+    "3": [
+     "#e5caa7",
+     "Tono 3"
+    ],
+    "4": [
+     "#e4c8c3",
+     "Tono 4"
+    ],
+    "5": [
+     "#97b4c2",
+     "Tono 5"
+    ],
+    "6": [
+     "#cfa5b4",
+     "Tono 6"
+    ],
+    "7": [
+     "#c6a5b0",
+     "Tono 7"
+    ],
+    "8": [
+     "#cba877",
+     "Tono 8"
+    ],
+    "9": [
+     "#cf9868",
+     "Tono 9"
+    ],
+    "10": [
+     "#a29fc7",
+     "Tono 10"
+    ],
+    "11": [
+     "#c693c2",
+     "Tono 11"
+    ],
+    "12": [
+     "#c19287",
+     "Tono 12"
+    ],
+    "13": [
+     "#cb844e",
+     "Tono 13"
+    ],
+    "14": [
+     "#b98795",
+     "Tono 14"
+    ],
+    "15": [
+     "#a9925c",
+     "Tono 15"
+    ],
+    "16": [
+     "#689c95",
+     "Tono 16"
+    ],
+    "17": [
+     "#7593b5",
+     "Tono 17"
+    ],
+    "18": [
+     "#928c9b",
+     "Tono 18"
+    ],
+    "19": [
+     "#658ec1",
+     "Tono 19"
+    ],
+    "20": [
+     "#738ca5",
+     "Tono 20"
+    ],
+    "21": [
+     "#aa7b9f",
+     "Tono 21"
+    ],
+    "22": [
+     "#978288",
+     "Tono 22"
+    ],
+    "23": [
+     "#8c76ba",
+     "Tono 23"
+    ],
+    "24": [
+     "#887876",
+     "Tono 24"
+    ],
+    "25": [
+     "#957272",
+     "Tono 25"
+    ],
+    "26": [
+     "#8f726a",
+     "Tono 26"
+    ],
+    "27": [
+     "#65789e",
+     "Tono 27"
+    ],
+    "28": [
+     "#726eb4",
+     "Tono 28"
+    ],
+    "29": [
+     "#777189",
+     "Tono 29"
+    ],
+    "30": [
+     "#96638d",
+     "Tono 30"
+    ],
+    "31": [
+     "#7b7158",
+     "Tono 31"
+    ],
+    "32": [
+     "#886869",
+     "Tono 32"
+    ],
+    "33": [
+     "#676e75",
+     "Tono 33"
+    ],
+    "34": [
+     "#6a6951",
+     "Tono 34"
+    ],
+    "35": [
+     "#566780",
+     "Tono 35"
+    ],
+    "36": [
+     "#835d4e",
+     "Tono 36"
+    ],
+    "37": [
+     "#5c5da3",
+     "Tono 37"
+    ],
+    "38": [
+     "#81547e",
+     "Tono 38"
+    ],
+    "39": [
+     "#466772",
+     "Tono 39"
+    ],
+    "40": [
+     "#664fad",
+     "Tono 40"
+    ],
+    "41": [
+     "#655468",
+     "Tono 41"
+    ],
+    "42": [
+     "#5c5844",
+     "Tono 42"
+    ],
+    "43": [
+     "#545451",
+     "Tono 43"
+    ],
+    "44": [
+     "#475179",
+     "Tono 44"
+    ],
+    "45": [
+     "#5a4285",
+     "Tono 45"
+    ],
+    "46": [
+     "#4a4b58",
+     "Tono 46"
+    ],
+    "47": [
+     "#37428a",
+     "Tono 47"
+    ],
+    "48": [
+     "#573964",
+     "Tono 48"
+    ],
+    "49": [
+     "#413478",
+     "Tono 49"
+    ],
+    "50": [
+     "#343f56",
+     "Tono 50"
+    ],
+    "51": [
+     "#3a4038",
+     "Tono 51"
+    ],
+    "52": [
+     "#3f3a3f",
+     "Tono 52"
+    ],
+    "53": [
+     "#34373b",
+     "Tono 53"
+    ],
+    "54": [
+     "#2e2d3c",
+     "Tono 54"
+    ],
+    "55": [
+     "#2d2454",
+     "Tono 55"
+    ],
+    "56": [
+     "#182132",
+     "Tono 56"
+    ]
+   },
+   "titulo_en": "The waterfalls of light"
+  },
+  {
+   "id": "cascadas-dificil",
+   "titulo": "Las cascadas de luz",
+   "coleccion": "mundo-magico",
+   "nivel": "dificil",
+   "img": "laminas/mundo-magico/cascadas/dificil/lineas.png",
+   "zonas": "laminas/mundo-magico/cascadas/dificil/zonas.json",
+   "trazo": "laminas/mundo-magico/cascadas/dificil/trazo.json",
+   "foto": "laminas/mundo-magico/cascadas/foto.jpg",
+   "mini": "laminas/mundo-magico/cascadas/mini-lamina.jpg",
+   "mini_foto": "laminas/mundo-magico/cascadas/mini.jpg",
+   "numeros": true,
+   "nzonas": 485,
+   "colores": {
+    "1": [
+     "#f1dfb9",
+     "Tono 1"
+    ],
+    "2": [
+     "#e6c6a9",
+     "Tono 2"
+    ],
+    "3": [
+     "#a4d3dd",
+     "Tono 3"
+    ],
+    "4": [
+     "#e9c07d",
+     "Tono 4"
+    ],
+    "5": [
+     "#c0c4c1",
+     "Tono 5"
+    ],
+    "6": [
+     "#d5bacf",
+     "Tono 6"
+    ],
+    "7": [
+     "#deb8b4",
+     "Tono 7"
+    ],
+    "8": [
+     "#96c6d6",
+     "Tono 8"
+    ],
+    "9": [
+     "#d0b19e",
+     "Tono 9"
+    ],
+    "10": [
+     "#d5aaaa",
+     "Tono 10"
+    ],
+    "11": [
+     "#87b5cf",
+     "Tono 11"
+    ],
+    "12": [
+     "#c9a2b8",
+     "Tono 12"
+    ],
+    "13": [
+     "#aea5c3",
+     "Tono 13"
+    ],
+    "14": [
+     "#9ca9cc",
+     "Tono 14"
+    ],
+    "15": [
+     "#c5a360",
+     "Tono 15"
+    ],
+    "16": [
+     "#85a9c2",
+     "Tono 16"
+    ],
+    "17": [
+     "#d79256",
+     "Tono 17"
+    ],
+    "18": [
+     "#cd8dad",
+     "Tono 18"
+    ],
+    "19": [
+     "#af94c8",
+     "Tono 19"
+    ],
+    "20": [
+     "#bd9777",
+     "Tono 20"
+    ],
+    "21": [
+     "#c18c84",
+     "Tono 21"
+    ],
+    "22": [
+     "#69a292",
+     "Tono 22"
+    ],
+    "23": [
+     "#9790c4",
+     "Tono 23"
+    ],
+    "24": [
+     "#a3905e",
+     "Tono 24"
+    ],
+    "25": [
+     "#7b93ae",
+     "Tono 25"
+    ],
+    "26": [
+     "#ae80b1",
+     "Tono 26"
+    ],
+    "27": [
+     "#9a8b90",
+     "Tono 27"
+    ],
+    "28": [
+     "#b3808e",
+     "Tono 28"
+    ],
+    "29": [
+     "#9e8692",
+     "Tono 29"
+    ],
+    "30": [
+     "#c26eb4",
+     "Tono 30"
+    ],
+    "31": [
+     "#7f86c6",
+     "Tono 31"
+    ],
+    "32": [
+     "#5f89c6",
+     "Tono 32"
+    ],
+    "33": [
+     "#958578",
+     "Tono 33"
+    ],
+    "34": [
+     "#9b8465",
+     "Tono 34"
+    ],
+    "35": [
+     "#a37c75",
+     "Tono 35"
+    ],
+    "36": [
+     "#948549",
+     "Tono 36"
+    ],
+    "37": [
+     "#aa7961",
+     "Tono 37"
+    ],
+    "38": [
+     "#9978ac",
+     "Tono 38"
+    ],
+    "39": [
+     "#7083a6",
+     "Tono 39"
+    ],
+    "40": [
+     "#598591",
+     "Tono 40"
+    ],
+    "41": [
+     "#8a7b78",
+     "Tono 41"
+    ],
+    "42": [
+     "#7b798e",
+     "Tono 42"
+    ],
+    "43": [
+     "#6e7c93",
+     "Tono 43"
+    ],
+    "44": [
+     "#a8668b",
+     "Tono 44"
+    ],
+    "45": [
+     "#607a94",
+     "Tono 45"
+    ],
+    "46": [
+     "#7b6eb3",
+     "Tono 46"
+    ],
+    "47": [
+     "#9e6953",
+     "Tono 47"
+    ],
+    "48": [
+     "#9661a9",
+     "Tono 48"
+    ],
+    "49": [
+     "#63749d",
+     "Tono 49"
+    ],
+    "50": [
+     "#5c7579",
+     "Tono 50"
+    ],
+    "51": [
+     "#7f6b6c",
+     "Tono 51"
+    ],
+    "52": [
+     "#786e50",
+     "Tono 52"
+    ],
+    "53": [
+     "#5e68b7",
+     "Tono 53"
+    ],
+    "54": [
+     "#586b79",
+     "Tono 54"
+    ],
+    "55": [
+     "#80588f",
+     "Tono 55"
+    ],
+    "56": [
+     "#57658c",
+     "Tono 56"
+    ],
+    "57": [
+     "#73624b",
+     "Tono 57"
+    ],
+    "58": [
+     "#715e70",
+     "Tono 58"
+    ],
+    "59": [
+     "#8c5072",
+     "Tono 59"
+    ],
+    "60": [
+     "#62615b",
+     "Tono 60"
+    ],
+    "61": [
+     "#5f6344",
+     "Tono 61"
+    ],
+    "62": [
+     "#5b56a4",
+     "Tono 62"
+    ],
+    "63": [
+     "#505e7f",
+     "Tono 63"
+    ],
+    "64": [
+     "#675469",
+     "Tono 64"
+    ],
+    "65": [
+     "#4f5494",
+     "Tono 65"
+    ],
+    "66": [
+     "#5e5651",
+     "Tono 66"
+    ],
+    "67": [
+     "#6e514a",
+     "Tono 67"
+    ],
+    "68": [
+     "#505740",
+     "Tono 68"
+    ],
+    "69": [
+     "#5f4593",
+     "Tono 69"
+    ],
+    "70": [
+     "#6b4271",
+     "Tono 70"
+    ],
+    "71": [
+     "#4a488d",
+     "Tono 71"
+    ],
+    "72": [
+     "#4d4b56",
+     "Tono 72"
+    ],
+    "73": [
+     "#394d64",
+     "Tono 73"
+    ],
+    "74": [
+     "#414b40",
+     "Tono 74"
+    ],
+    "75": [
+     "#564142",
+     "Tono 75"
+    ],
+    "76": [
+     "#27495f",
+     "Tono 76"
+    ],
+    "77": [
+     "#3d3d85",
+     "Tono 77"
+    ],
+    "78": [
+     "#3a405c",
+     "Tono 78"
+    ],
+    "79": [
+     "#404048",
+     "Tono 79"
+    ],
+    "80": [
+     "#48325b",
+     "Tono 80"
+    ],
+    "81": [
+     "#3c3171",
+     "Tono 81"
+    ],
+    "82": [
+     "#363a37",
+     "Tono 82"
+    ],
+    "83": [
+     "#35374b",
+     "Tono 83"
+    ],
+    "84": [
+     "#382957",
+     "Tono 84"
+    ],
+    "85": [
+     "#262f3d",
+     "Tono 85"
+    ],
+    "86": [
+     "#2b2c30",
+     "Tono 86"
+    ],
+    "87": [
+     "#292637",
+     "Tono 87"
+    ],
+    "88": [
+     "#241f4c",
+     "Tono 88"
+    ],
+    "89": [
+     "#192330",
+     "Tono 89"
+    ]
+   },
+   "titulo_en": "The waterfalls of light"
   }
  ]
 }
