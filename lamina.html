@@ -360,7 +360,7 @@ $('subirNo').addEventListener('click',()=>{$('subir').classList.remove('show');s
 $('subirSi').addEventListener('click',()=>{$('subir').classList.remove('show');suena('guarda');if(subirA>=0){resetView();load(subirA);$('pal').scrollTo({left:0})}});
 $('limpiar').addEventListener('click',()=>{$('ask').classList.add('show');$('askNo').focus()});
 $('askNo').addEventListener('click',()=>$('ask').classList.remove('show'));
-$('askYes').addEventListener('click',()=>{$('ask').classList.remove('show');try{localStorage.removeItem('colorear-'+D.id+'-fin')}catch(e){}fill={};errZone=0;save();progreso();mark=AJ.colores;$('mark').setAttribute('aria-pressed',true);resetView();$('pal').scrollTo({left:0});pick(null)}); // como al entrar por primera vez: sin color elegido
+$('askYes').addEventListener('click',()=>{$('ask').classList.remove('show');try{localStorage.removeItem('colorear-'+D.id+'-fin')}catch(e){}fill={};errZone=0;luz=null;save();progreso();mark=AJ.colores;$('mark').setAttribute('aria-pressed',true);resetView();$('pal').scrollTo({left:0});pick(null)}); // como al entrar por primera vez: sin color elegido
 $('mark').setAttribute('aria-pressed',mark);
 // ---- Sonidos de los botones: sintetizados en el momento (sin archivos ni derechos), estilo galáctico suave ----
 let AC=null,SAL=null;
@@ -446,7 +446,7 @@ function paintAt(cx,cy){
   if(!k||fill[k]===sel)return;
   if(regNum&&regNum[k]&&regNum[k]!==sel){ // color equivocado: la zona se pone roja y vuelve a quedar como estaba
     errZone=k;render();clearTimeout(errT);errT=setTimeout(()=>{errZone=0;render()},700);return}
-  fill[k]=sel;save();render();progreso(sel);
+  fill[k]=sel;apagaLuz(k);save();render();progreso(sel);
 }
 let errZone=0,errT=0;
 // Gestos: toque = pintar, dos dedos = zoom, un dedo = mover (solo ampliado)
@@ -522,20 +522,26 @@ function ayuda(){
   if(!seeds||!lab)return;
   if(sel===null){const b=[...document.querySelectorAll('.sw')].find(x=>!x.classList.contains('fuera'));if(!b)return;pick(+b.dataset.n,true)}
   suena('ayuda');
-  const on=new Uint8Array(sizes.length),halos=[];let x0=W,y0=H,x1=-1,y1=-1;
-  for(const z of seeds){if(z[2]!==sel)continue;const v=lab[z[1]*W+z[0]];if(!v||fill[v]||on[v])continue;on[v]=1;halos.push({x:z[0]+.5,y:z[1]+.5,r:z[3]||6})}
+  const on=new Uint8Array(sizes.length),halos=[];
+  for(const z of seeds){if(z[2]!==sel)continue;const v=lab[z[1]*W+z[0]];if(!v||fill[v]||on[v])continue;on[v]=1;halos.push({v,x:z[0]+.5,y:z[1]+.5,r:z[3]||6})}
   if(!halos.length)return;
+  luz=Object.assign(hazLuz(on),{on,halos,t0:performance.now(),life:4200});
+  if(!chAnim)chAnim=requestAnimationFrame(animaChispas)}
+// Construye la luz (máscara + halo) de las zonas marcadas en on[]
+function hazLuz(on){
   // máscara de las zonas (con sus líneas y las zonitas que se pintan con ellas)
   const M=document.createElement('canvas');M.width=W;M.height=H;const mg=M.getContext('2d'),im=mg.createImageData(W,H),d=im.data;
-  for(let i=0,N=W*H;i<N;i++){if(on[near[i]]){const j=i*4;d[j]=255;d[j+1]=226;d[j+2]=110;d[j+3]=255;const x=i%W,y=(i/W)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  for(let i=0,N=W*H;i<N;i++){if(on[near[i]]){const j=i*4;d[j]=255;d[j+1]=226;d[j+2]=110;d[j+3]=255}}
   mg.putImageData(im,0,0);
   // halo: resplandor dorado que sale por fuera del borde de la zona (máscara difuminada, sin el interior)
   const G=document.createElement('canvas');G.width=W;G.height=H;const gg=G.getContext('2d'),bl=Math.max(8,Math.round(W/75));
   if('filter' in gg){gg.filter=`blur(${bl}px)`;for(let i=0;i<3;i++)gg.drawImage(M,0,0);gg.filter='none'}
   else{gg.shadowColor='rgba(255,214,60,1)';gg.shadowBlur=bl*2;for(let i=0;i<3;i++)gg.drawImage(M,0,0);gg.shadowBlur=0}
   gg.globalCompositeOperation='destination-out';gg.drawImage(M,0,0);
-  luz={M,G,halos,t0:performance.now(),life:4200};
-  if(!chAnim)chAnim=requestAnimationFrame(animaChispas)}
+  return{M,G}}
+// Julio 21-12: en cuanto se pinta una zona iluminada, su luz se apaga
+function apagaLuz(k){if(!luz||!luz.on[k])return;luz.on[k]=0;luz.halos=luz.halos.filter(q=>q.v!==k);
+  if(!luz.halos.length){luz=null;return}Object.assign(luz,hazLuz(luz.on))}
 function animaChispas(now){
   const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
   if(CH.width!==Math.round(w*dpr)||CH.height!==Math.round(h*dpr)){CH.width=Math.round(w*dpr);CH.height=Math.round(h*dpr)}
