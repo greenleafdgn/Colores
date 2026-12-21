@@ -26,7 +26,7 @@ es:{
   ayuda7:'Al terminar verás el nombre de la lámina, y se guardará sola en Mi estudio.',
   entendido:'Entendido',
   sonido:'Sonido', marcarAlEntrar:'Marcar zonas (Colores) al entrar', tamanoNumeros:'Tamaño de los números',
-  si:'Sí', no:'No', normal:'Normal', grande:'Grande', listo:'Listo', idioma:'Idioma',
+  si:'Sí', no:'No', normal:'Normal', grande:'Grande', listo:'Listo', idioma:'Idioma', siguenos:'Síguenos',
   eligeDibujo:'Elige un dibujo', eligeColeccion:'Elige una colección',
   proximamente:'Próximamente', proximamenteMin:'próximamente', empezado:'Empezado', empezadoMin:'empezado',
   sinCatalogo:'No se encuentra el catálogo de láminas',
@@ -38,6 +38,8 @@ es:{
   facil:'Fácil', medio:'Principiante', dificil:'Avanzado', eligeNivel:'Elige el nivel', volver:'Volver',
   borrarTodo:'¿Borrar todo lo pintado en esta lámina?', seguirPintando:'No, seguir pintando', siLimpiar:'Sí, limpiar',
   bombilla:'Ayuda: señalar las zonas del color elegido', dibujoColorear:'Dibujo para colorear',
+  continuar:'Continuar', sabias:'¿Sabías que…?',
+  compartir:'Compartir', compartirTexto:'¡Mira la lámina que he pintado con la app colores! Descárgala aquí:', bandaPre:'Pintada con la app ', bandaPal:'colores', bandaDescarga:'Descárgala en ', imagenGuardada:'Imagen guardada en la tablet ✓', noCompartir:'No se ha podido compartir',
   terminada:'¡Terminada!', enLaApp:'En la app vuelve a las colecciones',
   guardado:'Guardado en tu estudio ✓', noGuardado:'No se ha podido guardar',
   // Mi estudio
@@ -50,7 +52,10 @@ es:{
   borrarDeGaleria:'¿Borrar esta lámina de tu galería?', borrarVariasGaleria:'¿Borrar estas {n} láminas de tu galería?',
   galeriaVacia:'Sube una foto tuya (un paisaje, tu casa, tu mascota, un recuerdo…) y la convertiremos en una lámina para pintar con números.',
   tocaParaBorrar:'Toca las láminas que quieras borrar', nadaQueBorrar:'Todavía no hay láminas para borrar', laminaBorrada:'Lámina borrada', laminasBorradas:'{n} láminas borradas',
-  lista:'¡Tu lámina está lista!', fotoNoValida:'No se ha podido usar esta foto', miFoto:'Mi foto', miFotoDel:'Mi foto del {f}'
+  lista:'¡Tu lámina está lista!', fotoNoValida:'No se ha podido usar esta foto', miFoto:'Mi foto', miFotoDel:'Mi foto del {f}',
+  avisoCalidad:'Para que tu lámina salga bien, usa una foto nítida y grande: mínimo 864 × 1152 píxeles (mejor 1728 × 2304).',
+  fotoPequena:'Esta foto es pequeña ({w} × {h} píxeles). La lámina puede salir borrosa. Mejor una foto de al menos 864 × 1152.',
+  elegirOtra:'Elegir otra foto', usarIgual:'Usar esta igualmente'
 },
 en:{
   titulo:'Colour by numbers',
@@ -69,7 +74,7 @@ en:{
   ayuda7:'When you finish, you’ll see the name of the picture, and it will be saved in My studio automatically.',
   entendido:'Got it',
   sonido:'Sound', marcarAlEntrar:'Mark areas (Colours) when opening', tamanoNumeros:'Number size',
-  si:'Yes', no:'No', normal:'Normal', grande:'Large', listo:'Done', idioma:'Language',
+  si:'Yes', no:'No', normal:'Normal', grande:'Large', listo:'Done', idioma:'Language', siguenos:'Follow us',
   eligeDibujo:'Choose a picture', eligeColeccion:'Choose a collection',
   proximamente:'Coming soon', proximamenteMin:'coming soon', empezado:'Started', empezadoMin:'started',
   sinCatalogo:'The picture catalogue can’t be found',
@@ -80,6 +85,8 @@ en:{
   facil:'Easy', medio:'Beginner', dificil:'Advanced', eligeNivel:'Choose a level', volver:'Back',
   borrarTodo:'Erase everything painted on this picture?', seguirPintando:'No, keep painting', siLimpiar:'Yes, clear',
   bombilla:'Help: point to the areas of the chosen colour', dibujoColorear:'Picture to colour',
+  continuar:'Continue', sabias:'Did you know…?',
+  compartir:'Share', compartirTexto:'Look at the picture I’ve coloured with the colours app! Get it here:', bandaPre:'Coloured with the app ', bandaPal:'colours', bandaDescarga:'Get it at ', imagenGuardada:'Picture saved on the tablet ✓', noCompartir:'Couldn’t share',
   terminada:'Finished!', enLaApp:'In the app this goes back to the collections',
   guardado:'Saved to your studio ✓', noGuardado:'Couldn’t save',
   volverColorear:'Back to Colour', misGuardadas:'My saved pictures', laminaGuardada:'Saved picture',
@@ -90,7 +97,10 @@ en:{
   borrarDeGaleria:'Delete this picture from your gallery?', borrarVariasGaleria:'Delete these {n} pictures from your gallery?',
   galeriaVacia:'Upload one of your photos (a landscape, your home, your pet, a memory…) and we’ll turn it into a colour-by-numbers picture.',
   tocaParaBorrar:'Tap the pictures you want to delete', nadaQueBorrar:'There are no pictures to delete yet', laminaBorrada:'Picture deleted', laminasBorradas:'{n} pictures deleted',
-  lista:'Your picture is ready!', fotoNoValida:'This photo couldn’t be used', miFoto:'My photo', miFotoDel:'My photo from {f}'
+  lista:'Your picture is ready!', fotoNoValida:'This photo couldn’t be used', miFoto:'My photo', miFotoDel:'My photo from {f}',
+  avisoCalidad:'For your picture to turn out well, use a sharp, large photo: at least 864 × 1152 pixels (1728 × 2304 is best).',
+  fotoPequena:'This photo is small ({w} × {h} pixels). The picture may come out blurry. A photo of at least 864 × 1152 is better.',
+  elegirOtra:'Choose another photo', usarIgual:'Use this one anyway'
 }};
 const LOCALE={es:'es-ES',en:'en-GB'};
 const NOMBRE={es:'Español',en:'English'};
@@ -128,10 +138,18 @@ function aplica(raiz){
   document.documentElement.lang=idioma;
   if(document.querySelector('title[data-t]'))document.title=t(document.querySelector('title[data-t]').dataset.t);
 }
+// Nota cultural de cada lámina (cultura.json: 'coleccion/lamina' -> [texto es, texto en]); las de Mi galería no tienen
+let CULT=null;
+function cultura(o,catalogo){
+  if(!o||!o.id)return Promise.resolve(null);
+  const c=(catalogo&&catalogo.find(l=>l.id===o.id))||o,col=c.coleccion;if(!col)return Promise.resolve(null);
+  const k=col+'/'+o.id.replace(/-[^-]+$/,'');
+  return (CULT||(CULT=fetch('cultura.json').then(r=>r.json()).catch(()=>({})))).then(T=>{const v=T[k];return v?(v[idioma==='en'?1:0]||v[0]):null});
+}
 const avisos=[];
 function cambia(l){if(!IDIOMAS.includes(l))return;idioma=l;try{localStorage.setItem('colorear-idioma',l)}catch(e){}
   aplica();avisos.forEach(f=>{try{f(l)}catch(e){console.error(e)}})}
-window.I18N={IDIOMAS,TEXTOS,NOMBRE,BANDERAS,get idioma(){return idioma},t,tr,titulo,fecha,aplica,cambia,
+window.I18N={IDIOMAS,TEXTOS,NOMBRE,BANDERAS,get idioma(){return idioma},t,tr,titulo,cultura,fecha,aplica,cambia,
   alCambiar:f=>avisos.push(f),locale:()=>LOCALE[idioma]};
 document.documentElement.lang=idioma;
 })();

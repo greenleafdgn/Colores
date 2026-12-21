@@ -38,7 +38,7 @@ h1{margin:0;font:800 clamp(28px,4.4vmin,40px)/1 "M PLUS Rounded 1c",system-ui,sa
 #lista{position:fixed;left:0;right:0;top:86px;bottom:56px;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px clamp(24px,4vw,56px) 24px}
 .grupo{margin:0 0 30px}
 .grupo h2{margin:0 0 16px;font:800 26px/1.1 "M PLUS Rounded 1c",system-ui,sans-serif;text-shadow:0 0 12px rgba(190,160,255,.8)}
-.fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:clamp(20px,3vmin,32px)}
+.fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));align-items:start;padding-top:8px;gap:clamp(20px,3vmin,32px)}
 .obra{display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;color:#fff;cursor:pointer;text-align:center;font:700 17px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif}
 .obra:active{transform:scale(.97)}
 .obra img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:14px;border:2px solid rgba(255,255,255,.85);box-shadow:0 .2em .6em rgba(0,0,0,.45),0 0 1.1em 2px rgba(190,160,255,.7)}
@@ -49,9 +49,12 @@ h1{margin:0;font:800 clamp(28px,4.4vmin,40px)/1 "M PLUS Rounded 1c",system-ui,sa
 #grande{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(4,7,15,.85);padding:16px}
 #grande.show{display:grid}
 #grande .caja{display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
-#grande img{max-width:min(92vw,900px);max-height:calc(100dvh - 170px);object-fit:contain;background:#fff;border-radius:16px;border:2px solid #fff;box-shadow:0 0 1.4em 3px rgba(190,160,255,.7)}
+#grande img{max-width:min(92vw,900px);max-height:calc(100dvh - 200px);object-fit:contain;background:#fff;border-radius:16px;border:2px solid #fff;box-shadow:0 0 1.4em 3px rgba(190,160,255,.7)}
+#grande.conNota img{max-height:calc(100dvh - 350px)}  /* con la nota abierta la foto se encoge para que todo quepa en la pantalla */
 #grande .info{font-size:20px;text-align:center}
-#grande .botones{display:flex;gap:14px}
+#grande .cultura{margin:0;max-width:min(92vw,640px);font-size:19px;line-height:1.4;text-align:left;padding:12px 18px;border:2px solid rgba(255,255,255,.85);border-radius:18px;background:rgba(10,20,43,.9);box-shadow:0 0 1em 2px rgba(190,160,255,.5)}
+#grande .botones{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.icoComp{width:22px;height:22px;flex:none;margin-right:8px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 /* Borrar como en Mi galería (Julio 15-12 22:34): botón arriba a la derecha, se eligen una o más y se borran juntas */
 #acciones [hidden]{display:none!important}
 #acciones{grid-column:3;justify-self:end;display:flex;gap:12px}
@@ -59,6 +62,8 @@ h1{margin:0;font:800 clamp(28px,4.4vmin,40px)/1 "M PLUS Rounded 1c",system-ui,sa
 #elegir,#borrarSel{min-width:8.6em}  /* Julio 15-12 22:36: Borrar fijo: mismo sitio y mismo tamaño, también al elegir */
 #borrarSel[disabled]{opacity:.5;cursor:default}
 .obra{position:relative}
+.tienenota{position:absolute;top:8px;right:8px;width:28px;height:28px;min-width:0;padding:0;font:800 17px/1 "M PLUS Rounded 1c",system-ui,sans-serif;border-width:1.5px;box-shadow:0 .05em .2em rgba(0,0,0,.35),0 0 .6em 1px rgba(190,160,255,.8);pointer-events:none}  /* estilo galáctico de la app, pequeño */
+body.elegir .tienenota{display:none}
 .marca{display:none;position:absolute;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:3px solid #fff;background:rgba(4,7,15,.55);place-items:center;box-shadow:0 0 .6em rgba(0,0,0,.5)}
 .marca svg{width:24px;height:24px;opacity:0}
 body.elegir .marca{display:grid}
@@ -93,7 +98,8 @@ body.elegir .obra.sel img{outline:4px solid #b9a0ff;outline-offset:3px}
 <div id="grande" role="dialog" aria-modal="true" aria-label="Lámina guardada" data-t-aria="laminaGuardada"><div class="caja">
   <img id="gImg" alt="">
   <div class="info" id="gInfo"></div>
-  <div class="botones"><button class="galaxy" id="gCerrar" type="button" data-t="cerrar">Cerrar</button></div>
+  <p class="cultura" id="gCult" hidden></p>
+  <div class="botones"><button class="galaxy" id="gComp" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="icoComp"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="compartir">Compartir</span></button><button class="galaxy" id="gSabias" type="button" hidden data-t="sabias">¿Sabías que…?</button><button class="galaxy" id="gCerrar" type="button" data-t="cerrar">Cerrar</button></div>
 </div></div>
 <div id="pregunta" role="dialog" aria-modal="true" aria-labelledby="preguntaT"><div class="caja2">
   <p id="preguntaT" data-t="borrarDeEstudio">¿Borrar esta lámina de Mi estudio?</p>
@@ -102,6 +108,7 @@ body.elegir .obra.sel img{outline:4px solid #b9a0ff;outline-offset:3px}
 <!-- PIE DE PÁGINA -->
 <p id="pie"><img class="lgo" src="logo.png" alt="" width="26" height="26"><span>@appgreenleafdgn V.1.1</span></p>
 <script src="conversor.js"></script>
+<script src="compartir.js"></script>
 <script>
 {
 // Las obras se guardan desde la lámina con el botón «Mi estudio» (localStorage 'colorear-estudio': {id,titulo,terminada,fecha,pintado,foto}).
@@ -144,14 +151,15 @@ function pinta(cat){
   try{OBRAS=JSON.parse(localStorage.getItem('colorear-estudio')||'[]')}catch(e){OBRAS=[]}
   const lista=$('lista');
   if(!OBRAS.length){lista.innerHTML='<p class="vacio">'+T('estudioVacio')+'</p>';return}
-  const cols=(cat&&cat.colecciones)||[],lams=(cat&&cat.laminas)||[];LAMS=lams;
-  const colDe=id=>{if(/^galeria-/.test(id))return 'galeria';const l=lams.find(x=>x.id===id);return l?l.coleccion:'otras'};
-  const grupos=new Map();cols.forEach(c=>grupos.set(c.id,{nombre:I18N.tr(c,'nombre'),obras:[]}));grupos.set('galeria',{nombre:T('galeria'),obras:[]});grupos.set('otras',{nombre:T('otras'),obras:[]});
-  OBRAS.forEach((o,i)=>{const g=grupos.get(colDe(o.id))||grupos.get('otras');g.obras.push([o,i])});
-  lista.innerHTML=[...grupos.values()].filter(g=>g.obras.length).map(g=>`<section class="grupo"><h2>${esc(g.nombre)}</h2><div class="fila">${
-    g.obras.map(([o,i])=>`<button class="obra${ELEGIDAS.has(i)?' sel':''}" type="button" data-i="${i}" aria-label="${o.terminada?esc(tit(o)):T('laminaGuardada')}, ${fechaTxt(o.fecha)}"><img src="${o.foto}" alt=""><span class="marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${
-      o.terminada?`<span class="galaxy nom">${esc(tit(o))}</span>`:''}<span class="fecha">${fechaTxt(o.fecha)}</span></button>`).join('')}</div></section>`).join('');
-  lista.querySelectorAll('.galaxy').forEach(polvoBoton)}
+  LAMS=(cat&&cat.laminas)||[];
+  // Julio 21-12: todas las láminas seguidas en fila (sin separar por colección), la más reciente primero
+  const orden=OBRAS.map((o,i)=>[o,i]).sort((x,y)=>(Date.parse(y[0].fecha)||+y[0].fecha||0)-(Date.parse(x[0].fecha)||+x[0].fecha||0));
+  lista.innerHTML=`<div class="fila">${
+    orden.map(([o,i])=>`<button class="obra${ELEGIDAS.has(i)?' sel':''}" type="button" data-i="${i}" aria-label="${o.terminada?esc(tit(o)):T('laminaGuardada')}, ${fechaTxt(o.fecha)}"><img src="${o.foto}" alt=""><span class="marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${
+      o.terminada?`<span class="galaxy nom">${esc(tit(o))}</span>`:''}<span class="fecha">${fechaTxt(o.fecha)}</span></button>`).join('')}</div>`;
+  lista.querySelectorAll('.galaxy').forEach(polvoBoton);
+  // Marca «i» en las tarjetas con nota cultural (solo en Mi estudio): avisa de que se puede releer al abrirla
+  lista.querySelectorAll('.obra').forEach(b=>{const o=OBRAS[+b.dataset.i];if(o&&o.terminada)I18N.cultura(o,LAMS).then(t=>{if(t&&!b.querySelector('.tienenota')){const i=document.createElement('span');i.className='galaxy tienenota';i.setAttribute('aria-hidden','true');i.textContent='i';b.appendChild(i);polvoBoton(i)}})})}
 // Borrar igual que en Mi galería (Julio 15-12 22:34): «Borrar» arriba a la derecha -> tocar las láminas -> «Borrar (n)» -> confirmar
 const ELEGIDAS=new Set();
 let notaT=0;function nota(t,ms){const n=$('nota');n.textContent=t;n.classList.add('show');clearTimeout(notaT);notaT=setTimeout(()=>n.classList.remove('show'),ms||2600)}
@@ -170,13 +178,21 @@ $('borrarSi').addEventListener('click',()=>{$('pregunta').classList.remove('show
 $('lista').addEventListener('click',e=>{
   const b=e.target.closest('[data-i]');if(!b)return;const k=+b.dataset.i,o=OBRAS[k];if(!o)return;
   if(document.body.classList.contains('elegir')){if(ELEGIDAS.has(k))ELEGIDAS.delete(k);else ELEGIDAS.add(k);b.classList.toggle('sel',ELEGIDAS.has(k));b.setAttribute('aria-pressed',ELEGIDAS.has(k));cuenta();return}
-  suena('abrir');$('gImg').src=o.foto;if(o.grande)ESTUDIO_DB.lee(o.grande).then(s=>{if(s)$('gImg').src=s}).catch(()=>{});$('gInfo').textContent=(o.terminada?tit(o)+' · ':'')+fechaTxt(o.fecha);$('grande').classList.add('show');$('gCerrar').focus()});
-$('gCerrar').addEventListener('click',()=>{suena('volver');$('grande').classList.remove('show')});
+  suena('abrir');$('gImg').src=o.foto;if(o.grande)ESTUDIO_DB.lee(o.grande).then(s=>{if(s)$('gImg').src=s}).catch(()=>{});$('gInfo').textContent=(o.terminada?tit(o)+' · ':'')+fechaTxt(o.fecha);
+  // Nota cultural (Julio 21-12): solo en láminas terminadas que la tienen; se lee con «¿Sabías que…?»
+  $('gCult').hidden=true;$('gSabias').hidden=true;$('gComp').hidden=!(o.terminada&&LAMS.some(l=>l.id===o.id));/* solo láminas de las colecciones, no las de Mi galería (Julio 21-12) */$('grande').classList.remove('conNota');OBRA_ACTUAL=o;
+  if(o.terminada)I18N.cultura(o,LAMS).then(t=>{if(t&&OBRA_ACTUAL===o){$('gCult').textContent=t;$('gSabias').hidden=false}});
+  $('grande').classList.add('show');$('gCerrar').focus()});
+let OBRA_ACTUAL=null;
+$('gComp').addEventListener('click',()=>{if(!OBRA_ACTUAL)return;suena('abrir');COMPARTIR.lamina($('gImg').src,tit(OBRA_ACTUAL),t=>nota(t,3000))});
+$('gSabias').addEventListener('click',()=>{suena('abrir');const c=$('gCult');c.hidden=!c.hidden;$('grande').classList.toggle('conNota',!c.hidden)});
+I18N.alCambiar(()=>{if(OBRA_ACTUAL&&!$('gCult').hidden)I18N.cultura(OBRA_ACTUAL,LAMS).then(t=>{if(t)$('gCult').textContent=t})});
+$('gCerrar').addEventListener('click',()=>{suena('volver');OBRA_ACTUAL=null;$('grande').classList.remove('conNota');$('grande').classList.remove('show')});
 $('grande').addEventListener('click',e=>{if(e.target.id==='grande')$('grande').classList.remove('show')});
 // si se llegó desde una lámina (botón «Mi estudio»), la flecha vuelve a esa lámina
 let DESDE=null;try{DESDE=sessionStorage.getItem('colorear-estudio-desde');sessionStorage.removeItem('colorear-estudio-desde')}catch(e){}
 $('menu').addEventListener('click',()=>{suena('volver');ir(DESDE==='lamina'?'lamina.html':VOLVER)});
-polvoBoton($('menu'));polvoBoton($('gCerrar'));polvoBoton($('borrarNo'));polvoBoton($('borrarSi'));['elegir','cancelar','borrarSel','nota'].forEach(i=>polvoBoton($(i)));
+polvoBoton($('menu'));polvoBoton($('gCerrar'));polvoBoton($('gSabias'));polvoBoton($('gComp'));polvoBoton($('borrarNo'));polvoBoton($('borrarSi'));['elegir','cancelar','borrarSel','nota'].forEach(i=>polvoBoton($(i)));
 fetch('catalogo.json').then(r=>r.json()).then(pinta).catch(()=>pinta(null));
 // Polvo de estrellas del fondo, dibujado una sola vez (igual que el menú)
 const cv=$('polvo'),cx=cv.getContext('2d');

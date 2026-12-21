@@ -36,9 +36,14 @@ body{min-height:100dvh;overflow:hidden;background:radial-gradient(ellipse 75% 65
 #pie{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;margin:0;display:flex;justify-content:center;align-items:center;gap:8px;font:700 clamp(16px,2vmin,20px)/1 "M PLUS Rounded 1c","Nunito",system-ui,sans-serif;letter-spacing:.04em;color:#4C7A0E;pointer-events:none}
 h1{margin:0;font:800 clamp(28px,4.4vmin,40px)/1 "M PLUS Rounded 1c",system-ui,sans-serif;letter-spacing:.03em;text-shadow:0 2px 14px rgba(190,160,255,.55)}
 /* GALERÍA (Julio 15-12 11:57): el usuario sube sus fotos y se convierten en láminas para pintar; mismo fondo */
-#lista{position:fixed;left:0;right:0;top:86px;bottom:56px;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px clamp(24px,4vw,56px) 24px}
-#subir{margin:0 auto 26px;height:64px;padding:0 34px;font-size:22px;gap:12px}
+#lista{position:fixed;left:0;right:0;top:86px;bottom:78px;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px clamp(24px,4vw,56px) 24px}
+#subir{margin:0 auto 12px;height:64px;padding:0 34px;font-size:22px;gap:12px}
 #subir svg{width:28px;height:28px}
+/* Julio 21-12: «Mi estudio» abajo a la derecha, alineado con «Borrar» (mismo borde derecho y tamaño) */
+#estudio{position:fixed;z-index:2;right:24px;bottom:max(14px,env(safe-area-inset-bottom));height:46px;padding:0 20px;font-size:18px;min-width:8.6em}
+body.elegir #estudio{opacity:.4;pointer-events:none}
+/* Julio 21-12: aviso de calidad de la foto (ideal 1728×2304, mínimo 864×1152, nítida) */
+.aviso{max-width:620px;margin:0 auto 26px;text-align:center;font-size:19px;line-height:1.4;color:#d8def0}
 .fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,40vw),1fr));gap:clamp(20px,3vmin,32px)}
 .obra{position:relative;display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;color:#fff;cursor:pointer;text-align:center;font:700 16px/1.2 "Atkinson Hyperlegible",system-ui,sans-serif}
 .obra:active{transform:scale(.97)}
@@ -61,8 +66,8 @@ body.elegir .obra.sel img{outline:4px solid #b9a0ff;outline-offset:3px}
 body.elegir #subir{opacity:.4;pointer-events:none}
 .vacio{max-width:600px;margin:4vh auto 0;text-align:center;font-size:21px;line-height:1.45;color:#d8def0}
 /* Preparando la lámina */
-#trabajo,#pregunta{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(4,7,15,.82);padding:16px}
-#trabajo.show,#pregunta.show{display:grid}
+#trabajo,#pregunta,#pequena{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(4,7,15,.82);padding:16px}
+#trabajo.show,#pregunta.show,#pequena.show{display:grid}
 .caja{max-width:560px;width:100%;border:2px solid rgba(255,255,255,.85);border-radius:26px;padding:26px;text-align:center;
   background:radial-gradient(ellipse at 50% 30%,#13224a 0%,#0a142b 60%,#060b18 100%);box-shadow:0 0 1.4em 3px rgba(190,160,255,.6)}
 .caja p{margin:0 0 16px;font-size:22px;line-height:1.35}
@@ -73,6 +78,7 @@ body.elegir #subir{opacity:.4;pointer-events:none}
 .nota{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:6;height:auto;padding:12px 26px;opacity:0;pointer-events:none;transition:opacity .25s}
 .nota.show{opacity:1}
 #pie .lgo{width:1.4em;height:1.4em;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#obras .aviso{margin-top:22px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
@@ -89,9 +95,11 @@ body.elegir #subir{opacity:.4;pointer-events:none}
 </header>
 <main id="lista" aria-label="Mi galería" data-t-aria="galeria">
   <button class="galaxy" id="subir" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><span data-t="subirFoto">Subir una foto</span></button>
+  <p class="aviso" data-t="avisoCalidad">Para que tu lámina salga bien, usa una foto nítida y grande: mínimo 864 × 1152 píxeles (mejor 1728 × 2304).</p>
   <input type="file" id="archivo" accept="image/*" hidden>
   <div id="obras"></div>
 </main>
+<button class="galaxy" id="estudio" type="button" data-t="estudio">Mi estudio</button>
 <div id="trabajo" role="dialog" aria-modal="true" aria-labelledby="trabajoT"><div class="caja">
   <p id="trabajoT" data-t="preparando">Preparando tu lámina…</p>
   <div class="barra"><i id="barra"></i></div>
@@ -99,6 +107,10 @@ body.elegir #subir{opacity:.4;pointer-events:none}
 <div id="pregunta" role="dialog" aria-modal="true" aria-labelledby="preguntaT"><div class="caja">
   <p id="preguntaT" data-t="borrarDeGaleria">¿Borrar esta lámina de tu galería?</p>
   <div class="botones"><button class="galaxy" id="borrarNo" type="button" data-t="no">No</button><button class="galaxy" id="borrarSi" type="button" data-t="siBorrar">Sí, borrar</button></div>
+</div></div>
+<div id="pequena" role="dialog" aria-modal="true" aria-labelledby="pequenaT"><div class="caja">
+  <p id="pequenaT"></p>
+  <div class="botones"><button class="galaxy" id="otraFoto" type="button" data-t="elegirOtra">Elegir otra foto</button><button class="galaxy" id="usarIgual" type="button" data-t="usarIgual">Usar esta igualmente</button></div>
 </div></div>
 <div class="nota galaxy" id="nota" role="status" aria-live="polite"></div>
 <!-- PIE DE PÁGINA -->
@@ -147,7 +159,9 @@ async function pinta(){
   OBRAS.sort((a,b)=>a.fecha<b.fecha?1:-1);
   const caja=$('obras');
   $('elegir').hidden=document.body.classList.contains('elegir');  // Julio 15-12 22:40: Borrar siempre visible
-  if(!OBRAS.length){salirElegir();caja.innerHTML='<p class="vacio">'+T('galeriaVacia')+'</p>';return}
+  // Julio 21-12: con la galería vacía, el aviso de calidad va DEBAJO del texto «Sube una foto tuya…»; con láminas, bajo el botón
+  const av=document.querySelector('.aviso');$('lista').insertBefore(av,$('archivo'));
+  if(!OBRAS.length){salirElegir();caja.innerHTML='<p class="vacio">'+T('galeriaVacia')+'</p>';caja.appendChild(av);return}
   caja.innerHTML='<div class="fila">'+OBRAS.map((o,i)=>{const ids=['medio','dificil'].map(n=>o.id+'-'+n),fin=ids.some(terminada),em=ids.some(empezada);
     return `<button class="obra${ELEGIDAS.has(o.id)?' sel':''}" type="button" data-i="${i}" aria-label="${fin?esc(I18N.titulo(o)):T('miFoto')}, ${fechaTxt(o.fecha)}"><img src="${o.mini}" alt=""><span class="marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${
       em&&!fin?`<span class="galaxy etq">${T('empezado')}</span>`:''}${fin?`<span class="galaxy nom">${esc(I18N.titulo(o))}</span>`:''}<span class="fecha">${fechaTxt(o.fecha)}</span></button>`}).join('')+'</div>';
@@ -178,12 +192,20 @@ $('borrarSi').addEventListener('click',async()=>{$('pregunta').classList.remove(
 // SUBIR UNA FOTO: se convierte en dos láminas (medio y difícil) con el mismo criterio que las nuestras
 $('subir').addEventListener('click',()=>{suena('abrir');$('archivo').click()});
 $('archivo').addEventListener('change',async()=>{const f=$('archivo').files[0];$('archivo').value='';if(!f)return;
+  let im;try{im=await cargaImagen(f)}catch(e){nota(T('fotoNoValida'),3500);return}
+  // Julio 21-12: foto pequeña (menos de 864 × 1152, en cualquier orientación) -> se avisa y se pregunta
+  const w=im.naturalWidth,h=im.naturalHeight;
+  if(Math.min(w,h)<864||Math.max(w,h)<1152){PENDIENTE=im;$('pequenaT').textContent=T('fotoPequena',{w,h});$('pequena').classList.add('show');return}
+  convierte(im)});
+let PENDIENTE=null;
+$('otraFoto').addEventListener('click',()=>{PENDIENTE=null;$('pequena').classList.remove('show');suena('abrir');$('archivo').click()});
+$('usarIgual').addEventListener('click',()=>{const im=PENDIENTE;PENDIENTE=null;$('pequena').classList.remove('show');suena('abrir');if(im)convierte(im)});
+async function convierte(im){
   $('barra').style.width='0';$('trabajoT').textContent=T('preparando');$('trabajo').classList.add('show');
-  try{await nuevaLamina(f);$('trabajo').classList.remove('show');nota(T('lista'));pinta()}
-  catch(e){console.error(e);$('trabajo').classList.remove('show');nota(T('fotoNoValida'),3500)}});
+  try{await nuevaLamina(im);$('trabajo').classList.remove('show');nota(T('lista'));pinta()}
+  catch(e){console.error(e);$('trabajo').classList.remove('show');nota(T('fotoNoValida'),3500)}}
 function cargaImagen(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('imagen'))};im.src=u})}
-async function nuevaLamina(f){
-  const im=await cargaImagen(f);
+async function nuevaLamina(im){
   // tamaño de lámina: el lado largo 1152 px (las nuestras: 1728); se respeta la forma de la foto
   const LADO=1152,k=LADO/Math.max(im.naturalWidth,im.naturalHeight),W=Math.round(im.naturalWidth*k)&~1,H=Math.round(im.naturalHeight*k)&~1;
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(im,0,0,W,H);
@@ -206,8 +228,9 @@ async function nuevaLamina(f){
   const ahora=new Date(),id='galeria-'+ahora.getTime();
   const titulo='Mi foto del '+ahora.toLocaleDateString('es-ES',{day:'numeric',month:'long'});
   await GALERIA_DB.pon({id,titulo,fecha:ahora.toISOString(),foto,mini:mc.toDataURL('image/jpeg',.85),niveles})}
+$('estudio').addEventListener('click',()=>{suena('abrir');ir('estudio.html')});
 $('menu').addEventListener('click',()=>{suena('volver');ir('colorear.html')});
-polvoBoton($('menu'));['subir','borrarNo','borrarSi','nota','elegir','cancelar','borrarSel'].forEach(i=>polvoBoton($(i)));
+polvoBoton($('menu'));['subir','estudio','otraFoto','usarIgual','borrarNo','borrarSi','nota','elegir','cancelar','borrarSel'].forEach(i=>polvoBoton($(i)));
 pinta();
 // Polvo de estrellas del fondo, dibujado una sola vez (igual que el menú)
 const cv=$('polvo'),cx=cv.getContext('2d');

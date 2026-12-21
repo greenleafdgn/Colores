@@ -97,6 +97,11 @@ h1{margin:0;font:800 clamp(30px,4.6vmin,44px)/1 "M PLUS Rounded 1c",system-ui,sa
 /* Pie de página: igual que en la presentación y el menú */
 #pie{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;margin:0;display:flex;justify-content:center;align-items:center;gap:8px;font:700 clamp(16px,2vmin,20px)/1 "M PLUS Rounded 1c","Nunito",system-ui,sans-serif;letter-spacing:.04em;color:#4C7A0E;pointer-events:none}
 @media(prefers-reduced-motion:reduce){body,.galaxy{animation:none}}
+/* Redes (Julio 21-12): tres iconos pequeños junto al pie, solo en la página de las colecciones */
+#redes{position:fixed;right:32px;top:24px;z-index:3;display:flex;gap:8px}
+#redes.oculto{display:none}
+#redes .red{width:34px;height:34px;padding:0;text-decoration:none}
+#redes .red svg{width:18px;height:18px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 #pie .lgo{width:1.4em;height:1.4em;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
 <link rel="manifest" href="manifest.json">
@@ -142,6 +147,11 @@ h1{margin:0;font:800 clamp(30px,4.6vmin,44px)/1 "M PLUS Rounded 1c",system-ui,sa
 <div class="nota galaxy" id="nota" role="status" aria-live="polite"></div>
 <main id="lista" aria-label="Elige un dibujo"></main>
 <!-- PIE DE PÁGINA: se puede cambiar el texto aquí -->
+<nav class="redes" id="redes" aria-label="Redes" data-t-aria="siguenos">
+  <a class="galaxy red" href="https://www.instagram.com/appgreenleafdgn" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#fff"/></svg></a>
+  <a class="galaxy red" href="https://www.tiktok.com/@greenleafdgn" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.3 5 4.6"/></svg></a>
+  <a class="galaxy red" href="https://www.youtube.com/@appgreenleafdgn" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="#fff"/></svg></a>
+</nav>
 <p id="pie"><img class="lgo" src="logo.png" alt="" width="26" height="26"><span>@appgreenleafdgn V.1.1</span></p>
 <script>
 {
@@ -185,7 +195,7 @@ function pinta(){
   lista.classList.toggle('colec',vista.tipo==='colec');
   lista.classList.toggle('pocas',vista.tipo==='dibujos'&&n<4);lista.innerHTML=html;lista.scrollTop=0;
   lista.querySelectorAll('.galaxy,.polvo').forEach(polvoBoton);
-  $('menu').setAttribute('aria-label',T(vista.tipo==='colec'?'volverMenu':'volverColecciones'));$('menu').classList.toggle('oculto',vista.tipo==='colec');ajustaCab();  // en las colecciones no hay a dónde volver
+  $('menu').setAttribute('aria-label',T(vista.tipo==='colec'?'volverMenu':'volverColecciones'));$('menu').classList.toggle('oculto',vista.tipo==='colec');$('redes').classList.toggle('oculto',vista.tipo!=='colec');ajustaCab();alineaRedes();  // en las colecciones no hay a dónde volver
   try{sessionStorage.setItem('colorear-vista',JSON.stringify(vista))}catch(e){}
 }
 function abreColeccion(col){vista={tipo:'dibujos',col};pinta()}
@@ -201,7 +211,7 @@ function polvoBoton(el){const c=document.createElement('canvas'),w=c.width=360,h
   for(let i=0;i<420;i++){const x=Math.random()*w,y=Math.random()*h,r=Math.random()<.9?Math.random()*.9+.3:Math.random()*1.6+1,a=.35+Math.random()*.65;
     g.fillStyle=Math.random()<.7?`rgba(255,255,255,${a})`:`hsla(${Math.random()*360},100%,75%,${a})`;g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}
   el.style.background=`url(${c.toDataURL()}) center/cover #050a16`}
-polvoBoton($('menu'));document.querySelectorAll('#secciones .galaxy,#nota,#ayudaOk,#ajustes .galaxy').forEach(polvoBoton);
+polvoBoton($('menu'));document.querySelectorAll('#secciones .galaxy,#nota,#ayudaOk,#ajustes .galaxy,#redes .galaxy').forEach(polvoBoton);
 fetch('catalogo.json').then(r=>r.json()).then(c=>{COLECCIONES=c.colecciones||[];LAMINAS=c.laminas||[];
   // Julio 15-12 22:49: al entrar siempre se ven las colecciones (antes se recordaba la última colección abierta)
   // Julio 18-12: al terminar una lámina se vuelve a las láminas de su colección
@@ -247,7 +257,9 @@ function ponSeguir(){$('sec-seguir').hidden=!ultima();ajustaCab()}
 // 20-12 Julio: sin botón Ko-fi. Si los botones del menú no caben, letra más pequeña
 function ajustaCab(){const c=$('cab'),n=$('secciones'),m=$('menu');c.classList.remove('apretado');
   const r=n.getBoundingClientRect();if(r.left<m.getBoundingClientRect().right+8||r.right>c.clientWidth-parseFloat(getComputedStyle(c).paddingRight)+1)c.classList.add('apretado')}
-addEventListener('resize',ajustaCab);
+// Redes arriba a la derecha, alineadas con el borde derecho de las colecciones
+function alineaRedes(){const t=[...document.querySelectorAll('#lista .lam')];if(!t.length)return;const r=Math.max(...t.map(x=>x.getBoundingClientRect().right));$('redes').style.right=Math.max(8,innerWidth-r)+'px'}
+addEventListener('resize',()=>{ajustaCab();alineaRedes()});
 $('sec-seguir').addEventListener('click',()=>{if(!ultima())return;suena('abrir');ir(LAMINA)});
 $('sec-ayuda').addEventListener('click',()=>{suena('abrir');$('ayuda').classList.add('show');$('ayudaOk').focus()});
 // Ajustes: se guardan en localStorage 'colorear-ajustes' y los lee lamina.html
