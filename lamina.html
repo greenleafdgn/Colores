@@ -16,7 +16,7 @@ button:focus:not(:focus-visible){outline:none}
 html,body{height:100%}
 body{margin:0;background:#fff;color:var(--ink);font:19px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:10px}
 .paper{flex:1 1 auto;min-height:0;position:relative;background:#fff;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none}
-#chisp{position:fixed;left:0;top:0;width:100vw;height:100vh;max-width:none!important;max-height:none!important;pointer-events:none;z-index:2;transform:none!important}
+#chisp{position:fixed;left:0;top:0;width:100vw;height:100vh;max-width:none!important;max-height:none!important;pointer-events:none;z-index:1;transform:none!important}
 /* Estrella de ayuda: botón redondo galáctico */
 .estrella{position:fixed;z-index:3;width:64px;height:64px;padding:0;border:0;background:none;display:none;place-items:center;transform:translate(-50%,-50%);cursor:pointer}  /* Julio 14-12 20:37: sin estrella, solo la bombilla amarilla grande */
 .estrella.show{display:grid}
@@ -173,9 +173,9 @@ body.apilar{padding-top:74px!important}body.apilar .paper{margin-bottom:62px}
   <svg class="giro" viewBox="0 0 170 170" aria-hidden="true"><defs><pattern id="pGiro" patternUnits="userSpaceOnUse" width="120" height="120"><image id="pGiroImg" width="120" height="120"/></pattern></defs><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path class="arco" pathLength="100" d="M106.7 3.9A84 84 0 0 1 164.9 59.0"/><path class="punta" pathLength="100" d="M151.6 49.7L164.9 59.0L170.1 43.7"/><path class="arco" pathLength="100" d="M63.3 166.1A84 84 0 0 1 5.1 111.0"/><path class="punta" pathLength="100" d="M18.4 120.3L5.1 111.0L-0.1 126.3"/></g><g fill="none" stroke="url(#pGiro)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path class="arco" pathLength="100" d="M106.7 3.9A84 84 0 0 1 164.9 59.0"/><path class="punta" pathLength="100" d="M151.6 49.7L164.9 59.0L170.1 43.7"/><path class="arco" pathLength="100" d="M63.3 166.1A84 84 0 0 1 5.1 111.0"/><path class="punta" pathLength="100" d="M18.4 120.3L5.1 111.0L-0.1 126.3"/></g></svg>
 </div>
 <div class="nota galaxy" id="nota" role="status" aria-live="polite"></div>
-<canvas id="nums" aria-hidden="true"></canvas>
 <canvas id="chisp" aria-hidden="true"></canvas>
-<button class="estrella" id="estrella" aria-label="Ayuda: señalar las zonas del color elegido" data-t-aria="bombilla"><svg class="bulbo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.5 1.2 1.3 1.2 2.2V18h6v-1.2c0-.9.5-1.7 1.2-2.2A7 7 0 0 0 12 2z" fill="#FFD43B" stroke="#E0A100" stroke-width="1"/><rect x="9" y="18.6" width="6" height="1.8" rx=".6" fill="#cfd6e0"/><rect x="9.8" y="21" width="4.4" height="1.6" rx=".6" fill="#aeb7c4"/><path d="M10 8.5a2.6 2.6 0 0 1 2-1.7" stroke="#fff8d0" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></button>
+<canvas id="nums" aria-hidden="true"></canvas>
+<button class="estrella" id="estrella" aria-label="Ayuda: iluminar las zonas del color elegido" data-t-aria="bombilla"><svg class="bulbo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.5 1.2 1.3 1.2 2.2V18h6v-1.2c0-.9.5-1.7 1.2-2.2A7 7 0 0 0 12 2z" fill="#FFD43B" stroke="#E0A100" stroke-width="1"/><rect x="9" y="18.6" width="6" height="1.8" rx=".6" fill="#cfd6e0"/><rect x="9.8" y="21" width="4.4" height="1.6" rx=".6" fill="#aeb7c4"/><path d="M10 8.5a2.6 2.6 0 0 1 2-1.7" stroke="#fff8d0" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></button>
 <div class="paper" id="paper"><canvas id="cv" aria-label="Dibujo para colorear" data-t-aria="dibujoColorear"></canvas></div>
 <div class="bar"><div class="pal" id="pal" role="group" aria-label="Colores" data-t-aria="colores"></div></div>
 <script src="conversor.js"></script>
@@ -515,40 +515,43 @@ function ponEstrella(){const e=$('estrella');if(!e)return;const ok=!!(D&&D.zonas
   const r=cv.getBoundingClientRect(),hueco=innerWidth-r.right,l=$('limpiar').getBoundingClientRect(),g=$('guardar').getBoundingClientRect();
   if(innerWidth>innerHeight&&hueco>=110&&l.width){e.style.left=((r.right+innerWidth)/2)+'px';e.style.top=((l.bottom+g.top)/2)+'px'}
   else{e.style.left=(innerWidth/2)+'px';e.style.top=(l.width?(l.top+l.height/2):41)+'px'}}
-// Al tocarla: una flecha galáctica señala cada zona sin pintar del color elegido
-const CH=$('chisp'),cctx=CH.getContext('2d');let parts=[],chAnim=0;
+// Al tocarla: cada zona sin pintar del color elegido se ILUMINA con una luz dorada suave que late (Julio 21-12, sustituye a la flecha galáctica).
+// La luz va por debajo de las líneas y los números (canvas #chisp antes de #nums), así nunca los tapa. Zonas pequeñas: halo redondo alrededor para que se vean.
+const CH=$('chisp'),cctx=CH.getContext('2d');let luz=null,chAnim=0;
 function ayuda(){
   if(!seeds||!lab)return;
   if(sel===null){const b=[...document.querySelectorAll('.sw')].find(x=>!x.classList.contains('fuera'));if(!b)return;pick(+b.dataset.n,true)}
-  suena('ayuda');const t0=performance.now();
-  for(const z of seeds){if(z[2]!==sel)continue;const v=lab[z[1]*W+z[0]];if(!v||fill[v])continue;
-    // Julio 15-12 11:35: la señal es una FLECHA GALÁCTICA que apunta a cada zona (con un poco de polvo alrededor)
-    parts.push({x:z[0]+.5,y:z[1]+.5,flecha:true,r:z[3]||6,t0,life:3200,fase:Math.random()*6.283});
-    for(let i=0;i<8;i++){const a=Math.random()*6.283,sp=20+Math.random()*40;parts.push({x:z[0]+.5,y:z[1]+.5,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t0:t0+Math.random()*400,life:900+Math.random()*700,
-      s:1.2+Math.random()*2,c:['140,80,255','60,170,255','255,80,200','255,255,255'][Math.random()*4|0]})}}
+  suena('ayuda');
+  const on=new Uint8Array(sizes.length),halos=[];let x0=W,y0=H,x1=-1,y1=-1;
+  for(const z of seeds){if(z[2]!==sel)continue;const v=lab[z[1]*W+z[0]];if(!v||fill[v]||on[v])continue;on[v]=1;halos.push({x:z[0]+.5,y:z[1]+.5,r:z[3]||6})}
+  if(!halos.length)return;
+  // máscara de las zonas (con sus líneas y las zonitas que se pintan con ellas)
+  const M=document.createElement('canvas');M.width=W;M.height=H;const mg=M.getContext('2d'),im=mg.createImageData(W,H),d=im.data;
+  for(let i=0,N=W*H;i<N;i++){if(on[near[i]]){const j=i*4;d[j]=255;d[j+1]=226;d[j+2]=110;d[j+3]=255;const x=i%W,y=(i/W)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+  mg.putImageData(im,0,0);
+  // halo: resplandor dorado que sale por fuera del borde de la zona (máscara difuminada, sin el interior)
+  const G=document.createElement('canvas');G.width=W;G.height=H;const gg=G.getContext('2d'),bl=Math.max(8,Math.round(W/75));
+  if('filter' in gg){gg.filter=`blur(${bl}px)`;for(let i=0;i<3;i++)gg.drawImage(M,0,0);gg.filter='none'}
+  else{gg.shadowColor='rgba(255,214,60,1)';gg.shadowBlur=bl*2;for(let i=0;i<3;i++)gg.drawImage(M,0,0);gg.shadowBlur=0}
+  gg.globalCompositeOperation='destination-out';gg.drawImage(M,0,0);
+  luz={M,G,halos,t0:performance.now(),life:4200};
   if(!chAnim)chAnim=requestAnimationFrame(animaChispas)}
 function animaChispas(now){
   const dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;
   if(CH.width!==Math.round(w*dpr)||CH.height!==Math.round(h*dpr)){CH.width=Math.round(w*dpr);CH.height=Math.round(h*dpr)}
   cctx.setTransform(dpr,0,0,dpr,0,0);cctx.clearRect(0,0,w,h);
-  const r=cv.getBoundingClientRect(),k=r.width/W;
-  parts=parts.filter(p=>now-p.t0<p.life);
-  for(const p of parts){const t=(now-p.t0)/p.life;if(t<0)continue;const sx=r.left+p.x*k,sy=r.top+p.y*k;
-    if(p.flecha){const a=Math.min(1,t*6,(1-t)*5),bob=Math.sin(now/180+p.fase)*8,L=72,Wd=48,off=Math.min(10,p.r*k*.5),arriba=sy-off-L-8<0;  // zona pegada al borde de arriba: la flecha apunta desde abajo para que se vea entera
-      cctx.save();cctx.globalAlpha=a;if(arriba){cctx.translate(sx,sy+off-bob);cctx.rotate(Math.PI)}else cctx.translate(sx,sy-off+bob);
-      cctx.beginPath();cctx.moveTo(0,0);cctx.lineTo(-Wd/2,-Wd*.62);cctx.lineTo(-Wd*.2,-Wd*.62);cctx.lineTo(-Wd*.2,-L);cctx.lineTo(Wd*.2,-L);cctx.lineTo(Wd*.2,-Wd*.62);cctx.lineTo(Wd/2,-Wd*.62);cctx.closePath();
-      const g=cctx.createLinearGradient(0,-L,0,0);g.addColorStop(0,'#0e1a33');g.addColorStop(.35,'#6a3dff');g.addColorStop(.7,'#2f8fff');g.addColorStop(1,'#ff5ad2');
-      cctx.shadowColor='rgba(190,160,255,.95)';cctx.shadowBlur=16;cctx.fillStyle=g;cctx.fill();cctx.shadowBlur=0;
-      cctx.lineWidth=2.5;cctx.strokeStyle='rgba(255,255,255,.95)';cctx.lineJoin='round';cctx.stroke();cctx.clip();
-      for(let i=0;i<7;i++){const px=Math.sin(p.fase*7+i*2.1)*Wd*.4,py=-((i*13+p.fase*10)%L);cctx.fillStyle=`rgba(255,255,255,${.5+.5*Math.sin(now/90+i)})`;cctx.beginPath();cctx.arc(px,py,1.1+(i%3)*.5,0,6.283);cctx.fill()}
-      cctx.restore();continue}
-    if(p.ring){const rr=Math.max(32,p.r*k*1.4)*(.6+t*1.8),a=(1-t)*.9;const g=cctx.createRadialGradient(sx,sy,rr*.3,sx,sy,rr);
-      g.addColorStop(0,`rgba(14,26,51,${a*.25})`);g.addColorStop(.6,`rgba(120,70,255,${a*.45})`);g.addColorStop(.85,`rgba(255,90,210,${a*.35})`);g.addColorStop(1,'rgba(120,80,255,0)');
-      cctx.fillStyle=g;cctx.beginPath();cctx.arc(sx,sy,rr,0,6.283);cctx.fill();continue}
-    const e=t*(2-t),x=sx+p.vx*e,y=sy+p.vy*e,a=(1-t)*(.6+.4*Math.sin(now/60+p.vx));
-    cctx.fillStyle=`rgba(${p.c},${a})`;cctx.beginPath();cctx.arc(x,y,p.s,0,6.283);cctx.fill();
-    if(p.s>3){cctx.fillStyle=`rgba(255,255,255,${a})`;cctx.beginPath();cctx.arc(x,y,p.s*.45,0,6.283);cctx.fill()}}
-  chAnim=parts.length?requestAnimationFrame(animaChispas):0;if(!chAnim)cctx.clearRect(0,0,w,h)}
+  if(luz&&now-luz.t0>=luz.life)luz=null;
+  if(!luz){chAnim=0;return}
+  const t=(now-luz.t0)/luz.life,env=Math.min(1,t*8,(1-t)*5),lat=.62+.38*Math.sin((now-luz.t0)/1000*Math.PI*2*.9-Math.PI/2),a=env*lat;  // late despacio (~1 vez por segundo)
+  const r=cv.getBoundingClientRect(),p=paper.getBoundingClientRect(),k=r.width/W;
+  cctx.save();cctx.beginPath();cctx.rect(p.left,p.top,p.width,p.height);cctx.clip();
+  cctx.globalAlpha=a;cctx.drawImage(luz.G,r.left,r.top,r.width,r.height);cctx.drawImage(luz.G,r.left,r.top,r.width,r.height);cctx.globalAlpha=.62*a;cctx.drawImage(luz.M,r.left,r.top,r.width,r.height);cctx.globalAlpha=1;  // borde que brilla + interior iluminado (se ven las rayas)
+  for(const q of luz.halos){const rr=q.r*k;if(rr>=22)continue;  // zona pequeña: halo redondo para que se vea
+    const sx=r.left+q.x*k,sy=r.top+q.y*k,R=Math.max(34,rr*2.6),g=cctx.createRadialGradient(sx,sy,0,sx,sy,R);
+    g.addColorStop(0,`rgba(255,226,110,${.9*a})`);g.addColorStop(.5,`rgba(255,205,60,${.6*a})`);g.addColorStop(1,'rgba(255,200,60,0)');
+    cctx.fillStyle=g;cctx.beginPath();cctx.arc(sx,sy,R,0,6.283);cctx.fill()}
+  cctx.restore();
+  chAnim=requestAnimationFrame(animaChispas)}
 $('estrella').addEventListener('click',ayuda);
 {const im=document.getElementById('pGiroImg');if(im){const u=polvoURL().slice(4,-1);im.setAttribute('href',u)}}
 function pisan(){const r=cv.getBoundingClientRect();if(!r.width)return false;
