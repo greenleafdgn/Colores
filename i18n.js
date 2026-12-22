@@ -55,7 +55,22 @@ es:{
   lista:'¡Tu lámina está lista!', fotoNoValida:'No se ha podido usar esta foto', miFoto:'Mi foto', miFotoDel:'Mi foto del {f}',
   avisoCalidad:'Para que tu lámina salga bien, usa una foto nítida y grande: mínimo 864 × 1152 píxeles (mejor 1728 × 2304).',
   fotoPequena:'Esta foto es pequeña ({w} × {h} píxeles). La lámina puede salir borrosa. Mejor una foto de al menos 864 × 1152.',
-  elegirOtra:'Elegir otra foto', usarIgual:'Usar esta igualmente'
+  elegirOtra:'Elegir otra foto', usarIgual:'Usar esta igualmente',
+  // Instalar (instalar.js)
+  insBoton:'Instalar en mi tablet', insBotonM:'Instalar en mi móvil', insDibBoton:'Instalar en|mi tablet', insDibBotonM:'Instalar en|mi móvil',
+  insDibMas:'Añadir a pantalla|de inicio', insDibInstalar:'Instalar', insDibAnadir:'Añadir', insDibNavegador:'Abrir en el|navegador',
+  insA1:'Toca los tres puntos, arriba a la derecha.', insA2:'Toca «Añadir a pantalla de inicio».', insA2n:'En algunas tablets pone «Instalar aplicación».', insA3:'Toca «Instalar».',
+  insP1:'Toca el botón Compartir, arriba a la derecha.', insP1m:'Toca el botón Compartir.', insP1mn:'Si no lo ves, toca antes los tres puntos.',
+  insP2:'Toca «Añadir a pantalla de inicio».', insP2n:'Si no lo ves, toca antes «Ver más».', insP3:'Toca «Añadir».', insP3n:'Si sale «Abrir como app web», déjalo activado.',
+  insFin:'Después verás este icono en tu tablet. Tócalo para abrir la app.', insFinM:'Después verás este icono en tu móvil. Tócalo para abrir la app.',
+  insAppT:'Para instalarla, ábrela en {n}', insAppP:'Ahora estás dentro de otra app y desde aquí no se puede instalar.',
+  insAbrirChrome:'Abrir en Chrome', insSiNo:'Si no se abre, sigue estos pasos:',
+  insD1:'Toca los tres puntos.', insD1n:'Están en una esquina de la pantalla.', insD2:'Toca «Abrir en el navegador».', insD2n:'También puede poner «Abrir en Chrome», «Abrir en Safari» o «navegador externo».', insD3:'Allí sigue los pasos para instalarla.',
+  insCopiaP:'¿No lo encuentras? Copia el enlace, abre {n} y pégalo arriba, donde se escribe la dirección.',
+  insCopiar:'Copiar enlace', insCopiado:'Enlace copiado ✓ Ahora abre {n} y pégalo.', insNoCopiado:'No se ha podido copiar. Abre {n} y escribe esta dirección.', insSeguir:'Seguir sin instalar',
+  insPcT:'Instalar en una tablet', insPcP:'Abre esta dirección en la tablet, con Chrome (Android) o Safari (iPad), y sigue los pasos:',
+  insOfertaP:'Toca «Instalar» y vuelve a tocar «Instalar» en la ventana que aparece.', insAhoraNo:'Ahora no',
+  insOtroP:'Lo más fácil es instalarla desde Chrome.'
 },
 en:{
   titulo:'Colour by numbers',
@@ -100,7 +115,21 @@ en:{
   lista:'Your picture is ready!', fotoNoValida:'This photo couldn’t be used', miFoto:'My photo', miFotoDel:'My photo from {f}',
   avisoCalidad:'For your picture to turn out well, use a sharp, large photo: at least 864 × 1152 pixels (1728 × 2304 is best).',
   fotoPequena:'This photo is small ({w} × {h} pixels). The picture may come out blurry. A photo of at least 864 × 1152 is better.',
-  elegirOtra:'Choose another photo', usarIgual:'Use this one anyway'
+  elegirOtra:'Choose another photo', usarIgual:'Use this one anyway',
+  insBoton:'Install on my tablet', insBotonM:'Install on my phone', insDibBoton:'Install on|my tablet', insDibBotonM:'Install on|my phone',
+  insDibMas:'Add to|Home Screen', insDibInstalar:'Install', insDibAnadir:'Add', insDibNavegador:'Open in|browser',
+  insA1:'Tap the three dots at the top right.', insA2:'Tap “Add to Home screen”.', insA2n:'On some tablets it says “Install app”.', insA3:'Tap “Install”.',
+  insP1:'Tap the Share button at the top right.', insP1m:'Tap the Share button.', insP1mn:'If you can’t see it, tap the three dots first.',
+  insP2:'Tap “Add to Home Screen”.', insP2n:'If you can’t see it, tap “View More” first.', insP3:'Tap “Add”.', insP3n:'If you see “Open as Web App”, leave it on.',
+  insFin:'You’ll then see this icon on your tablet. Tap it to open the app.', insFinM:'You’ll then see this icon on your phone. Tap it to open the app.',
+  insAppT:'To install it, open it in {n}', insAppP:'You’re inside another app, and it can’t be installed from here.',
+  insAbrirChrome:'Open in Chrome', insSiNo:'If it doesn’t open, follow these steps:',
+  insD1:'Tap the three dots.', insD1n:'They’re in a corner of the screen.', insD2:'Tap “Open in browser”.', insD2n:'It may also say “Open in Chrome”, “Open in Safari” or “external browser”.', insD3:'Then follow the steps to install it.',
+  insCopiaP:'Can’t find it? Copy the link, open {n} and paste it at the top, where the address goes.',
+  insCopiar:'Copy link', insCopiado:'Link copied ✓ Now open {n} and paste it.', insNoCopiado:'It couldn’t be copied. Open {n} and type this address.', insSeguir:'Continue without installing',
+  insPcT:'Install on a tablet', insPcP:'Open this address on the tablet, using Chrome (Android) or Safari (iPad), and follow the steps:',
+  insOfertaP:'Tap “Install”, then tap “Install” again in the window that appears.', insAhoraNo:'Not now',
+  insOtroP:'The easiest way is to install it from Chrome.'
 }};
 const LOCALE={es:'es-ES',en:'en-GB'};
 const NOMBRE={es:'Español',en:'English'};

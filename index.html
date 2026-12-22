@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-t="titulo">Colorear por números</title>
 <script src="i18n.js"></script>
+<script src="instalar.js"></script>
 <meta name="claude:search" content="Pantalla de presentación de una app de colores para tablet. Al tocar la pantalla estalla, con sonido, una explosión de luz con rayos, chispas y polvo galáctico de todos los colores sobre un fondo azul muy oscuro, casi negro y, después, las letras de cristal en 3D de la palabra colores salen suavemente de la luz y se posan en su sitio en el centro. Luego pasa sola a la selección de dibujos.">
 <meta name="theme-color" content="#050a16">
 <link rel="stylesheet" href="fuentes/fuentes.css">
@@ -78,6 +79,10 @@ body.va #toca{opacity:0;pointer-events:none}
 #idioma:active{transform:scale(.93)}
 #idioma:focus-visible{outline:4px solid #e0a100;outline-offset:4px}
 @media(orientation:portrait){#idioma{width:60px;height:40px}}
+/* Instalar (Julio 22-12): solo en la pantalla «Toca colores para empezar»; no sale si ya está instalada */
+#instalar{position:fixed;left:50%;bottom:max(44px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;white-space:nowrap}
+#instalar:active{transform:translateX(-50%) scale(.97)}
+body.va #instalar{display:none}
 #pie .lgo{width:1.4em;height:1.4em;border-radius:50%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
 <link rel="manifest" href="manifest.json">
@@ -100,6 +105,8 @@ body.va #toca{opacity:0;pointer-events:none}
 </div>
 <!-- IDIOMA: bandera del otro idioma; al tocarla cambia toda la app (textos en i18n.js) -->
 <button id="idioma" type="button"></button>
+<!-- INSTALAR: pasos dibujados y aviso dentro de Instagram, Facebook, TikTok... (instalar.js) -->
+<button id="instalar" type="button" hidden></button>
 <!-- PIE DE PÁGINA: se puede cambiar el texto aquí -->
 <p id="pie"><img class="lgo" src="logo.png" alt="" width="26" height="26"><span>@appgreenleafdgn V.1.1</span></p>
 <script>
@@ -311,6 +318,7 @@ function ponNombre(){const n=[...I18N.t('appNombre')],ls=[...nombre.querySelecto
   if(n.length!==ls.length){location.reload();return}
   ls.forEach((s,i)=>{s.textContent=n[i];s.dataset.c=n[i]});nombre.setAttribute('aria-label',n.join(''))}
 I18N.alCambiar(()=>{ponNombre();colorFrase();ponBandera();size()});
+INSTALAR.boton($('instalar'));INSTALAR.alEntrar();
 $('idioma').addEventListener('click',e=>{e.stopPropagation();I18N.cambia($('idioma').dataset.l)});
 
 // Polvo galáctico también en la pantalla inicial, girando despacio alrededor de la lucecita

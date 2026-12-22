@@ -6,6 +6,7 @@
 <title>Colorear</title>
 <script src="i18n.js"></script>
 <script src="nivel.js"></script>
+<script src="instalar.js"></script>
 <meta name="claude:search" content="Página Colorear de una app de colorear por números para tablet: elegir una de nuestras láminas. Mismo fondo azul casi negro con polvo de estrellas que el menú, tarjetas grandes con el dibujo y su nombre, botón galáctico Menú principal.">
 <meta name="theme-color" content="#050a16">
 <link rel="stylesheet" href="fuentes/fuentes.css">
@@ -50,6 +51,7 @@ body{min-height:100dvh;overflow:hidden;background:radial-gradient(ellipse 75% 65
 #ayuda li::before{content:counter(p);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;background:#24124a;box-shadow:0 0 .7em 1px rgba(190,160,255,.8)}
 #ayuda .vale,#ajustes .vale{margin:20px auto 0;min-width:10em}
 #ajustes .fila{display:grid;gap:10px;margin:14px 0;font:700 20px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif}
+#ajustes #instalar{margin:18px auto 0;display:flex}#ajustes #instalar[hidden]{display:none}
 #ajustes .ops{display:flex;gap:12px;flex-wrap:wrap}
 #ajustes .op{min-width:7em;height:50px;opacity:.55;box-shadow:0 .1em .4em rgba(0,0,0,.35)}
 #ajustes .op[aria-pressed=true]{opacity:1;box-shadow:0 .1em .4em rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7),0 0 1.1em 2px rgba(190,160,255,.9)}
@@ -142,6 +144,7 @@ h1{margin:0;font:800 clamp(30px,4.6vmin,44px)/1 "M PLUS Rounded 1c",system-ui,sa
   <div class="fila"><span data-t="marcarAlEntrar">Marcar zonas (Colores) al entrar</span><div class="ops" data-k="colores"><button class="galaxy op" type="button" data-v="true" data-t="si">Sí</button><button class="galaxy op" type="button" data-v="false" data-t="no">No</button></div></div>
   <div class="fila"><span data-t="tamanoNumeros">Tamaño de los números</span><div class="ops" data-k="numeros"><button class="galaxy op" type="button" data-v="normal" data-t="normal">Normal</button><button class="galaxy op" type="button" data-v="grande" data-t="grande">Grande</button></div></div>
   <div class="fila"><span data-t="idioma">Idioma</span><div class="ops" id="idiomas"><button class="galaxy op" type="button" data-l="es">Español</button><button class="galaxy op" type="button" data-l="en">English</button></div></div>
+  <button id="instalar" type="button" hidden></button>
   <button class="galaxy vale" id="ajustesOk" type="button" data-t="listo">Listo</button>
 </div></div>
 <div class="nota galaxy" id="nota" role="status" aria-live="polite"></div>
@@ -271,6 +274,7 @@ document.querySelectorAll('#ajustes .ops[data-k] .op').forEach(b=>b.addEventList
 document.querySelectorAll('#idiomas .op').forEach(b=>b.addEventListener('click',()=>{I18N.cambia(b.dataset.l);marcaAjustes();suena('volver')}));
 I18N.alCambiar(()=>{if(LAMINAS.length||COLECCIONES.length)pinta();ajustaCab()});
 $('sec-ajustes').addEventListener('click',()=>{suena('abrir');marcaAjustes();$('ajustes').classList.add('show');$('ajustesOk').focus()});
+INSTALAR.boton($('instalar'));
 $('ajustesOk').addEventListener('click',()=>{suena('volver');$('ajustes').classList.remove('show')});
 $('ajustes').addEventListener('click',e=>{if(e.target.id==='ajustes')$('ajustes').classList.remove('show')});
 $('ayudaOk').addEventListener('click',()=>{suena('volver');$('ayuda').classList.remove('show')});
