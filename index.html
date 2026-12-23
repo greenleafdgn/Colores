@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © greenleafdgn. Todos los derechos reservados. Prohibida su copia o reutilización sin permiso escrito del autor. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -108,7 +109,7 @@ body.va #instalar{display:none}
 <!-- INSTALAR: pasos dibujados y aviso dentro de Instagram, Facebook, TikTok... (instalar.js) -->
 <button id="instalar" type="button" hidden></button>
 <!-- PIE DE PÁGINA: se puede cambiar el texto aquí -->
-<p id="pie"><img class="lgo" src="logo.png" alt="" width="26" height="26"><span>@appgreenleafdgn V.1.1</span></p>
+<p id="pie" style="flex-wrap:wrap;row-gap:5px"><img class="lgo" src="logo.png" alt="" width="26" height="26"><span>@appgreenleafdgn V.1.1</span><span style="flex-basis:100%;text-align:center;color:#9AA0AA;font-size:.8em;font-weight:600;letter-spacing:.02em">© greenleafdgn</span></p>
 <script>
 {
 const SIGUIENTE='colorear.html';  // Julio 15-12: sin página intermedia, el menú está en Colorear
@@ -172,7 +173,7 @@ function size(){
   R=d*.5;polvo=hazPolvo(R);
   nombre.style.left=cxp+'px';subeN=H*.045;nombre.style.top=(cyp-subeN)+'px'; // el nombre, un poco por encima del centro de la luz
   const fs=Math.min(d*.72,W*.8)/3.75;nombre.style.fontSize=fs+'px';
-  $('empezar').style.top=(H-88-Math.max(26,H*.03))+'px'; // abajo, dejando aire por encima del pie
+  $('empezar').style.top=(H-100-Math.max(26,H*.03))+'px'; // abajo, dejando aire por encima del pie
 }
 // Lo pesado (el polvo) se prepara justo DESPUÉS de mostrar «Toca colores para empezar», para que salga al instante al abrir la app
 const luego=f=>requestAnimationFrame(()=>setTimeout(f,0));
