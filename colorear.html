@@ -113,6 +113,8 @@ h1{margin:0;font:800 clamp(30px,4.6vmin,44px)/1 "M PLUS Rounded 1c",system-ui,sa
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script src="movil.js"></script>
+<link rel="stylesheet" href="movil.css">
 </head>
 <body>
 <canvas id="polvo" aria-hidden="true"></canvas>
@@ -134,6 +136,7 @@ h1{margin:0;font:800 clamp(30px,4.6vmin,44px)/1 "M PLUS Rounded 1c",system-ui,sa
     <li data-t="ayuda3">Si no quieres las rayas, toca el botón «Colores» para quitar la marca (y otra vez para volver a ponerla).</li>
     <li data-t="ayuda4">Toca cada zona con ese número para pintarla.</li>
     <li data-t="ayuda5">Con dos dedos amplías el dibujo; con un dedo lo mueves.</li>
+    <li data-t="ayudaLupa" class="soloMovil" style="display:none">Toca la lupa para ver el dibujo más grande, y otra vez para verlo entero.</li>
     <li data-t="ayuda6">¿No encuentras una zona? Toca la bombilla amarilla y una flecha te la señala.</li>
     <li data-t="ayuda7">Al terminar verás el nombre de la lámina, y se guardará sola en Mi estudio.</li>
   </ol>
@@ -196,7 +199,7 @@ function pinta(){
     // al terminar la lámina ("¿Subir de nivel?"). Si ya se empezó un nivel superior, se abre ese.
     html=ds.map(ls=>{const em=ls.filter(empezada),l=em.length?em[em.length-1]:ls[0];
       return `<button class="lam dib" type="button" data-id="${l.id}" aria-label="${I18N.titulo(ls[0])}${em.length?', '+T('empezadoMin'):''}"><span class="foto" style="background-image:url(${ls[0].mini})"></span>${ls.some(terminada)?`<span class="tit galaxy">${I18N.titulo(ls[0])}</span>`:''}${em.length?`<span class="galaxy etq">${T('empezado')}</span>`:''}</button>`}).join('')}
-  lista.classList.toggle('colec',vista.tipo==='colec');
+  lista.classList.toggle('colec',vista.tipo==='colec');document.body.classList.toggle('vcolec',vista.tipo==='colec');document.body.classList.toggle('vdib',vista.tipo!=='colec');  // solo las usa movil.css
   lista.classList.toggle('pocas',vista.tipo==='dibujos'&&n<4);lista.innerHTML=html;lista.scrollTop=0;
   lista.querySelectorAll('.galaxy,.polvo').forEach(polvoBoton);
   $('menu').setAttribute('aria-label',T(vista.tipo==='colec'?'volverMenu':'volverColecciones'));$('menu').classList.toggle('oculto',vista.tipo==='colec');$('redes').classList.toggle('oculto',vista.tipo!=='colec');ajustaCab();alineaRedes();  // en las colecciones no hay a dónde volver
@@ -257,7 +260,7 @@ $('sec-estudio').addEventListener('click',()=>{suena('volver');if(ESTUDIO)ir(EST
 $('sec-galeria').addEventListener('click',()=>{suena('volver');if(GALERIA)ir(GALERIA);else nota(T('galeriaProx'))});
 // Seguir pintando: la última lámina abierta, si está empezada y sin terminar (si no, el botón no sale)
 function ultima(){try{const id=localStorage.getItem('colorear-actual-id'),l=LAMINAS.find(x=>x.id===id);return l&&empezada(l)&&!terminada(l)?l:null}catch(e){return null}}
-function ponSeguir(){$('sec-seguir').hidden=!ultima();ajustaCab()}
+function ponSeguir(){$('sec-seguir').hidden=!ultima();document.body.classList.toggle('vseguir',!$('sec-seguir').hidden);ajustaCab()}
 // 20-12 Julio: sin botón Ko-fi. Si los botones del menú no caben, letra más pequeña
 function ajustaCab(){const c=$('cab'),n=$('secciones'),m=$('menu');c.classList.remove('apretado');
   const r=n.getBoundingClientRect();if(r.left<m.getBoundingClientRect().right+8||r.right>c.clientWidth-parseFloat(getComputedStyle(c).paddingRight)+1)c.classList.add('apretado')}

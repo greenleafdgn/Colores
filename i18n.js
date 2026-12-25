@@ -22,6 +22,7 @@ es:{
   ayuda3:'Si no quieres las rayas, toca el botón «Colores» para quitar la marca (y otra vez para volver a ponerla).',
   ayuda4:'Toca cada zona con ese número para pintarla.',
   ayuda5:'Con dos dedos amplías el dibujo; con un dedo lo mueves.',
+  ayudaLupa:'Toca la lupa para ver el dibujo más grande, y otra vez para verlo entero.', lupaMas:'Lupa: acercar o ver el dibujo entero',  // solo en móvil
   ayuda6:'¿No encuentras una zona? Toca la bombilla amarilla y las zonas de ese color se iluminan.',
   ayuda7:'Al terminar verás el nombre de la lámina, y se guardará sola en Mi estudio.',
   entendido:'Entendido',
@@ -85,6 +86,7 @@ en:{
   ayuda3:'If you don’t want the stripes, tap the “Colours” button to remove them (and tap it again to bring them back).',
   ayuda4:'Tap each area with that number to paint it.',
   ayuda5:'Use two fingers to zoom in; use one finger to move the picture.',
+  ayudaLupa:'Tap the magnifying glass to see the picture bigger, and tap again to see all of it.', lupaMas:'Magnifying glass: zoom in or see the whole picture',  // phones only
   ayuda6:'Can’t find an area? Tap the yellow light bulb and the areas of that colour will light up.',
   ayuda7:'When you finish, you’ll see the name of the picture, and it will be saved in My studio automatically.',
   entendido:'Got it',

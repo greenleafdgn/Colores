@@ -1,0 +1,93 @@
+/* MÓVIL (Julio 25-12). TODAS las reglas empiezan por «html.movil» (clase que pone movil.js solo en pantallas de móvil):
+   en tablet este archivo no cambia nada. No escribir aquí ninguna regla sin «html.movil». */
+
+/* ---- Cabecera y pie ---- */
+html.movil #cab{padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));gap:8px}
+html.movil #lista{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+html.movil #pie{font-size:15px;bottom:max(14px,env(safe-area-inset-bottom))}
+html.movil #acciones{gap:8px}
+html.movil #acciones .galaxy{padding:0 14px;min-width:7em;font-size:17px}
+
+@media(orientation:portrait) and (max-width:380px){html.movil body.vcolec #pie{font-size:13px;letter-spacing:0}}
+
+/* ---- Colorear: menú ---- */
+html.movil #cab #secciones .galaxy{height:46px;min-width:0;padding:0 12px;font-size:17px}
+html.movil #redes{top:auto;bottom:max(6px,calc(env(safe-area-inset-bottom) - 8px));right:max(12px,env(safe-area-inset-right))!important;gap:6px}
+@media(orientation:portrait){
+  /* colecciones: botones de dos en dos, «Seguir pintando» a lo ancho */
+  html.movil body.vcolec #menu{display:none}
+  html.movil body.vcolec #secciones{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  html.movil body.vcolec #sec-seguir{grid-column:1/-1}
+  /* dentro de una colección: solo la flecha, para dejar sitio a las láminas */
+  html.movil body.vdib #secciones{display:none}
+  html.movil body.vcolec #pie{left:max(16px,env(safe-area-inset-left));right:auto}
+}
+@media(orientation:landscape){
+  html.movil body.vcolec #cab{grid-template-columns:1fr}
+  html.movil body.vcolec #menu{display:none}
+  html.movil body.vcolec #secciones{grid-column:1;justify-self:center;gap:10px}
+  html.movil #cab #secciones .galaxy{height:44px}
+}
+
+/* ---- Colorear: portadas enteras (16:9), sin cortar el título ---- */
+html.movil #lista.colec,html.movil #lista.colec.h8{overflow-y:auto;align-content:start;grid-template-rows:none;grid-auto-rows:auto;gap:18px}
+html.movil #lista.colec .etq{bottom:10px;padding:4px 12px;font-size:15px}
+html.movil #lista .dib .etq{font-size:15px;padding:4px 10px}
+html.movil #lista .dib .tit.galaxy{padding:4px 10px}
+@media(orientation:portrait){
+  html.movil #lista{top:max(70px,calc(env(safe-area-inset-top) + 58px));bottom:48px;padding-top:10px}
+  html.movil body.vcolec #lista{top:calc(max(12px,env(safe-area-inset-top)) + 110px)}
+  html.movil body.vcolec.vseguir #lista{top:calc(max(12px,env(safe-area-inset-top)) + 166px)}
+  html.movil #lista.colec,html.movil #lista.colec.h8{grid-template-columns:minmax(0,1fr);grid-auto-rows:calc((100vw - 32px)*.5625)}
+  html.movil body.vdib #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+}
+@media(orientation:landscape){
+  html.movil #lista{top:62px;bottom:44px;padding-top:10px}
+  html.movil #lista.colec,html.movil #lista.colec.h8{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:calc((100vw - 68px - env(safe-area-inset-left) - env(safe-area-inset-right))*.1875)}
+  html.movil body.vdib #lista{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+}
+
+/* ---- Ventanas ---- */
+html.movil #ayuda .caja,html.movil #ajustes .caja,html.movil #nivelV .caja,html.movil .caja2{max-height:calc(100dvh - 24px);overflow:auto;padding:18px 18px 16px}
+html.movil #ayuda,html.movil #ajustes,html.movil #nivelV{padding:12px}
+html.movil #ayuda li{font-size:18px}
+html.movil #ayuda li.soloMovil{display:grid!important}
+html.movil .ask>div{max-height:calc(100dvh - 32px);overflow:auto}
+html.movil .ask .finCaja{padding:18px}
+html.movil .ask .finCaja p{font-size:19px}
+html.movil .finBotones .mark{flex:1 1 7.5em}
+html.movil .nota{max-width:calc(100vw - 32px);width:max-content;white-space:normal;text-align:center}
+@media(orientation:landscape){html.movil #nivelV .caja .ops{grid-template-columns:1fr 1fr}html.movil #nivelV h2{margin-bottom:14px}}
+
+/* ---- Mi estudio y Mi galería ---- */
+html.movil #lista .fila{gap:18px 16px}
+html.movil .obra .nom{padding:4px 10px}
+html.movil #grande{padding:10px}
+html.movil #grande .galaxy{padding:0 16px;font-size:18px;height:48px}
+html.movil #grande .botones{gap:10px}
+html.movil #grande .caja{max-height:calc(100dvh - 20px);overflow:auto;gap:10px}
+html.movil #grande .cultura{flex:none;font-size:18px}
+html.movil #grande img,html.movil #grande .info,html.movil #grande .botones{flex:none}
+html.movil #grande .info{font-size:18px}
+@media(orientation:landscape){html.movil #lista .fila{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html.movil #grande img{max-height:calc(100dvh - 130px)}html.movil #grande.conNota img{max-height:calc(100dvh - 250px)}}
+@media(orientation:portrait){html.movil #grande img{max-height:calc(100dvh - 220px)}html.movil #grande.conNota img{max-height:max(200px,calc(100dvh - 450px))}}
+html.movil #subir{font-size:20px;height:58px;padding:0 24px}
+html.movil .aviso{font-size:17px}
+@media(orientation:portrait){html.movil #estudio{right:50%;transform:translateX(50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 32px)}
+  html.movil .gal #lista{bottom:104px}}
+
+/* ---- Lámina ---- */
+html.movil .top{left:16px;right:16px;top:10px}
+html.movil .top .mark{width:8.6em!important}
+html.movil .top #menu{width:46px!important}
+html.movil .lupa{position:fixed;z-index:3;display:flex!important;align-items:center;justify-content:center;width:46px;height:46px;padding:0!important;border-radius:50%!important;transform:translate(-50%,-50%)}
+html.movil .lupa svg{width:26px;height:26px;flex:none}
+html.movil .lupa .mas{display:block}html.movil .lupa.cerca .mas{display:none}
+html.movil .estrella svg{width:48px;height:48px}
+html.movil .sw{width:42px!important;height:42px!important;font-size:18px!important}
+@media(orientation:portrait){html.movil body.lam{padding-top:66px!important}html.movil body.lam .paper{margin-bottom:60px}}
+@media(orientation:landscape){html.movil .pal{padding:7px 10px!important}html.movil body.lam{gap:0!important;padding-top:4px!important;padding-bottom:2px!important}
+  html.movil body.lam.apilar{padding-top:62px!important}
+  html.movil body.lam .paper{margin-left:140px;margin-right:140px}  /* los botones van a los lados: nunca pisan el dibujo, tampoco ampliado */
+  html.movil .girar .tab{width:104px;height:56px;margin:-28px 0 0 -52px}}
